@@ -72,7 +72,8 @@ export function StartupModal({
   fields = [
     { name: 'name', type: 'text', placeholder: 'Full Name', required: true },
     { name: 'email', type: 'email', placeholder: 'Email', required: true },
-    { name: 'phone', type: 'tel', placeholder: 'Phone no.', required: true }
+    { name: 'phone', type: 'tel', placeholder: 'Phone no.', required: true },
+    { name: 'message', type: 'textarea', placeholder: 'Tell us about your business activity...', required: true }
   ],
   submitUrl = '/process.php',
   submitSource = 'Startup Modal (10s)',
@@ -169,13 +170,23 @@ export function StartupModal({
               <form onSubmit={handleSubmit} className="space-y-4">
                 {fields.map((field, index) => (
                   <div key={index}>
-                    <input
-                      type={field.type}
-                      name={field.name}
-                      required={field.required}
-                      placeholder={field.placeholder}
-                      className="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-gray-400 text-[15px]"
-                    />
+                    {field.type === 'textarea' ? (
+                      <textarea
+                        name={field.name}
+                        required={field.required}
+                        placeholder={field.placeholder}
+                        rows={3}
+                        className="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-gray-400 text-[15px] resize-none"
+                      ></textarea>
+                    ) : (
+                      <input
+                        type={field.type}
+                        name={field.name}
+                        required={field.required}
+                        placeholder={field.placeholder}
+                        className="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-gray-400 text-[15px]"
+                      />
+                    )}
                   </div>
                 ))}
 
