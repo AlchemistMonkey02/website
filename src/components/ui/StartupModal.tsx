@@ -1,36 +1,116 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, ReactNode } from 'react';
 import { X } from 'lucide-react';
 
-export function StartupModal() {
+export interface FormField {
+  name: string;
+  type: string;
+  placeholder: string;
+  required?: boolean;
+}
+
+export interface StartupModalProps {
+  /** Delay in milliseconds before modal opens */
+  delayMs?: number;
+  /** Custom content for the left panel. If omitted, shows the default incubation centers design */
+  leftPanel?: ReactNode;
+  /** Main title above the form */
+  title?: string;
+  /** Subtitle text below the title */
+  subtitle?: string;
+  /** Array of form fields to render */
+  fields?: FormField[];
+  /** URL endpoint to submit the form data to */
+  submitUrl?: string;
+  /** Source string to include in form submission data */
+  submitSource?: string;
+  /** Text for the link below the form */
+  footerText?: string;
+  /** URL for the link below the form */
+  footerLink?: string;
+  /** Title to show after successful submission */
+  successTitle?: string;
+  /** Message to show after successful submission */
+  successMessage?: string;
+}
+
+const defaultLeftPanel = (
+  <div className="text-center w-full">
+    <div className="text-[15px] font-bold text-[#1f2937] tracking-tight uppercase">
+      WE HAVE THE
+    </div>
+    <div className="text-[22px] font-bold text-[#1a56db] leading-snug mt-1">
+      STRONGEST NETWORK <br/> OF
+    </div>
+    <div className="text-[34px] font-serif italic font-extrabold text-[#111827] mt-1 tracking-tight leading-tight">
+      Incubation Centers
+    </div>
+    <div className="text-[15px] font-bold text-[#1f2937] mt-1">
+      IN INDIA
+    </div>
+    
+    <div className="inline-block mt-8 px-6 py-3 bg-white rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-gray-50 text-[13px] text-gray-600 mx-auto w-[85%]">
+      <span className="font-bold text-gray-900">92%</span> of our clients have reached the <br/>
+      <span className="text-[#1a56db] font-bold">Interview stage</span>
+    </div>
+    
+    <div className="mt-10 mb-2 inline-block bg-[#e50000] text-white px-6 py-2 text-sm font-bold transform -skew-x-12">
+      <span className="block transform skew-x-12">Share your plans</span>
+    </div>
+    <div className="text-[12px] font-bold text-gray-500 uppercase tracking-wider">
+      WITH INCUBATORS <span className="text-[#e50000]">NOW!</span>
+    </div>
+  </div>
+);
+
+export function StartupModal({
+  delayMs = 10000,
+  leftPanel,
+  title = "Have a question? Need expert support?",
+  subtitle = "Just drop us a message, we're here to help you bloom",
+  fields = [
+    { name: 'name', type: 'text', placeholder: 'Full Name', required: true },
+    { name: 'email', type: 'email', placeholder: 'Email', required: true },
+    { name: 'phone', type: 'tel', placeholder: 'Phone no.', required: true }
+  ],
+  submitUrl = '/process.php',
+  submitSource = 'Startup Modal (10s)',
+  footerText = 'Already a customer ? Get support for your service',
+  footerLink = '/contact',
+  successTitle = 'Thank you!',
+  successMessage = "Your details have been submitted successfully. We'll be in touch soon."
+}: StartupModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    // Open the modal after 10 seconds
+    if (delayMs < 0) return; // Allow disabling auto-open by passing negative delay
+
     const timer = setTimeout(() => {
       setIsOpen(true);
-    }, 10000);
+    }, delayMs);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [delayMs]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     
     const formData = new FormData(e.currentTarget);
-    const data = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      phone: formData.get('phone'),
-      source: 'Startup Modal (10s)'
+    const data: Record<string, any> = {
+      source: submitSource
     };
 
+    // Dynamically collect all fields defined in props
+    fields.forEach(field => {
+      data[field.name] = formData.get(field.name);
+    });
+
     try {
-      const response = await fetch('/process.php', {
+      const response = await fetch(submitUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -42,7 +122,7 @@ export function StartupModal() {
         setIsSubmitted(true);
         setTimeout(() => {
           setIsOpen(false);
-        }, 3000); // Close after 3s of showing success
+        }, 3000);
       }
     } catch (error) {
       console.error('Error submitting form:', error);
@@ -68,32 +148,7 @@ export function StartupModal() {
 
         {/* Left Side - Image/Graphic */}
         <div className="hidden md:flex flex-col items-center justify-center w-[45%] py-12 px-8 bg-[#F4F7FB]">
-          <div className="text-center w-full">
-            <div className="text-[15px] font-bold text-[#1f2937] tracking-tight uppercase">
-              WE HAVE THE
-            </div>
-            <div className="text-[22px] font-bold text-[#1a56db] leading-snug mt-1">
-              STRONGEST NETWORK <br/> OF
-            </div>
-            <div className="text-[34px] font-serif italic font-extrabold text-[#111827] mt-1 tracking-tight leading-tight">
-              Incubation Centers
-            </div>
-            <div className="text-[15px] font-bold text-[#1f2937] mt-1">
-              IN INDIA
-            </div>
-            
-            <div className="inline-block mt-8 px-6 py-3 bg-white rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-gray-50 text-[13px] text-gray-600 mx-auto w-[85%]">
-              <span className="font-bold text-gray-900">92%</span> of our clients have reached the <br/>
-              <span className="text-[#1a56db] font-bold">Interview stage</span>
-            </div>
-            
-            <div className="mt-10 mb-2 inline-block bg-[#e50000] text-white px-6 py-2 text-sm font-bold transform -skew-x-12">
-              <span className="block transform skew-x-12">Share your plans</span>
-            </div>
-            <div className="text-[12px] font-bold text-gray-500 uppercase tracking-wider">
-              WITH INCUBATORS <span className="text-[#e50000]">NOW!</span>
-            </div>
-          </div>
+          {leftPanel || defaultLeftPanel}
         </div>
 
         {/* Right Side - Form */}
@@ -102,41 +157,27 @@ export function StartupModal() {
             <div className="max-w-[400px] w-full mx-auto">
               <div className="text-center mb-8">
                 <h2 className="text-[22px] font-bold text-gray-900 mb-1 tracking-tight">
-                  Have a question? Need expert support?
+                  {title}
                 </h2>
-                <p className="text-gray-500 text-[15px]">
-                  Just drop us a message, we're here to help you bloom
-                </p>
+                {subtitle && (
+                  <p className="text-gray-500 text-[15px]">
+                    {subtitle}
+                  </p>
+                )}
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="Full Name"
-                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-gray-400 text-[15px]"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="Email"
-                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-gray-400 text-[15px]"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="tel"
-                    name="phone"
-                    required
-                    placeholder="Phone no."
-                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-gray-400 text-[15px]"
-                  />
-                </div>
+                {fields.map((field, index) => (
+                  <div key={index}>
+                    <input
+                      type={field.type}
+                      name={field.name}
+                      required={field.required}
+                      placeholder={field.placeholder}
+                      className="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-gray-400 text-[15px]"
+                    />
+                  </div>
+                ))}
 
                 <button
                   type="submit"
@@ -147,11 +188,13 @@ export function StartupModal() {
                 </button>
               </form>
 
-              <div className="mt-8 text-center">
-                <a href="/contact" className="text-[13px] text-gray-500 hover:text-gray-900 transition-colors">
-                  Already a customer ? Get support for your service
-                </a>
-              </div>
+              {footerText && (
+                <div className="mt-8 text-center">
+                  <a href={footerLink} className="text-[13px] text-gray-500 hover:text-gray-900 transition-colors">
+                    {footerText}
+                  </a>
+                </div>
+              )}
             </div>
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
@@ -160,8 +203,8 @@ export function StartupModal() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="text-2xl font-bold text-gray-900">Thank you!</h2>
-              <p className="text-gray-500">Your details have been submitted successfully. We'll be in touch soon.</p>
+              <h2 className="text-2xl font-bold text-gray-900">{successTitle}</h2>
+              <p className="text-gray-500">{successMessage}</p>
             </div>
           )}
         </div>
