@@ -55,6 +55,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Footer } from "@/components/layout/Footer";
 import { StickyContact } from "@/components/ui/StickyContact";
+import { StartupModal } from "@/components/ui/StartupModal";
 
 
 
@@ -83,6 +84,7 @@ export default async function RootLayout({
         {children}
         <Footer settings={settings} />
         <StickyContact />
+        <StartupModal />
       </body>
     </html>
   );
