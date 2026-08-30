@@ -38,28 +38,28 @@ export interface StartupModalProps {
 const defaultLeftPanel = (
   <div className="text-center w-full">
     <div className="text-[15px] font-bold text-[#1f2937] tracking-tight uppercase">
-      WE HAVE THE
+      EXPERT SUPPORT FOR
     </div>
     <div className="text-[22px] font-bold text-[#1a56db] leading-snug mt-1">
-      STRONGEST NETWORK <br/> OF
+      GOVERNMENT GRANTS <br/> &
     </div>
     <div className="text-[34px] font-serif italic font-extrabold text-[#111827] mt-1 tracking-tight leading-tight">
-      Incubation Centers
+      Startup Advisory
     </div>
     <div className="text-[15px] font-bold text-[#1f2937] mt-1">
-      IN INDIA
+      ACROSS INDIA
     </div>
     
     <div className="inline-block mt-8 px-6 py-3 bg-white rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-gray-50 text-[13px] text-gray-600 mx-auto w-[85%]">
-      <span className="font-bold text-gray-900">92%</span> of our clients have reached the <br/>
-      <span className="text-[#1a56db] font-bold">Interview stage</span>
+      Let our experts help you navigate the path to <br/>
+      <span className="text-[#1a56db] font-bold">Business Growth</span>
     </div>
     
     <div className="mt-10 mb-2 inline-block bg-[#e50000] text-white px-6 py-2 text-sm font-bold transform -skew-x-12">
-      <span className="block transform skew-x-12">Share your plans</span>
+      <span className="block transform skew-x-12">Share your goals</span>
     </div>
     <div className="text-[12px] font-bold text-gray-500 uppercase tracking-wider">
-      WITH INCUBATORS <span className="text-[#e50000]">NOW!</span>
+      WITH OUR TEAM <span className="text-[#e50000]">TODAY!</span>
     </div>
   </div>
 );
