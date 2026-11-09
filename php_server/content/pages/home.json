@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "badge": "Strategic IT & Business Advisory",
+    "title": "A Focused Startup Consultancy",
+    "description": "Helping Indian founders navigate registrations, grants, incubation, and growth opportunities with expert precision.",
+    "primaryBtnText": "Explore Our Services",
+    "primaryBtnLink": "/services",
+    "secondaryBtnText": "Book Strategic Consultation",
+    "secondaryBtnLink": "/contact"
+  },
+  "stats": [
+    {
+      "value": "1-on-1",
+      "label": "Dedicated Scheme Advisory",
+      "icon": "users"
+    },
+    {
+      "value": "Official",
+      "label": "Govt Scheme Guidelines Aligned",
+      "icon": "shield"
+    },
+    {
+      "value": "End-to-End",
+      "label": "Application & Compliance Care",
+      "icon": "file"
+    },
+    {
+      "value": "100%",
+      "label": "Transparent & Genuine Process",
+      "icon": "bank"
+    }
+  ],
+  "process": [
+    {
+      "id": "incorporation",
+      "title": "Company Setup & Compliance",
+      "description": "Launch your business correctly with zero compliance headaches."
+    },
+    {
+      "id": "grants",
+      "title": "Government Grants & Funds",
+      "description": "Unlock seed funding and non-dilutive capital for your venture."
+    },
+    {
+      "id": "strategy",
+      "title": "Strategic Consultancy",
+      "description": "Expert guidance for pitch decks and scalable business models."
+    },
+    {
+      "id": "growth",
+      "title": "Digital Ecosystem & Scale",
+      "description": "Accelerate your market reach with digital transformation."
+    }
+  ],
+  "about": {
+    "subtitle": "Ecosystem Support",
+    "title": "The Strongest Support Ecosystem for Startups & MSMEs",
+    "description": "Providing pan-India guidance. Connect with institutional support, receive expert training, and nurture your startup from idea to scale.",
+    "card1Title": "Pan-India",
+    "card1Subtitle": "Institutional Network",
+    "card2Title": "Advisory Reach",
+    "card2Subtitle": "Pan-India Network",
+    "centersCount": "Pan-India",
+    "presenceText": "Advisory Reach",
+    "trustedText": "Empowering MSMEs",
+    "trustedSub": "Partner Network",
+    "buttonText": "Schedule Strategic Briefing",
+    "buttonLink": "/contact",
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+  },
+  "reels": [
+    {
+      "platform": "youtube",
+      "videoUrl": "https://www.youtube.com/shorts/3iZk3zJ2N-8"
+    },
+    {
+      "platform": "youtube",
+      "videoUrl": "https://www.youtube.com/shorts/7N_7T3f_Tf8"
+    },
+    {
+      "platform": "youtube",
+      "videoUrl": "https://www.youtube.com/shorts/3iZk3zJ2N-8"
+    }
+  ],
+  "leadMagnet": {
+    "badge": "Free Founder Resource",
+    "title": "Get The 2026 Startup Grants & Seed Funding Blueprint",
+    "description": "Download our exclusive 35-page guide covering all 40+ central and state schemes, eligibility matrices, and pitch deck templates.",
+    "btnText": "Download Free Blueprint",
+    "fileUrl": "/contact"
+  }
+}

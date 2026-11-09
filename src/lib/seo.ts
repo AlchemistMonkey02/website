@@ -11,9 +11,9 @@ function getCanonicalUrl(urlPath: string): string {
 
 export async function getPageMetadata(slug: string): Promise<Metadata> {
   let canonical = getCanonicalUrl(slug);
-  let title = "VenturesNodes | Expert Startup Consultation & Government Schemes";
-  let description = "Expert Indian startup consultancy guiding MSMEs through government schemes, incubation centers, and securing vital seed funding.";
-  let keywords = "VenturesNodes, startup consultation, government schemes, startup india, seed fund, MSME support, business incubation";
+  let title = "MSME & Startup Business Consulting in India | VenturesNodes";
+  let description = "VenturesNodes is India's premier MSME and startup business consulting firm, providing company registration, PMEGP subsidies, SISFS grants, DPIIT 80-IAC tax holidays, and bank-grade DPR preparation.";
+  let keywords = "MSME business consulting in India, startup consulting India, PMEGP subsidy, Startup India Seed Fund, CGTMSE loans, DPIIT 80-IAC, DPR preparation, MSME Udyam, ZED certification";
 
   if (slug === "home") {
     try {
@@ -53,8 +53,8 @@ export async function getPageMetadata(slug: string): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: "VenturesNodes | Expert Startup Consultation & Government Schemes",
-      description: "VenturesNodes provides expert consultation for startups, guiding MSMEs through government schemes.",
+      title: "MSME & Startup Business Consulting in India | VenturesNodes",
+      description: "VenturesNodes is India's premier MSME and startup business consulting firm, guiding entrepreneurs through registrations, government schemes, grants, and bank-grade DPRs.",
       images: ["https://venturesnodes.com/logo.png"],
     },
   };

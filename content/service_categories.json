@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "schemes",
+    "name": "Govt. Schemes & Grants",
+    "subtitle": "Central & State Subsidies",
+    "description": "Central and state government financial schemes, grants, and subsidies.",
+    "icon": "Landmark",
+    "display_order": 1,
+    "is_active": 1
+  },
+  {
+    "slug": "it",
+    "name": "IT & Digital Services",
+    "subtitle": "Web, Mobile & Cloud Platforms",
+    "description": "Custom full-stack web platforms, mobile apps, and cloud infrastructure.",
+    "icon": "Code",
+    "display_order": 2,
+    "is_active": 1
+  },
+  {
+    "slug": "ai",
+    "name": "AI & Automation",
+    "subtitle": "Chatbots, RAG & Agents",
+    "description": "Custom AI chatbots, workflow automation, and voice calling agents.",
+    "icon": "Bot",
+    "display_order": 3,
+    "is_active": 1
+  },
+  {
+    "slug": "marketing",
+    "name": "Marketing & Growth",
+    "subtitle": "SEO, Ads & B2B Leads",
+    "description": "Performance marketing, SEO, B2B lead generation, and brand systems.",
+    "icon": "TrendingUp",
+    "display_order": 4,
+    "is_active": 1
+  },
+  {
+    "slug": "legal",
+    "name": "Legal & Compliance",
+    "subtitle": "Incorporation, DPIIT & IP",
+    "description": "Company incorporation, DPIIT registration, GST, and IP protection.",
+    "icon": "ShieldCheck",
+    "display_order": 5,
+    "is_active": 1
+  }
+]

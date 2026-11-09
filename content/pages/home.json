@@ -1,7 +1,120 @@
 {
-  "metaTitle": "VenturesNodes | Expert Startup Consultation",
-  "metaDescription": "VenturesNodes provides expert consultation for startups, guiding MSMEs through government schemes, incubation centers, and securing vital seed funding across India.",
-  "keywords": "VenturesNodes, startup consultation, government schemes, startup india, seed fund",
-  "heroTitle": "A Focused Startup Consultancy",
-  "heroDescription": "Helping Indian founders navigate registrations, grants, incubation, and growth opportunities with expert precision."
+  "hero": {
+    "badge": "MSME & Startup Business Consulting in India",
+    "title": "Accelerate Your Business with Dedicated MSME & Startup Consulting",
+    "description": "VenturesNodes empowers Indian founders and MSME entrepreneurs with hands-on company registration, government scheme navigation, non-dilutive seed grants, bank-grade DPRs, and statutory compliance from idea to scale.",
+    "primaryBtnText": "Book Free Consultation",
+    "primaryBtnLink": "/contact",
+    "secondaryBtnText": "Check Grant Eligibility",
+    "secondaryBtnLink": "/eligibility"
+  },
+  "stats": [
+    {
+      "value": "1-on-1",
+      "label": "Dedicated Scheme Advisory",
+      "icon": "users"
+    },
+    {
+      "value": "Official",
+      "label": "Govt Scheme Guidelines Aligned",
+      "icon": "shield"
+    },
+    {
+      "value": "End-to-End",
+      "label": "Application & Compliance Care",
+      "icon": "file"
+    },
+    {
+      "value": "100%",
+      "label": "Transparent & Genuine Process",
+      "icon": "bank"
+    }
+  ],
+  "grantMatrix": {
+    "badge": "Sovereign Funding & Non-Dilutive Capital Hub",
+    "title": "Central & State Government Schemes for Indian Startups",
+    "subtitle": "Discover equity-free grants, credit-linked capital subsidies, and statutory tax exemptions tailored to your venture's stage and sector."
+  },
+  "whyChooseUs": {
+    "badge": "The Integrity Difference",
+    "title": "Why Indian Founders Choose VenturesNodes Over Traditional Brokers",
+    "subtitle": "The government grant and MSME advisory landscape is crowded with middlemen and generic agents. Here is how our institutional advisory methodology protects your business and maximizes sanction probability."
+  },
+  "fundingRoadmap": {
+    "badge": "The Systematic Methodology",
+    "title": "The 4-Phase Roadmap to Securing Sovereign Capital",
+    "subtitle": "From initial diagnostic audit to final committee defense and tranche release—our structured execution model leaves nothing to chance."
+  },
+  "process": [
+    {
+      "id": "incorporation",
+      "title": "Company Setup & Compliance",
+      "description": "Launch your business correctly with zero compliance headaches."
+    },
+    {
+      "id": "grants",
+      "title": "Government Grants & Funds",
+      "description": "Unlock seed funding and non-dilutive capital for your venture."
+    },
+    {
+      "id": "strategy",
+      "title": "Strategic Consultancy",
+      "description": "Expert guidance for pitch decks and scalable business models."
+    },
+    {
+      "id": "growth",
+      "title": "Digital Ecosystem & Scale",
+      "description": "Accelerate your market reach with digital transformation."
+    }
+  ],
+  "about": {
+    "subtitle": "About VenturesNodes",
+    "title": "The Institutional Support Ecosystem for Startups & MSMEs",
+    "description": "India's dedicated executive consultancy bridging ambitious entrepreneurs with non-dilutive sovereign capital, statutory corporate structuring, and bank-grade DPRs.",
+    "aboutUsTitle": "Who We Are",
+    "aboutUsSubtitle": "Architecting Bharat's Sovereign Growth",
+    "aboutUs": "VenturesNodes is India's dedicated MSME and startup business consulting firm. Based in Jaipur and serving founders across all 28 states, we replace fragmented agents with chartered financial engineering, DPIIT alignment, and verified incubator routing.",
+    "missionTitle": "Our Mission",
+    "missionSubtitle": "Democratizing Non-Dilutive Capital",
+    "mission": "To democratize access to central and state startup schemes, ensuring high-potential founders across India secure sovereign funding, bank-grade DPR approval, and statutory compliance without surrendering promoter equity.",
+    "visionTitle": "Our Vision",
+    "visionSubtitle": "India's Most Trusted Advisory Firm",
+    "vision": "To be India's most trusted executive startup advisory firm, recognized for research-driven financial modeling, statutory transparency, ethical pricing, and seamless pan-India incubator alignment.",
+    "ctaText": "Schedule Consultation",
+    "ctaLink": "/contact",
+    "secondaryCtaText": "Explore All Services",
+    "secondaryCtaLink": "/services"
+  },
+  "founderFaq": {
+    "badge": "Founder Intelligence & FAQs",
+    "title": "Clear Answers to Critical Funding & Compliance Questions",
+    "subtitle": "Everything you need to know about equity dilution, statutory compliance, scheme timelines, and jury evaluation criteria."
+  },
+  "reels": [
+    {
+      "platform": "youtube",
+      "videoUrl": "https://www.youtube.com/shorts/3iZk3zJ2N-8"
+    },
+    {
+      "platform": "youtube",
+      "videoUrl": "https://www.youtube.com/shorts/7N_7T3f_Tf8"
+    },
+    {
+      "platform": "youtube",
+      "videoUrl": "https://www.youtube.com/shorts/3iZk3zJ2N-8"
+    }
+  ],
+  "leadMagnet": {
+    "badge": "Free Founder Resource",
+    "title": "Get The 2026 Startup Grants & Seed Funding Blueprint",
+    "description": "Download our exclusive 35-page guide covering all 40+ central and state schemes, eligibility matrices, and pitch deck templates.",
+    "btnText": "Download Free Blueprint",
+    "fileUrl": "/contact"
+  },
+  "finalCta": {
+    "badge": "Free Founder Strategy Briefing",
+    "title": "Ready to Secure Non-Dilutive Capital & Scale Your Enterprise?",
+    "description": "Book your free 1-on-1 strategy session with our senior scheme advisors. We evaluate your grant eligibility, audit statutory prerequisites, and chart your path to sovereign capital.",
+    "buttonText": "Book Consultation for Free"
+  }
 }

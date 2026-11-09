@@ -4,8 +4,9 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Mail, Phone, MapPin, Search, ChevronDown } from "lucide-react";
+import { Menu, X, Mail, Phone, MapPin, Search, ChevronDown, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { openServiceApplyModal } from "@/components/sections/ServiceApplyModal";
 
 const fallbackNavLinks = [
   { 
@@ -31,6 +32,7 @@ const fallbackNavLinks = [
       { name: "Legal & Compliance", href: "/services#legal-services" },
     ]
   },
+  { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -44,9 +46,13 @@ interface NavbarProps {
     phone?: string;
     email?: string;
   } | null;
+  categories?: Array<{
+    slug?: string;
+    name?: string;
+  }> | null;
 }
 
-export const Navbar = ({ settings }: NavbarProps) => {
+export const Navbar = ({ settings, categories }: NavbarProps) => {
   const address = settings?.address || "312, 3rd Floor, Mansarovar Plaza, Madhyam Marg, Mansarovar, Jaipur, Rajasthan, 302020";
   const phone = settings?.phone || "+91 70231 49122";
   const email = settings?.email || "Contact@venturesnodes.com";
@@ -54,7 +60,37 @@ export const Navbar = ({ settings }: NavbarProps) => {
   const logoText = settings?.logoText || "Ventures ";
   const logoHighlight = settings?.logoTextHighlight || "Nodes";
 
-  const navLinks = fallbackNavLinks;
+  const servicesSubmenu = (categories && categories.length > 0)
+    ? categories.map((c: any) => ({
+        name: c.name || c.title || c.slug,
+        href: `/services?category=${c.slug || c.id}`
+      }))
+    : [
+        { name: "Govt. Schemes & Grants", href: "/services?category=schemes" },
+        { name: "IT Services", href: "/services?category=it" },
+        { name: "AI Services", href: "/services?category=ai" },
+        { name: "Marketing Services", href: "/services?category=marketing" },
+        { name: "Legal & Compliance", href: "/services?category=legal" },
+      ];
+
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { 
+      name: "About", 
+      href: "/about",
+      submenu: [
+        { name: "About Us", href: "/about" },
+        { name: "FAQ", href: "/faq" },
+      ]
+    },
+    { 
+      name: "Services", 
+      href: "/services",
+      submenu: servicesSubmenu
+    },
+    { name: "Blog", href: "/blog" },
+    { name: "Contact", href: "/contact" },
+  ];
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -107,20 +143,19 @@ export const Navbar = ({ settings }: NavbarProps) => {
           )}>
             <div className="flex items-center justify-between w-full">
               {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 pr-4">
+            <Link href="/" className="flex items-center gap-2.5 pr-4">
               {logoImage && (
-                <img src={logoImage} alt="VenturesNodes Logo" className="h-12 w-auto object-contain" />
+                <img src={logoImage} alt="VenturesNodes Logo" className="h-10 w-auto object-contain" />
               )}
-              <span className="font-heading font-bold text-2xl uppercase tracking-tight text-secondary">
+              <span className="font-heading font-bold text-xl tracking-tight text-secondary">
                 {logoText}<span className="text-primary">{logoHighlight}</span>
               </span>
             </Link>
 
             {/* Desktop Links */}
-            <div className="hidden lg:flex items-center gap-4 xl:gap-8">
+            <div className="hidden lg:flex items-center gap-1 xl:gap-2">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href || (pathname === "/" && link.name === "Home");
-                const isWhiteText = hoveredLink === link.name || (isActive && !hoveredLink);
 
                 return (
                   <div 
@@ -132,30 +167,27 @@ export const Navbar = ({ settings }: NavbarProps) => {
                     <Link
                       href={link.href}
                       className={cn(
-                        "relative z-10 flex items-center gap-1.5 font-heading text-[13px] font-bold uppercase tracking-wide px-4 py-2 rounded-full transition-all duration-300",
-                        isWhiteText
-                          ? "text-white bg-primary shadow-[0_4px_12px_rgba(4,147,177,0.3)]" 
-                          : "text-secondary hover:text-white hover:bg-primary"
+                        "relative z-10 flex items-center gap-1.5 font-heading text-[14px] font-semibold tracking-tight px-3.5 py-2 rounded-full transition-all duration-200",
+                        isActive
+                          ? "text-primary bg-[#F0FDFE] border border-primary/20 font-bold shadow-xs" 
+                          : "text-slate-700 hover:text-primary hover:bg-[#F0FDFE]/70"
                       )}
                     >
                       {link.name}
                       {link.submenu && link.submenu.length > 0 && (
-                        <ChevronDown className={cn(
-                          "w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180",
-                          isWhiteText ? "text-white" : ""
-                        )} />
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-transform duration-200 group-hover:rotate-180" />
                       )}
                     </Link>
 
                     {/* Dropdown Menu */}
                     {link.submenu && link.submenu.length > 0 && (
-                      <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-4 group-hover:translate-y-0 z-50">
-                        <div className="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.08)] rounded-xl py-3 min-w-[240px] border border-black/5 overflow-hidden">
+                      <div className="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0 z-50">
+                        <div className="bg-white shadow-[0_16px_40px_rgba(7,13,30,0.12)] rounded-2xl p-2 min-w-[240px] border border-slate-100 overflow-hidden">
                           {link.submenu.map((sub) => (
                             <Link
                               key={sub.name}
                               href={sub.href}
-                              className="block px-6 py-2.5 text-secondary hover:text-primary hover:bg-muted/50 font-heading text-[13px] font-semibold transition-all duration-300"
+                              className="block px-4 py-2.5 text-slate-700 hover:text-primary hover:bg-[#F0FDFE] rounded-xl font-heading text-[13.5px] font-medium transition-all duration-150"
                             >
                               {sub.name}
                             </Link>
@@ -169,12 +201,15 @@ export const Navbar = ({ settings }: NavbarProps) => {
             </div>
 
             {/* Right Side */}
-            <div className="flex items-center gap-4">
-              <Link href="/contact" className="hidden sm:flex btn-primary !px-6 !py-2.5 !text-[13px] whitespace-nowrap">
-                LETS GET IN TOUCH
-              </Link>
+            <div className="flex items-center gap-3">
+              <button 
+                onClick={() => openServiceApplyModal({ serviceTitle: "Executive Strategy Consultation", category: "Advisory Consultation" })}
+                className="hidden sm:inline-flex btn-primary !px-5 !py-2.5 !text-[13.5px] !rounded-full whitespace-nowrap shadow-sm hover:shadow-md cursor-pointer"
+              >
+                Book Consultation
+              </button>
               <button
-                className="lg:hidden text-secondary p-2 hover:bg-muted rounded-full transition-colors"
+                className="lg:hidden text-secondary p-2 hover:bg-slate-100 rounded-full transition-colors"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
                 {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -240,6 +275,15 @@ export const Navbar = ({ settings }: NavbarProps) => {
               ))}
             </div>
             <div className="mt-auto flex flex-col gap-6 pt-10 border-t border-white/10">
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  openServiceApplyModal({ serviceTitle: "Executive Strategy Consultation", category: "Advisory Consultation" });
+                }}
+                className="btn-primary w-full py-4 text-sm font-bold !rounded-xl text-center shadow-lg shadow-primary/25 cursor-pointer"
+              >
+                Book Free Consultation &rarr;
+              </button>
               <div className="flex flex-col gap-2">
                 <span className="text-primary text-xs font-bold uppercase tracking-widest">Call Us Anytime</span>
                 <span className="text-xl font-bold">{phone}</span>

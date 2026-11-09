@@ -1,26 +1,55 @@
-import { PageHero } from "@/components/layout/PageHero";
 import { Services } from "@/components/sections/Services";
 import { getPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getAllServices, getAllServiceCategories, getPageContent } from "@/lib/cms";
 
 export async function generateMetadata() {
   return await getPageMetadata("services");
 }
 
 export default async function ServicesPage() {
+  const cmsServices = getAllServices();
+  const cmsCategories = getAllServiceCategories();
+  const pageContent = getPageContent("services", {
+    hero: {
+      badge: "Comprehensive Scheme & Advisory Catalog",
+      title: "Empowering Indian Startups with Strategic Consulting & Grants",
+      description: "Explore over 50+ government schemes, seed funding initiatives, corporate incorporation services, and enterprise digital solutions designed to fuel your business growth from incubation to scale.",
+      trustBadges: [
+        "Official Scheme Advisory",
+        "Dedicated Founder Handholding",
+        "50+ Specialized Services",
+        "Transparent & Genuine Support"
+      ]
+    },
+    search: {
+      placeholder: "Search all services (e.g. Seed Fund, GST, Mobile App, AI Chatbots, PMEGP)..."
+    },
+    cta: {
+      badge: "Free 1-on-1 Strategy Session",
+      title: "Need Guidance Selecting the Best Scheme for Your Business?",
+      description: "Our senior startup consultants evaluate your business model, entity type, and funding requirements to match you with the highest-probability government grants and advisory programs.",
+      btnText: "Book Free Strategy Call",
+      btnLink: "/contact"
+    }
+  });
+
   const servicesSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "VenturesNodes Services",
-    "description": "Explore our expert consulting, incorporation schemes, and corporate registrations.",
+    "name": "VenturesNodes Services Catalog",
+    "description": "Explore our expert consulting, government schemes, incubation, incorporation, and corporate advisory services.",
     "url": "https://venturesnodes.com/services"
   };
 
   return (
-    <main className="flex min-h-screen flex-col">
+    <main className="flex min-h-screen flex-col bg-[#F8FAFC]">
       <JsonLd data={servicesSchema} />
-      <PageHero title="Our Services" />
-      <Services data={[]} />
+      <Services 
+        data={cmsServices.length > 0 ? cmsServices : null} 
+        categories={cmsCategories}
+        pageContent={pageContent}
+      />
     </main>
   );
 }

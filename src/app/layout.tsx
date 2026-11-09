@@ -1,18 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({ 
-  subsets: ["latin"], 
-  variable: "--font-heading",
-  display: "swap" 
-});
-
-const manrope = Manrope({ 
-  subsets: ["latin"], 
-  variable: "--font-body",
-  display: "swap" 
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -20,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
       default: "VenturesNodes | Startup Consultancy & Government Grants Advisory",
       template: "%s | VenturesNodes"
     },
-    description: "Premier Indian startup consultancy specializing in government grants, MSME registration near Jaipur, Startup India, and seed funding.",
+    description: "Dedicated Indian startup consultancy specializing in government grants, MSME registration near Jaipur, Startup India, and seed funding.",
     keywords: ["startup grants India", "MSME registration near Jaipur", "Startup India registration", "government grants", "pitch deck consultancy", "startup funding", "PMEGP scheme"],
     authors: [{ name: "VenturesNodes" }],
     creator: "VenturesNodes",
@@ -29,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_IN",
       url: "https://venturesnodes.com",
       title: "VenturesNodes | Startup Consultancy & Government Grants Advisory",
-      description: "Premier Indian startup consultancy specializing in government grants, MSME registration near Jaipur, Startup India, and seed funding.",
+      description: "Dedicated Indian startup consultancy specializing in government grants, MSME registration near Jaipur, Startup India, and seed funding.",
       siteName: "VenturesNodes",
     },
     twitter: {
@@ -56,35 +43,34 @@ import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Footer } from "@/components/layout/Footer";
 import { StickyContact } from "@/components/ui/StickyContact";
 import { StartupModal } from "@/components/ui/StartupModal";
-
-
-
-
+import { ServiceApplyModal } from "@/components/sections/ServiceApplyModal";
+import { ServiceKnowMoreModal } from "@/components/sections/ServiceKnowMoreModal";
+import { getSiteSettings, getAllServiceCategories } from "@/lib/cms";
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let settings: any = null;
-
-
+  const settings = getSiteSettings();
+  const categories = getAllServiceCategories();
 
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${manrope.variable} h-full antialiased scroll-smooth`}
+      className="h-full antialiased scroll-smooth"
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col font-body">
         <CustomCursor />
 
-
-        <Navbar settings={settings} />
+        <Navbar settings={settings} categories={categories} />
         {children}
         <Footer settings={settings} />
-        <StickyContact />
-        <StartupModal />
+        <StickyContact settings={settings} />
+        <StartupModal settings={settings} />
+        <ServiceApplyModal />
+        <ServiceKnowMoreModal />
       </body>
     </html>
   );

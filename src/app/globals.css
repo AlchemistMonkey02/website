@@ -1,25 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap");
+@import "tailwindcss" source(none);
+@source "..";
 
-@import "tailwindcss";
 
 :root {
   --background: #FFFFFF;
-  --foreground: #0B1221;
+  --foreground: #0E173C; /* Logo Midnight Navy */
   
-  --primary: #05A5C7; /* Logo Cyan */
+  /* VenturesNodes Official Logo Theme Palette */
+  --primary: #0493B1; /* Logo Vibrant Cyan/Teal (rgba(4, 147, 177, 1)) */
+  --primary-hover: #037A93; /* Rich Deep Teal */
   --primary-foreground: #FFFFFF;
   
-  --secondary: #081024; /* Logo Navy */
+  --secondary: #0E173C; /* Logo Midnight Navy (rgba(14, 23, 60, 1)) */
   --secondary-foreground: #FFFFFF;
   
-  --accent: #E0F7FA;
-  --accent-foreground: #081024;
+  --brand-black: #252122; /* Logo Charcoal Black (rgba(37, 33, 34, 1)) */
   
-  --muted: #F8FAFC;
-  --muted-foreground: #64748B;
+  --accent: #E6F7FA; /* Crisp Ice Cyan Surface */
+  --accent-foreground: #0493B1;
   
-  --border: rgba(8, 16, 36, 0.08);
+  --muted: #F8FAFC; /* Crisp Slate 50 */
+  --muted-foreground: #475569; /* Slate 600 */
   
-  --radius: 12px;
+  --border: rgba(14, 23, 60, 0.08);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  
+  --radius: 14px;
   --section-padding: 120px;
 }
 
@@ -27,21 +34,23 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-brand-black: var(--brand-black);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   
-  --font-heading: var(--font-heading), sans-serif;
-  --font-body: var(--font-body), sans-serif;
+  --font-heading: var(--font-heading), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-secondary: var(--font-body), sans-serif;
   
   --radius-lg: 20px;
-  --radius-md: 12px;
+  --radius-md: 14px;
   --radius-sm: 8px;
   
   --spacing-section: var(--section-padding);
@@ -52,45 +61,61 @@
     html, body {
       cursor: none;
     }
-    a, button, select, input, textarea, [role="button"], .cursor-pointer {
+    a, button, select, [role="button"], .cursor-pointer {
       cursor: none !important;
     }
   }
 
   html {
     scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   
   body {
     @apply bg-background text-foreground font-body leading-relaxed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold text-secondary tracking-tight;
+    @apply font-heading font-bold;
+    letter-spacing: -0.025em;
   }
 
-  /* Premium Custom Text Selection */
+  p {
+    @apply font-body text-slate-600 leading-relaxed;
+  }
+
+  /* Ensure text inside dark containers is always high-contrast and fully visible */
+  .bg-secondary h1, .bg-secondary h2, .bg-secondary h3, .bg-secondary h4, .bg-secondary h5, .bg-secondary h6 {
+    color: #FFFFFF;
+  }
+
+  .bg-secondary p {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Custom Selection Color */
   ::selection {
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background-color: #0493B1;
+    color: #FFFFFF;
   }
 
   ::-moz-selection {
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background-color: #0493B1;
+    color: #FFFFFF;
   }
 }
 
 @layer utilities {
   .font-heading {
     font-family: var(--font-heading);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
   .font-body {
     font-family: var(--font-body);
-    line-height: 1.7;
+    line-height: 1.68;
   }
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
@@ -99,52 +124,71 @@
     @apply py-20 md:py-32;
   }
   
-  /* Premium UI Classes */
+  /* Modern Executive Glassmorphic Panels */
   .glass-panel {
-    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+    @apply bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-[0_10px_35px_rgba(4,147,177,0.08)];
   }
   .glass-panel-dark {
-    @apply bg-secondary/70 backdrop-blur-xl border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)];
+    @apply bg-secondary/85 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.35)];
   }
   
-  /* Smooth section backgrounds */
+  /* Gradients */
   .bg-gradient-radial {
     background: radial-gradient(circle at center, var(--tw-gradient-stops));
   }
   
+  /* Official Logo Theme Signature Gradients */
+  .bg-brand-gradient {
+    background: #0493B1;
+    background: linear-gradient(90deg, rgba(4, 147, 177, 1) 0%, rgba(14, 23, 60, 1) 40%, rgba(37, 33, 34, 1) 100%);
+  }
+
+  .bg-brand-gradient-diagonal {
+    background: #0493B1;
+    background: linear-gradient(135deg, rgba(4, 147, 177, 1) 0%, rgba(14, 23, 60, 1) 40%, rgba(37, 33, 34, 1) 100%);
+  }
+  
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#0493B1] via-[#0E173C] to-[#252122];
+  }
+
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#0493B1] via-[#38D2F0] to-[#FFFFFF];
   }
   
   .premium-shadow {
-    @apply shadow-[0_20px_50px_rgba(8,16,36,0.06)];
+    @apply shadow-[0_20px_50px_rgba(14,23,60,0.08)];
+  }
+
+  .premium-card {
+    @apply bg-white rounded-2xl border border-slate-200/80 transition-all duration-300 hover:border-[#0493B1]/40 hover:shadow-[0_16px_36px_rgba(4,147,177,0.12)] hover:-translate-y-1;
   }
 }
 
 @layer components {
+  /* Executive Consulting CTA Buttons with Logo Gradient & Black Touch */
   .btn-primary {
-    @apply relative overflow-hidden inline-flex items-center justify-center text-center bg-primary text-white font-heading font-bold uppercase tracking-widest text-sm px-8 py-3.5 rounded-full transition-all duration-300 shadow-[0_4px_14px_rgba(5,165,199,0.2)] hover:shadow-[0_6px_20px_rgba(5,165,199,0.3)] hover:-translate-y-[2px];
+    @apply relative overflow-hidden inline-flex items-center justify-center text-center bg-gradient-to-r from-[#0493B1] via-[#0E173C] to-[#252122] bg-[length:200%_auto] text-white font-heading font-semibold text-[15px] tracking-tight px-8 py-3.5 rounded-full transition-all duration-300 shadow-[0_4px_18px_rgba(4,147,177,0.35)] hover:shadow-[0_8px_28px_rgba(4,147,177,0.5)] hover:bg-[position:right_center] hover:-translate-y-0.5 active:translate-y-0;
   }
   
-  /* Animated shine effect inside button */
   .btn-primary::after {
     content: '';
-    @apply absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] transition-all duration-700 ease-in-out;
+    @apply absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg] transition-all duration-700 ease-in-out;
   }
   .btn-primary:hover::after {
     @apply left-[200%];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center text-center bg-secondary text-white font-heading font-bold uppercase tracking-widest text-sm px-8 py-3.5 rounded-full transition-all duration-300 hover:bg-secondary/90 shadow-md hover:shadow-lg hover:-translate-y-1;
+    @apply inline-flex items-center justify-center text-center bg-[#0E173C] hover:bg-[#252122] text-white font-heading font-semibold text-[15px] tracking-tight px-8 py-3.5 rounded-full transition-all duration-300 shadow-[0_4px_16px_rgba(14,23,60,0.25)] hover:shadow-[0_8px_24px_rgba(37,33,34,0.35)] hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center px-8 py-3.5 font-heading text-[14px] font-bold tracking-wide transition-all duration-300 rounded-full bg-accent text-secondary hover:bg-primary hover:text-white hover:shadow-[0_8px_20px_rgba(4,147,177,0.25)] hover:-translate-y-[1px] active:translate-y-0;
+    @apply inline-flex items-center justify-center px-8 py-3.5 font-heading text-[15px] font-semibold tracking-tight transition-all duration-300 rounded-full bg-[#E6F7FA] text-[#0493B1] border border-[#B4ECF5] hover:bg-primary hover:text-white hover:border-primary hover:shadow-[0_8px_20px_rgba(4,147,177,0.25)] hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-8 py-3.5 font-heading text-[14px] font-bold tracking-wide transition-all duration-300 rounded-full border-[1.5px] border-border text-secondary hover:border-primary hover:text-primary hover:bg-primary/5 hover:-translate-y-[1px] active:translate-y-0;
+    @apply inline-flex items-center justify-center px-8 py-3.5 font-heading text-[15px] font-semibold tracking-tight transition-all duration-300 rounded-full border border-slate-200 text-slate-800 hover:border-primary hover:text-primary hover:bg-[#E6F7FA]/60 hover:-translate-y-0.5 active:translate-y-0;
   }
 
   /* Section Variants */
@@ -153,42 +197,10 @@
   }
 
   .section-dark {
-    @apply bg-secondary text-white py-20 md:py-28;
+    @apply bg-secondary text-white py-20 md:py-28 relative overflow-hidden;
   }
 
   .section-muted {
-    @apply bg-muted py-20 md:py-28;
+    @apply bg-slate-50/70 py-20 md:py-28 border-y border-slate-100;
   }
-}
-
-@layer utilities {
-  .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_4px_12px_rgba(0,0,0,0.05)];
-  }
-  
-  .glass-dark {
-    @apply bg-secondary/70 backdrop-blur-xl border border-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.2)];
-  }
-  
-  .premium-shadow {
-    @apply shadow-[0_12px_32px_rgba(3,7,18,0.08)];
-  }
-}
-
-/* Custom Effects */
-.text-stroke {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-  color: transparent;
-}
-
-.transition-prozen {
-  @apply transition-all duration-300 ease-in-out;
-}
-
-.font-heading {
-  font-family: var(--font-heading);
-}
-
-.font-body {
-  font-family: var(--font-body);
 }

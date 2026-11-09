@@ -34,7 +34,7 @@ export const EmbedWidget = ({ title, category }: EmbedWidgetProps) => {
       <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-2.5">
           <Code className="w-5 h-5 text-primary" />
-          <h4 className="font-heading font-bold uppercase tracking-wider text-sm">
+          <h4 className="font-heading font-bold uppercase tracking-wider text-sm text-white">
             Feature this {category || "Service"} (Build Backlinks)
           </h4>
         </div>

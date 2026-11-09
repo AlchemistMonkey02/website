@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Incorporation",
+    "question": "What types of business structures can I register with VenturesNodes?",
+    "answer": "We provide end-to-end registration services for Private Limited Companies (Pvt Ltd), Limited Liability Partnerships (LLP), One Person Companies (OPC), Section 8 Companies (NGOs), Partnership Firms, and Sole Proprietorships. Our expert consultants handle all DSC, DIN, name approvals, and SPICe+ Ministry filings."
+  },
+  {
+    "category": "Government Schemes",
+    "question": "How does VenturesNodes help in securing startup government funding like the Seed Fund Scheme?",
+    "answer": "We assist startups in obtaining DPIIT Recognition, drafting detailed project reports (DPRs), preparing pitch decks, choosing appropriate government schemes (like the Startup India Seed Fund, RKVY RAFTAAR, or Samridh Scheme), and navigating incubator presentation rounds successfully."
+  },
+  {
+    "category": "Agri-Tech",
+    "question": "What is the RKVY RAFTAAR scheme, and is my agribusiness eligible?",
+    "answer": "RKVY RAFTAAR is a flagship government grant offering up to ₹20 Lakhs to ₹50 Lakhs for agribusinesses, agricultural startups, and allied activities. If your startup introduces innovation, smart farming, food tech, or post-harvest value addition, you are highly eligible! We guide you step-by-step from screening to grant sanction."
+  },
+  {
+    "category": "Timeline",
+    "question": "How long does it typically take to incorporate a Private Limited Company?",
+    "answer": "The entire incorporation process typically takes between 10 to 15 business days. This timeframe includes obtaining digital signatures (DSC), securing name approval via the MCA, and receiving the official Certificate of Incorporation (COI) along with PAN and TAN."
+  },
+  {
+    "category": "Compliance",
+    "question": "What are ZED and ISO Certifications, and why does my business need them?",
+    "answer": "ZED (Zero Defect Zero Effect) is an MSME rating certification indicating high manufacturing standards with minimal environmental footprint, unlocking substantial capital subsidies. ISO Certifications (like ISO 9001, 14001) demonstrate global operational quality. Both are crucial for bidding on government tenders and earning customer trust."
+  },
+  {
+    "category": "Office Address",
+    "question": "Do I need a commercial physical office address to register a company in India?",
+    "answer": "Yes, you must declare a registered office address during incorporation. However, it does not have to be commercial; you can legally use a residential address (like your home) with a recent utility bill and NOC, or set up a virtual office space with our assistance."
+  }
+]

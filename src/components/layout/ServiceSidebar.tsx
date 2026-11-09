@@ -117,8 +117,8 @@ export const ServiceSidebar = ({ activeSlug }: { activeSlug?: string }) => {
       </div>
 
       {/* Download Section */}
-      <div className="bg-secondary p-10 rounded-md text-white">
-        <h3 className="font-heading text-xl font-bold uppercase mb-8 pb-4 border-b border-white/10">Resources</h3>
+      <div className="bg-secondary p-10 rounded-2xl text-white shadow-xl border border-white/10">
+        <h3 className="font-heading text-xl font-bold uppercase mb-8 pb-4 border-b border-white/10 text-white">Resources</h3>
         <div className="space-y-4">
           <button className="w-full flex items-center justify-between p-4 bg-white/5 hover:bg-primary transition-all rounded-sm group">
             <div className="flex items-center gap-3">

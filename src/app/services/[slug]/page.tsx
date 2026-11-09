@@ -1,12 +1,610 @@
-import { PageHero } from "@/components/layout/PageHero";
-import { ServiceSidebar } from "@/components/layout/ServiceSidebar";
-import { CheckCircle2 } from "lucide-react";
 import { notFound } from "next/navigation";
-import { SocialShare } from "@/components/ui/SocialShare";
-import { getServicePageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import Link from "next/link";
+import { getAllServices, getServiceBySlug } from "@/lib/cms";
+import { ServiceApplyTrigger } from "@/components/sections/ServiceApplyTrigger";
+import { ServiceKnowMoreTrigger } from "@/components/sections/ServiceKnowMoreTrigger";
+import { CustomBlocksRenderer } from "@/components/sections/CustomBlocksRenderer";
+import { 
+  CheckCircle2, 
+  ChevronRight, 
+  Sparkles, 
+  ShieldCheck, 
+  FileText, 
+  PhoneCall, 
+  ArrowRight, 
+  Clock, 
+  TrendingUp, 
+  Award, 
+  HelpCircle, 
+  Layers,
+  Landmark,
+  Share2,
+  Download
+} from "lucide-react";
 
-// Comprehensive StartupFlora Services fallback records
-export const servicesData: Record<string, any> = {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const service: any = getServiceBySlug(slug) || servicesData[slug];
+  if (!service) return { title: "Service Not Found | VenturesNodes" };
+
+  return {
+    title: `${service.title} | VenturesNodes`,
+    description: service.description ? service.description.slice(0, 160) : "Expert startup consulting and scheme advisory from VenturesNodes.",
+    openGraph: {
+      title: `${service.title} | VenturesNodes`,
+      description: service.description ? service.description.slice(0, 160) : "Expert startup consulting from VenturesNodes.",
+      images: [service.image || "/logo.png"],
+    }
+  };
+}
+
+export function generateStaticParams() {
+  const allCmsServices = getAllServices();
+  const slugs = new Set([...Object.keys(servicesData), ...allCmsServices.map((s: any) => s.slug)]);
+  return Array.from(slugs).map((slug) => ({
+    slug: slug,
+  }));
+}
+
+export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const service: any = getServiceBySlug(slug) || servicesData[slug];
+
+  if (!service) {
+    notFound();
+  }
+
+  const allServices = getAllServices();
+  const relatedServices = allServices
+    .filter((s: any) => s.slug !== slug && (s.category === service.category || !service.category))
+    .slice(0, 4);
+
+  // Normalize benefits (with high-value defaults if empty)
+  const benefitsList = (service.benefits && service.benefits.length > 0)
+    ? service.benefits.map((b: any) => typeof b === 'string' ? { title: b, description: "" } : b)
+    : [
+        { title: "Direct Grant & Sanction Access", description: "Direct capital disbursement under official non-dilutive government guidelines." },
+        { title: "Zero Equity Dilution", description: "Maintain 100% founder ownership while securing non-repayable central capital." },
+        { title: "Dedicated Advisory Specialist", description: "One-on-one handholding from preliminary documentation through final committee approval." },
+        { title: "Institutional Compliance", description: "Statutory documentation, audit-ready projections, and committee mock presentations." }
+      ];
+
+  // Normalize features (with high-value defaults if empty)
+  const featuresList = (service.features && service.features.length > 0)
+    ? service.features.map((f: any) => typeof f === 'string' ? { title: f, desc: "" } : f)
+    : [
+        { title: "Scheme Feasibility & Gap Audit", desc: "Thorough audit of your entity classification, stage of innovation, and scheme eligibility." },
+        { title: "Pitch Deck & Financial Modeling", desc: "Institutional 3-year milestone model, unit economics, and use-of-funds roadmap." },
+        { title: "Government Portal Filing", desc: "Accurate submission on official nodal agency portals ensuring zero rejection on technical grounds." },
+        { title: "Presentation & Committee Defense", desc: "Expert guidance for evaluation committee pitch drills and query defense." }
+      ];
+
+  // Normalize process steps
+  const processSteps = typeof service.process === 'string' && service.process.trim().length > 0
+    ? service.process.split(' -> ').map((s: string) => s.trim())
+    : ["Eligibility Audit & KYC", "Project Report & DPR Drafting", "Official Portal Submission", "Committee Presentation & Grant Sanction"];
+
+  // Normalize FAQs (with high-value defaults if empty)
+  const faqsList = (service.faqs && service.faqs.length > 0)
+    ? service.faqs
+    : [
+        {
+          question: `Who is eligible to apply for ${service.title}?`,
+          answer: "Early-stage founders, registered MSMEs, LLPs, and Private Limited companies looking for non-dilutive grants, institutional compliance, or growth advisory are eligible. VenturesNodes provides a free pre-screening to verify your fit."
+        },
+        {
+          question: `How long does the ${service.title} process take?`,
+          answer: "Depending on the scheme and department, applications typically take between 15 to 45 business days. Our consultants handhold your submission from initial paperwork to final grant sanction."
+        },
+        {
+          question: "Are there any hidden costs or equity requirements?",
+          answer: "No. VenturesNodes operates with complete transparency. For government grant schemes, the capital disbursed to your business is 100% non-dilutive."
+        },
+        {
+          question: "What documents are required to begin the advisory process?",
+          answer: "We typically require Certificate of Incorporation / Udyam Certificate, Director KYC (PAN & Aadhaar), company bank statement, and a brief business summary. Our advisory team will assist in preparing all missing documents."
+        }
+      ];
+
+  const documentsList = (service.documents && service.documents.length > 0)
+    ? service.documents
+    : [
+        "Certificate of Incorporation / Udyam Certificate",
+        "PAN & Aadhaar Cards of Founders / Directors",
+        "Company Bank Account Details & Cancelled Cheque",
+        "Investor-Grade Pitch Deck & Executive Summary",
+        "3-Year Milestone Model & Use-of-Funds Projection",
+        "DPIIT Recognition Certificate (if applicable)"
+      ];
+
+  // Fallback Brochure PDF URL and Title with official guidelines
+  const brochureUrl = service.brochure_pdf_url || (slug === 'seed-fund'
+    ? '/uploads/startup_india_seed_fund_brochure.pdf'
+    : '/uploads/venturesnodes_service_guide.pdf');
+  const brochureTitle = service.brochure_pdf_name || (slug === 'seed-fund'
+    ? 'Startup India Seed Fund Scheme (SISFS) Official Guidelines & Brochure'
+    : `${service.title} - Official Guidelines & Service Brochure`);
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": service.title,
+    "description": service.description || "Expert startup consulting and scheme advisory from VenturesNodes.",
+    "provider": {
+      "@type": "Organization",
+      "name": "VenturesNodes",
+      "url": "https://venturesnodes.com"
+    },
+    "serviceType": service.category || "Consulting",
+    "areaServed": "IN",
+    "url": `https://venturesnodes.com/services/${slug}`
+  };
+
+  return (
+    <main className="min-h-screen bg-[#F8FAFC] text-slate-800 antialiased selection:bg-primary/20 selection:text-primary">
+      <JsonLd data={serviceSchema} />
+
+      {/* Hero Section */}
+      <section className="relative pt-52 sm:pt-56 lg:pt-60 pb-16 md:pb-20 bg-gradient-to-b from-secondary via-[#09102A] to-[#050A1C] text-white overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/15 via-transparent to-transparent pointer-events-none"></div>
+        
+        <div className="container-custom relative z-10 max-w-7xl">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-xs md:text-sm font-medium text-slate-400 mb-8 overflow-x-auto whitespace-nowrap">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+            <span className="text-primary truncate" data-cms-field="service_breadcrumb">{service.title}</span>
+          </nav>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8">
+              {/* Trust Badges */}
+              <div className="flex flex-wrap items-center gap-2.5 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/20 text-blue-300 border border-primary/30 shadow-sm" data-cms-field="service_subtitle">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {service.subtitle || "DPIIT Verified Scheme"}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Dedicated 1-on-1 Guidance
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
+                  <Award className="w-3.5 h-3.5 text-primary" /> Pan-India Advisory
+                </span>
+              </div>
+
+              {/* Service Title */}
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-white tracking-tight leading-[1.15] mb-5" data-cms-field="service_title">
+                {service.title}
+              </h1>
+
+              {/* Lead Paragraph */}
+              <p className="text-base sm:text-lg md:text-xl text-slate-300 font-body leading-relaxed max-w-3xl mb-8" data-cms-field="service_lead">
+                {service.description ? service.description.slice(0, 220) + (service.description.length > 220 ? '...' : '') : "End-to-end consulting, grant application structuring, and investor-readiness support by VenturesNodes."}
+              </p>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4">
+                <ServiceApplyTrigger
+                  serviceData={{
+                    serviceTitle: service.title,
+                    serviceSlug: slug,
+                    pricing: service.pricing || service.subtitle,
+                    category: service.category
+                  }}
+                  className="btn-primary inline-flex items-center gap-2 text-sm font-bold px-7 py-4 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all cursor-pointer"
+                >
+                  <PhoneCall className="w-4 h-4" /> Apply for this Service
+                </ServiceApplyTrigger>
+                <Link 
+                  href="/eligibility" 
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
+                >
+                  <TrendingUp className="w-4 h-4 text-primary" /> Check Grant Eligibility
+                </Link>
+              </div>
+            </div>
+
+            {/* Quick Spec Matrix Card */}
+            <div className="lg:col-span-4">
+              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-2xl">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-4 flex items-center gap-2">
+                  <Landmark className="w-4 h-4" /> Scheme Specifications
+                </h3>
+                <div className="space-y-4 text-xs sm:text-sm">
+                  <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                    <span className="text-slate-400">Funding / Value:</span>
+                    <span className="font-bold text-white text-right" data-cms-field="service_pricing">{service.pricing || service.subtitle || "Up to ₹50 Lakhs"}</span>
+                  </div>
+                  <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                    <span className="text-slate-400">Processing Window:</span>
+                    <span className="font-bold text-emerald-400">15 - 45 Business Days</span>
+                  </div>
+                  <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                    <span className="text-slate-400">Eligible Entities:</span>
+                    <span className="font-bold text-white">Pvt Ltd, LLP, MSME</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Consultancy Mode:</span>
+                    <span className="font-bold text-blue-300">1-on-1 Dedicated Advisor</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content Layout */}
+      <section className="py-12 md:py-20">
+        <div className="container-custom max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+            {/* Main Column (8 Cols) */}
+            <div className="lg:col-span-8 space-y-12">
+
+              {/* Service Featured Banner Image */}
+              {service.image && (
+                <div className="rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 bg-white">
+                  <div className="relative aspect-[16/9] w-full">
+                    <img 
+                      src={service.image} 
+                      alt={service.title} 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Comprehensive Overview Card */}
+              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200/80">
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="w-8 h-[2px] bg-primary"></span>
+                  <span className="text-primary font-heading font-bold uppercase tracking-widest text-xs">Program Overview</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold font-heading text-secondary mb-6 leading-tight">
+                  About {service.title}
+                </h2>
+                <div className="text-slate-600 text-base md:text-lg leading-relaxed space-y-4 font-body">
+                  <p className="whitespace-pre-line" data-cms-field="service_description">
+                    {service.description}
+                  </p>
+                </div>
+
+                {/* Unhighlighted Text-Style Clickable 'Know More' Button: changes color on hover, opens modal on click */}
+                <div className="pt-5 mt-6 border-t border-slate-100 flex items-center justify-between">
+                  <ServiceKnowMoreTrigger
+                    serviceData={{
+                      title: service.title,
+                      subtitle: service.subtitle,
+                      description: service.description,
+                      pdfUrl: brochureUrl,
+                      pdfName: brochureTitle,
+                      pricing: service.pricing || service.subtitle,
+                      category: service.category,
+                      slug: slug,
+                      documents: documentsList
+                    }}
+                    className="group/km inline-flex items-center gap-2 text-sm sm:text-base font-bold text-primary hover:text-secondary transition-colors duration-200 cursor-pointer"
+                  >
+                    <span className="underline underline-offset-4 decoration-primary/40 group-hover/km:decoration-secondary">Know More</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover/km:translate-x-1" />
+                  </ServiceKnowMoreTrigger>
+                </div>
+              </div>
+
+              {/* Key Deliverables / Features Grid */}
+              {featuresList.length > 0 && (
+                <div>
+                  <div className="flex items-center gap-2 mb-6">
+                    <span className="w-8 h-[2px] bg-primary"></span>
+                    <span className="text-primary font-heading font-bold uppercase tracking-widest text-xs">Core Deliverables</span>
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-bold font-heading text-secondary mb-8">
+                    What You Get with VenturesNodes
+                  </h3>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {featuresList.map((feat: any, idx: number) => (
+                      <div 
+                        key={idx}
+                        className="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-primary/30 transition-all duration-300 flex flex-col"
+                      >
+                        <div className="w-10 h-10 rounded-xl bg-sky-50 text-primary flex items-center justify-center font-bold mb-4">
+                          0{idx + 1}
+                        </div>
+                        <h4 className="font-heading font-bold text-secondary text-lg mb-2">
+                          {feat.title}
+                        </h4>
+                        <p className="text-slate-600 text-sm leading-relaxed">
+                          {feat.desc || "Comprehensive support and advisory deliverables tailored to statutory guidelines."}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Key Benefits Bento Box */}
+              {benefitsList.length > 0 && (
+                <div className="bg-gradient-to-br from-[#0B254C] via-[#0E356D] to-[#0A2244] text-white rounded-3xl p-8 md:p-12 shadow-xl border border-blue-400/25">
+                  <span className="text-xs font-bold uppercase tracking-widest text-blue-300 mb-2 block">
+                    Strategic Advantages
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-8">
+                    Key Benefits for Your Startup
+                  </h3>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {benefitsList.map((ben: any, idx: number) => (
+                      <div key={idx} className="flex items-start gap-4 p-5 rounded-2xl bg-white/5 border border-white/10">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                        <div>
+                          <h5 className="font-bold text-white text-base mb-1">{ben.title}</h5>
+                          {ben.description && (
+                            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">{ben.description}</p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step-by-Step Execution Process */}
+              <div>
+                <div className="flex items-center gap-2 mb-6">
+                  <span className="w-8 h-[2px] bg-primary"></span>
+                  <span className="text-primary font-heading font-bold uppercase tracking-widest text-xs">Consultancy Roadmap</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold font-heading text-secondary mb-8">
+                  Step-by-Step Approval Process
+                </h3>
+
+                <div className="space-y-4">
+                  {processSteps.map((step: string, idx: number) => (
+                    <div 
+                      key={idx}
+                      className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-5 hover:border-primary/40 transition-all"
+                    >
+                      <div className="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-lg shrink-0 shadow-md shadow-primary/20">
+                        0{idx + 1}
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-heading font-bold text-secondary text-base sm:text-lg mb-1">
+                          {step}
+                        </h4>
+                        <p className="text-slate-500 text-xs sm:text-sm">
+                          Handled directly by our senior grant specialists ensuring complete regulatory precision.
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Mandatory Documents Checklist */}
+              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200/80">
+                <div className="flex items-center gap-2 mb-4">
+                  <FileText className="w-4 h-4 text-primary" />
+                  <span className="text-primary font-heading font-bold uppercase tracking-widest text-xs">Documentation</span>
+                </div>
+                <h3 className="text-2xl font-bold font-heading text-secondary mb-6">
+                  Documents Required to Apply
+                </h3>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {documentsList.map((doc: any, idx: number) => {
+                    const docTitle = typeof doc === 'string' ? doc : (doc.title || doc.name);
+                    return (
+                      <div key={idx} className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs sm:text-sm font-medium text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                        <span>{docTitle}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* FAQ Accordion */}
+              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200/80">
+                <div className="flex items-center gap-2 mb-4">
+                  <HelpCircle className="w-4 h-4 text-primary" />
+                  <span className="text-primary font-heading font-bold uppercase tracking-widest text-xs">FAQs</span>
+                </div>
+                <h3 className="text-2xl font-bold font-heading text-secondary mb-8">
+                  Frequently Asked Questions
+                </h3>
+
+                <div className="space-y-4">
+                  {faqsList.map((faq: any, idx: number) => (
+                    <div key={idx} className="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+                      <h4 className="font-heading font-bold text-secondary text-base mb-2">
+                        {faq.question}
+                      </h4>
+                      <p className="text-slate-600 text-sm leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom High-Converting Founder CTA Card */}
+              <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-br from-secondary via-[#0C1B2E] to-[#0A1626] text-white shadow-xl relative overflow-hidden">
+                <div className="relative z-10 max-w-2xl">
+                  <span className="text-xs font-bold uppercase tracking-widest text-primary mb-2 block">
+                    Zero Risk Advisory
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-4 leading-tight">
+                    Ready to Apply for {service.title}?
+                  </h3>
+                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+                    Let our certified grant and legal specialists evaluate your eligibility, prepare compliant documentation, and present your startup to institutional committees.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <ServiceApplyTrigger 
+                      serviceData={{
+                        serviceTitle: service.title,
+                        serviceSlug: slug,
+                        pricing: service.pricing || service.subtitle,
+                        category: service.category
+                      }}
+                      className="btn-primary px-7 py-4 text-sm font-bold rounded-xl shadow-lg shadow-primary/25 cursor-pointer"
+                    >
+                      Book Free Consultation &rarr;
+                    </ServiceApplyTrigger>
+                    <a 
+                      href="tel:+917023149122" 
+                      className="px-6 py-4 rounded-xl text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all flex items-center gap-2"
+                    >
+                      <PhoneCall className="w-4 h-4 text-primary" /> +91 70231 49122
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Sticky Sidebar (4 Cols) */}
+            <aside className="lg:col-span-4 space-y-8">
+              <div className="sticky top-28 space-y-6">
+
+                {/* Instant Application Card */}
+                <div className="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80">
+                  <h4 className="font-heading font-bold text-secondary text-lg mb-2">
+                    Apply for this Service
+                  </h4>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                    Connect with a senior consultant for a confidential 1-on-1 strategy call.
+                  </p>
+
+                  <ServiceApplyTrigger 
+                    serviceData={{
+                      serviceTitle: service.title,
+                      serviceSlug: slug,
+                      pricing: service.pricing || service.subtitle,
+                      category: service.category
+                    }}
+                    className="block text-center w-full py-3.5 px-4 bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl transition-all shadow-md shadow-primary/25 mb-4 cursor-pointer"
+                  >
+                    Schedule Free Consultation &rarr;
+                  </ServiceApplyTrigger>
+
+                  <a 
+                    href={`https://api.whatsapp.com/send?phone=917023149122&text=${encodeURIComponent(`Hi VenturesNodes, I want to apply for ${service.title}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm"
+                  >
+                    <span>💬 Chat on WhatsApp</span>
+                  </a>
+                </div>
+
+                {/* Know More & Guidelines Card in Sidebar */}
+                <div className="bg-gradient-to-br from-slate-900 to-secondary text-white rounded-3xl p-6 border border-white/10 shadow-lg">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 text-[#38BDF8] flex items-center justify-center font-extrabold text-xs shadow-md">
+                      <FileText className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 block">Scheme Blueprint</span>
+                      <h4 className="font-heading font-bold text-white text-sm line-clamp-1" id="sidebar-pdf-brochure-heading">
+                        {brochureTitle}
+                      </h4>
+                    </div>
+                  </div>
+                  <p className="text-slate-300 text-xs leading-relaxed mb-4">
+                    Explore eligibility criteria, funding disbursement phases, and download official PDF guidelines.
+                  </p>
+                  <ServiceKnowMoreTrigger
+                    serviceData={{
+                      title: service.title,
+                      subtitle: service.subtitle,
+                      description: service.description,
+                      pdfUrl: brochureUrl,
+                      pdfName: brochureTitle,
+                      pricing: service.pricing || service.subtitle,
+                      category: service.category,
+                      slug: slug,
+                      documents: documentsList
+                    }}
+                    className="group/km inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-300 hover:text-white transition-colors duration-200 cursor-pointer pt-2"
+                  >
+                    <span className="underline underline-offset-4 decoration-blue-400/50 group-hover/km:decoration-white">Know More & Download PDF</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/km:translate-x-1" />
+                  </ServiceKnowMoreTrigger>
+                </div>
+
+                {/* Free Eligibility Assessment Card */}
+                <div className="bg-gradient-to-br from-slate-900 to-secondary text-white rounded-3xl p-7 shadow-xl">
+                  <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-2">
+                    <TrendingUp className="w-4 h-4" /> Instant Assessment
+                  </div>
+                  <h4 className="font-heading font-bold text-lg text-white mb-2 leading-snug">
+                    Are You Eligible for Grants & Subsidies?
+                  </h4>
+                  <p className="text-slate-300 text-xs leading-relaxed mb-5">
+                    Answer 4 quick questions to get an automated grant feasibility report from our advisory algorithm.
+                  </p>
+                  <Link 
+                    href="/eligibility" 
+                    className="block text-center w-full py-3 px-4 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all"
+                  >
+                    Check Eligibility Now &rarr;
+                  </Link>
+                </div>
+
+                {/* Related Services in Category */}
+                {relatedServices.length > 0 && (
+                  <div className="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80">
+                    <h4 className="font-heading font-bold text-secondary text-base uppercase tracking-wider mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-primary" /> Related Services
+                    </h4>
+                    <div className="space-y-3">
+                      {relatedServices.map((rel: any) => (
+                        <Link 
+                          key={rel.slug} 
+                          href={`/services/${rel.slug}`}
+                          className="group block p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200"
+                        >
+                          <div className="text-xs font-semibold text-primary mb-1">{rel.subtitle || "Govt Scheme"}</div>
+                          <div className="text-sm font-bold text-secondary group-hover:text-primary transition-colors flex items-center justify-between">
+                            <span>{rel.title}</span>
+                            <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary" />
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Assurance Box */}
+                <div className="p-5 rounded-2xl bg-sky-50/60 border border-sky-100/80 text-center">
+                  <ShieldCheck className="w-8 h-8 text-primary mx-auto mb-2" />
+                  <div className="font-bold text-secondary text-xs uppercase tracking-wider mb-1">
+                    VenturesNodes Assurance
+                  </div>
+                  <p className="text-slate-600 text-xs leading-relaxed">
+                    100% Confidentiality & Data Security. No hidden costs. Certified DPIIT & Corporate Advisory.
+                  </p>
+                </div>
+
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+      <CustomBlocksRenderer blocks={service.custom_blocks} />
+    </main>
+  );
+}
+
+// Fallback services dictionary for static rendering
+const servicesData: Record<string, any> = {
   "agri-preneur-cohort": { title: "Agri-Preneur Cohort", subtitle: "Upto ₹20 Lakh Funding", description: "Specialized funding and mentorship for agricultural startups.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Expert Mentorship", "Seed Funding", "Market Access"], features: [{title:"Agri-Tech Focus", desc:"Dedicated support for agricultural innovation."}], process: "Apply -> Pitch -> Get Funded" },
   "seed-fund": { title: "Seed Fund", subtitle: "Upto ₹25 Lakh Funding", description: "Early-stage financial support for startups under the Startup India Seed Fund Scheme (SISFS).", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["No collateral required", "Easy application process", "Fast disbursement"], features: [{title:"Early Stage Focus", desc:"Perfect for prototype development to market entry phase."}], process: "DPIIT Recognition -> Online Application -> Incubator Pitch -> Funding" },
   "rkvy-raftaar": { title: "RKVY RAFTAAR", subtitle: "Upto ₹50 Lakh Funding", description: "Remunerative Approaches for Agriculture and Allied Sectors Rejuvenation. A scheme to promote agri-entrepreneurship and agribusiness by providing financial support and nurturing the incubation ecosystem.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["High grant amount", "Government backing", "Incubation support"], features: [{title:"Agri-business Innovation", desc:"Specifically targeted at agriculture-based innovative businesses."}], process: "Application submission -> Committee Review -> Grant Approval" },
@@ -15,528 +613,6 @@ export const servicesData: Record<string, any> = {
   "samridh-scheme": { title: "Samridh Scheme", subtitle: "Upto ₹25 Lakh Funding", description: "Startup Accelerators of MeitY for Product Innovation, Development and growth to support IT based startups to scale their products.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["IT sector focus", "Accelerator matching", "Market access support"], features: [{title:"Software & IT Ecosystem", desc:"Dedicated for software product startups looking for acceleration."}], process: "MeitY Portal Application -> Selection by Accelerator -> Fund Disbursement" },
   "pmmy-scheme": { title: "PMMY Scheme", subtitle: "Upto ₹50 Lakh Loan", description: "Pradhan Mantri Mudra Yojana for non-corporate, non-farm small/micro enterprises to provide them with easy credit.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Shishu, Kishore, Tarun loan categories", "Easy access to working capital"], features: [{title:"Micro-finance Priority", desc:"Best suited for small vendors, traders, and service providers."}], process: "Business Plan Prep -> Bank Branch Visit -> Loan Sanction" },
   "pmegp-scheme": { title: "PMEGP Scheme", subtitle: "Upto ₹40 Lakh Loan", description: "Prime Minister's Employment Generation Programme is a credit-linked subsidy scheme to generate employment opportunities.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Government margin money subsidy attached", "Employment generation focus"], features: [{title:"Manufacturing & Service Focus", desc:"Ideal for setting up new micro-enterprise projects."}], process: "Online Application -> KVIC/DIC Approval -> Bank Sanction -> Subsidy Claim" },
-  
   "startup-india": { title: "Startup India Registration", subtitle: "DPIIT Recognition", description: "Get recognized by Startup India and unlock access to grants, incubators, and government support like tax exemptions.", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2000&auto=format&fit=crop", benefits: ["Tax Exemption", "Easy Patent Filing", "Government Tenders"], features: [{title:"Official Recognition", desc:"Get your startup officially certified by the government."}], process: "Document Prep -> DPIIT Submission -> Certificate Issuance" },
-  "udyam-registration": { title: "MSME Udyam Registration", subtitle: "MSME Recognition", description: "Register your business as an MSME to access collateral-free loans, subsidies, and government tender priority.", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop", benefits: ["Collateral Free Loans", "Subsidy on Patents", "Protection against delayed payments"], features: [{title:"MSME Benefits", desc:"Unlock a host of state and central government incentives."}], process: "Aadhaar Verification -> Udyam Portal Submission -> Certificate Generation" },
-  "government-grants": { title: "Government Grants", subtitle: "Non-dilutive Capital", description: "Navigate and apply for state and central government grants tailored for innovative startups.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Zero Equity Dilution", "High Capital Infusion", "Government Backing"], features: [{title:"Grant Discovery", desc:"We match your startup with the right government scheme."}], process: "Eligibility Check -> Proposal Drafting -> Pitching -> Disbursement" },
-  "incubation-support": { title: "Incubation Support", subtitle: "Ecosystem Access", description: "Connect with the right incubators across India to get mentorship, lab facilities, and early-stage funding.", image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=2000&auto=format&fit=crop", benefits: ["Mentorship", "Workspace & Labs", "Networking Opportunities"], features: [{title:"Incubator Matching", desc:"We bridge the gap between founders and top incubators."}], process: "Profile Assessment -> Incubator Application -> Pitch Preparation -> Incubation" },
-  "startup-funding-consultancy": { title: "Startup Funding Consultancy", subtitle: "Raise Capital Strategically", description: "Expert guidance on raising venture capital, angel investment, and seed funds. We help you prepare pitch decks and financial models.", image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2000&auto=format&fit=crop", benefits: ["Valuation Strategy", "Investor Network Access", "Term Sheet Guidance"], features: [{title:"End-to-end Fundraising", desc:"From pitch deck to money in the bank."}], process: "Financial Modeling -> Pitch Deck -> Investor Outreach -> Due Diligence" },
-  
-  "start-one-person-company": { title: "Start One Person Company", subtitle: "StartMyBusiness Module", description: "Register your One Person Company (OPC) easily with our guided legal process. An OPC gives a single promoter full control over the company while limiting his/her liability.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Limited liability protection", "Single ownership and full control", "Corporate legal identity"], features: [{title:"Separate Legal Entity", desc:"Your business exists separately from you, protecting personal assets."}], process: "Obtain DIN/DSC -> Name Approval -> Filing of MoA & AoA -> Certificate of Incorporation" },
-  "register-llp": { title: "Register LLP in 15 Days", subtitle: "StartMyBusiness Module", description: "Form a Limited Liability Partnership (LLP) quickly and efficiently. LLPs offer the flexibility of a partnership with the limited liability benefits of a corporation.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Operational flexibility", "Limited liability for partners", "Lower compliance burden compared to Pvt Ltd"], features: [{title:"Hybrid Structure", desc:"Combines the best features of both a traditional company and a partnership firm."}], process: "Digital Signature Certificate (DSC) -> Name Reservation -> LLP Agreement Drafting -> Incorporation" },
-  "section-8-company": { title: "Section 8 Company", subtitle: "StartMyBusiness Module", description: "Register an NGO or non-profit organization legally under Section 8 of the Companies Act to promote commerce, art, science, sports, education, research, or social welfare.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Tax exemptions under IT Act", "No minimum capital requirement", "High credibility among donors"], features: [{title:"Social Cause Commitment", desc:"Revenues are strictly applied to promote the charitable objectives of the company."}], process: "Apply for License -> Incorporation Filing -> Apply for 12A/80G Registrations" },
-  "register-private-limited": { title: "Register Private Limited Company", subtitle: "StartMyBusiness Module", description: "Incorporate a Private Limited Company (Pvt Ltd) - the most popular, scalable, and investor-friendly business structure for ambitious startups in India.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Highly fundable by VC/Angel investors", "Limited Liability for shareholders", "High market credibility"], features: [{title:"Scalability & Equity", desc:"Easily issue ESOPs and raise venture capital through equity dilution."}], process: "Name Approval via RUN -> Drafting MoA/AoA -> SPICe+ Filing -> Issuance of COI, PAN, and TAN" },
-  "company-incorporation": { title: "Company Incorporation", subtitle: "StartMyBusiness Module", description: "Incorporate a Private Limited Company (Pvt Ltd) - the most popular, scalable, and investor-friendly business structure for ambitious startups in India.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Highly fundable by VC/Angel investors", "Limited Liability for shareholders", "High market credibility"], features: [{title:"Scalability & Equity", desc:"Easily issue ESOPs and raise venture capital through equity dilution."}], process: "Name Approval via RUN -> Drafting MoA/AoA -> SPICe+ Filing -> Issuance of COI, PAN, and TAN" },
-  "register-partnership": { title: "Register Your Partnership Firm", subtitle: "StartMyBusiness Module", description: "Easy and quick registration for traditional partnership firms. Ideal for small businesses with multiple co-founders who want minimal regulatory compliance.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Minimal statutory compliance", "Easy and inexpensive formation", "Flexibility in operation"], features: [{title:"Traditional Agreement", desc:"Governed simply by a mutual Partnership Deed between the partners."}], process: "Drafting Partnership Deed -> Notarization -> Registrar of Firms (RoF) Registration" },
-  "12a-80g-registration": { title: "Get 12A and 80G Registration", subtitle: "StartMyBusiness Module", description: "Crucial tax exemption registrations for NGOs, Trusts, and Section 8 Companies. These registrations make your organization's income tax-free and allow donors to claim tax deductions.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Tax-free organizational income", "Donor income tax deduction benefits", "Eligibility for government grants"], features: [{title:"NGO Funding Essential", desc:"Absolutely crucial for legally accepting large donations and CSR funds."}], process: "Document Collation -> Form 10A Application -> Income Tax Commissioner (CIT) Approval" },
-  
-  "enhance-credibility-zed": { title: "Enhance Business Credibility ZED", subtitle: "RegisterMyBusiness Module", description: "Zero Defect Zero Effect (ZED) certification for MSMEs to encourage and enable them for manufacturing of quality products while ensuring minimal impact on the environment.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Quality assurance recognition", "Access to government subsidies", "Improved global competitiveness"], features: [{title:"Quality & Ecology", desc:"Focuses on global quality standards with zero ecological footprint."}], process: "Online Registration -> Desktop Assessment -> Site Audit -> Certification Issuance" },
-  "iso-certification": { title: "Go Global with ISO Certification", subtitle: "RegisterMyBusiness Module", description: "Get ISO certified to prove your quality management standards globally. ISO certification enhances your brand reputation and is often a prerequisite for international trade and government tenders.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Global brand recognition", "Increased customer trust", "Eligibility for high-value tenders"], features: [{title:"International Standards", desc:"Strict adherence to globally recognized quality and operational standards."}], process: "Gap Analysis Audit -> Process Correction -> Final Audit -> ISO Certification Grant" },
-  "gst-registered": { title: "Get Your Business GST Registered", subtitle: "RegisterMyBusiness Module", description: "Quick and hassle-free Goods and Services Tax (GST) registration. Mandatory for businesses exceeding the turnover threshold or engaging in inter-state supply of goods/services.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Ability to claim Input Tax Credit (ITC)", "Legal compliance and recognition", "Inter-state sales authorization"], features: [{title:"Unified Taxation", desc:"Integration into India's unified indirect tax system."}], process: "Document submission on GST Portal -> ARN Generation -> Document Verification -> GSTIN Issuance" },
-  
-  "manufacturing-funding": { title: "Manufacturing Funding", subtitle: "FundMyBusiness Module", description: "Specific funding avenues, term loans, and capital subsidies tailored for the manufacturing sector to boost production capacity and technological advancement.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Machinery purchase loans", "Capital subsidy access", "Longer repayment tenures"], features: [{title:"Capex Centric", desc:"Designed for heavy capital expenditure and infrastructure development."}], process: "Detailed Project Report (DPR) Prep -> Bank/Govt Nodal Agency Application -> Approval" },
-  "trading-business-boost": { title: "Boost Your Trading Business", subtitle: "FundMyBusiness Module", description: "Working capital loans, Cash Credit (CC), and Overdraft (OD) facilities specifically designed for traders, distributors, and wholesalers to maintain healthy cash flows.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Instant working capital access", "Overdraft facilities", "Inventory financing"], features: [{title:"Liquidity Management", desc:"Ensures you have the cash flow needed to manage inventory and receivables."}], process: "Financial Health Assessment -> Collateral Evaluation -> Loan Sanction and Disbursement" },
-  
-  "labour-id-registration": { title: "Quick Labour ID Registration", subtitle: "ProtectMyBusiness Module", description: "Ensure complete legal compliance with state and central labour laws with quick Shops & Establishments and Labour ID registration.", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop", benefits: ["Complete legal compliance", "Employee welfare assurance", "Avoidance of statutory penalties"], features: [{title:"Statutory Requirement", desc:"Mandatory legal prerequisite for hiring and managing employees."}], process: "Document Collation -> Online Application Submission -> Labour Inspector Review -> License Grant" },
-
-  // IT Services
-  "web-development": { 
-    title: "Custom Web Development", 
-    subtitle: "Scalable & Secure Solutions", 
-    description: "We build scalable, high-performance websites and web applications tailored to your specific business needs. From corporate websites to complex SaaS platforms, our expert team delivers robust digital experiences.", 
-    image: "https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2000&auto=format&fit=crop", 
-    benefits: [{title: "Responsive Design", description: "Flawless experience across all devices."}, {title: "SEO Optimized", description: "Built with search engine best practices from day one."}, {title: "High Performance", description: "Lightning-fast load times for better conversion."}], 
-    features: [{title:"Full-Stack Expertise", desc:"Next.js, React, Node.js, and modern cloud architecture."}, {title:"Custom CMS", desc:"Easy content management tailored to your team."}], 
-    process: "Discovery & Planning -> UI/UX Design -> Development -> Testing & Launch" 
-  },
-  "mobile-app-development": { 
-    title: "Mobile App Development", 
-    subtitle: "iOS & Android", 
-    description: "Native and cross-platform mobile applications designed to engage your users and grow your business. We handle everything from concept to App Store deployment.", 
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=2000&auto=format&fit=crop", 
-    benefits: [{title: "Cross-Platform", description: "Reach both iOS and Android users efficiently."}, {title: "Intuitive UX", description: "User-centric design for higher retention."}, {title: "Scalable Backend", description: "Robust APIs to power your mobile experience."}], 
-    features: [{title:"React Native & Flutter", desc:"Modern frameworks for rapid, high-quality development."}, {title:"Store Optimization", desc:"ASO strategies to help your app get discovered."}], 
-    process: "Wireframing -> Prototyping -> Development -> App Store Submission" 
-  },
-  "mvp-development": {
-    title: "MVP Development",
-    subtitle: "Launch in 4-8 Weeks",
-    description: "Rapidly build and launch a Minimum Viable Product (MVP) to validate your startup idea. We focus on core functionalities to get your product into the hands of users and investors as quickly as possible.",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Fast Time to Market", description: "Launch weeks or months faster than traditional agencies."}, {title: "Cost Effective", description: "Focus your budget only on features that matter most."}, {title: "Investor Ready", description: "Show traction with a working, polished prototype."}],
-    features: [{title:"Agile Sprints", desc:"Weekly deliverables and constant communication."}, {title:"Scalable Architecture", desc:"Built so you don't have to rewrite everything when you grow."}],
-    process: "Feature Scoping -> Rapid Prototyping -> Core Development -> Beta Launch"
-  },
-  "ui-ux-design": {
-    title: "UI/UX Design & Prototyping",
-    subtitle: "Validate Before Coding",
-    description: "Beautiful, user-centric interfaces designed in Figma. We create clickable, high-fidelity prototypes that look and feel like a real app, perfect for pitching to investors before spending money on engineering.",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Zero Development Risk", description: "Test the user flow perfectly before writing code."}, {title: "Investor Wow Factor", description: "Raise money on the strength of a stunning prototype."}, {title: "User Tested", description: "Identify friction points early."}],
-    features: [{title:"High-Fidelity Figma", desc:"Pixel-perfect designs handed off seamlessly to developers."}, {title:"Design Systems", desc:"Reusable components for long-term consistency."}],
-    process: "Wireframing -> Visual Design -> Interactive Prototyping -> User Testing"
-  },
-  "cloud-infrastructure": { 
-    title: "Cloud Infrastructure Setup", 
-    subtitle: "AWS, Azure, GCP", 
-    description: "Secure, scalable, and cost-effective cloud architecture setup. We help startups migrate to the cloud or build cloud-native applications from scratch.", 
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop", 
-    benefits: [{title: "High Availability", description: "99.99% uptime guarantees for your services."}, {title: "Cost Optimization", description: "Pay only for what you use with auto-scaling."}, {title: "Enterprise Security", description: "Best-in-class data protection and compliance."}], 
-    features: [{title:"DevOps Pipeline", desc:"Automated CI/CD for faster, reliable deployments."}, {title:"Serverless Architecture", desc:"Modern infrastructure that scales automatically."}], 
-    process: "Architecture Audit -> Cloud Strategy -> Migration/Setup -> Ongoing Management" 
-  },
-
-  // AI Services
-  "custom-ai-chatbots": {
-    title: "Custom AI Chatbots",
-    subtitle: "24/7 Customer Support",
-    description: "Deploy intelligent customer service agents trained directly on your business data. Our custom LLM-powered chatbots understand context, resolve queries instantly, and escalate complex issues to human agents.",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Reduce Support Costs", description: "Automate up to 80% of routine customer inquiries."}, {title: "Instant Responses", description: "Zero wait time for your customers, 24/7."}, {title: "Data Secure", description: "Built with privacy in mind; your proprietary data is protected."}],
-    features: [{title:"RAG Architecture", desc:"Retrieval-Augmented Generation ensures responses are based solely on your documents."}, {title:"Multi-Channel Integration", desc:"Deploy on WhatsApp, Website, and Facebook Messenger."}],
-    process: "Data Collection -> Model Training -> Testing & Refinement -> Deployment"
-  },
-  "ai-workflow-automation": {
-    title: "AI Workflow Automation",
-    subtitle: "Scale Without Hiring",
-    description: "Automate repetitive tasks and accelerate business processes with AI agents. We build custom automations that connect your CRMs, emails, and internal tools using intelligent decision-making logic.",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Eliminate Human Error", description: "Consistent and accurate task execution."}, {title: "Save Thousands of Hours", description: "Free your team to focus on high-value creative work."}, {title: "Instant Scalability", description: "Handle 10x the volume without adding headcount."}],
-    features: [{title:"Intelligent Routing", desc:"AI parses incoming emails and routes them automatically."}, {title:"Automated Data Entry", desc:"Extract data from invoices and PDFs directly into your CRM."}],
-    process: "Process Audit -> AI Strategy -> Building Workflows -> Team Onboarding"
-  },
-  "predictive-analytics": {
-    title: "Predictive Analytics",
-    subtitle: "Data-Driven Decisions",
-    description: "Harness machine learning models to forecast trends, customer behavior, and inventory needs. Stop guessing and start making strategic decisions backed by your own historical data.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Demand Forecasting", description: "Optimize inventory and avoid stockouts."}, {title: "Churn Prediction", description: "Identify at-risk customers before they leave."}, {title: "Price Optimization", description: "Dynamic pricing models to maximize revenue."}],
-    features: [{title:"Custom ML Models", desc:"Built specifically for your industry's unique variables."}, {title:"Interactive Dashboards", desc:"Real-time visualization of predictions and metrics."}],
-    process: "Data Cleaning -> Feature Engineering -> Model Training -> Dashboard Integration"
-  },
-  "ai-readiness-audit": {
-    title: "AI Readiness Audit",
-    subtitle: "Strategic AI Implementation",
-    description: "A comprehensive consulting engagement for non-tech MSMEs. We analyze your workflows, identify massive time-sinks, and provide a roadmap for exactly which AI tools can save you money and how to deploy them.",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Stop Wasting Money", description: "Identify inefficient processes instantly."}, {title: "Clear Roadmap", description: "Know exactly which AI tools to buy and how to configure them."}, {title: "Team Upskilling", description: "We train your staff on how to use new AI technologies."}],
-    features: [{title:"Process Mining", desc:"Deep dive into how your employees currently spend their time."}, {title:"Vendor Selection", desc:"Unbiased recommendations for off-the-shelf vs custom AI."}],
-    process: "Discovery -> Workflow Observation -> Opportunity Mapping -> Strategic Roadmap Delivery"
-  },
-  "custom-ai-voice-agents": {
-    title: "Custom AI Voice Agents",
-    subtitle: "Automated Phone Support & Sales",
-    description: "Deploy highly conversational, low-latency AI voice agents that handle inbound support calls, book appointments, and run outbound lead qualification campaigns 24/7.",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "24/7 Availability", description: "Answer every customer call instantly without delay."}, {title: "Zero Waiting Times", description: "Scale calls concurrently to handle peak volume."}, {title: "Integration Ready", description: "Automatically update CRM records and schedule meetings during the call."}],
-    features: [{title: "Natural Conversations", desc: "Low latency voice responses that sound human and understanding."}, {title: "Multi-language Support", desc: "Speak to customers in their preferred regional languages."}],
-    process: "Script Drafting -> Voice Synthesis -> Logic Integration -> Live Testing"
-  },
-  "ai-powered-ads": {
-    title: "AI Powered Ads",
-    subtitle: "Maximize Marketing ROI",
-    description: "Leverage machine learning algorithms to design, deploy, and continuously optimize digital ad campaigns across search, social, and display channels for the highest conversion rates.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Higher Conversion Rates", description: "Target the exact audiences most likely to buy your product."}, {title: "Lower Customer Acquisition Costs (CAC)", description: "Optimize bidding strategies in real-time to save budget."}, {title: "Automated Ad Copy & Creatives", description: "Generate and test hundreds of ad variations automatically."}],
-    features: [{title: "Audience Prediction", desc: "AI models segment and find high-intent potential customers."}, {title: "Smart Budget Allocation", desc: "Automatically shifts budget to top-performing ad sets."}],
-    process: "Setup Conversion Tracking -> AI Audience Mapping -> Creative Generation -> Live Optimization"
-  },
-
-  // Marketing Services
-  "seo-services": { 
-    title: "Search Engine Optimization (SEO)", 
-    subtitle: "Dominate Search Results", 
-    description: "Rank higher on Google, drive organic traffic to your business, and outpace your competitors with our data-driven SEO strategies.", 
-    image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?q=80&w=2000&auto=format&fit=crop", 
-    benefits: [{title: "Increased Organic Traffic", description: "Consistent, free traffic from search engines."}, {title: "Higher Conversion Rates", description: "Target users actively searching for your services."}, {title: "Long-term ROI", description: "SEO provides compounding returns over time."}], 
-    features: [{title:"Technical SEO Audit", desc:"Fixing underlying issues that hold your site back."}, {title:"Content Strategy", desc:"Creating high-value content that ranks and converts."}], 
-    process: "Site Audit -> Keyword Research -> On-Page Optimization -> Link Building" 
-  },
-  "social-media": { 
-    title: "Social Media Management", 
-    subtitle: "Build Your Brand", 
-    description: "Build brand awareness, engage with your audience across platforms, and convert followers into loyal customers with our comprehensive social media management.", 
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=2000&auto=format&fit=crop", 
-    benefits: [{title: "Brand Awareness", description: "Get your business in front of the right audience."}, {title: "Community Engagement", description: "Build relationships with your target market."}, {title: "Visual Storytelling", description: "Professional graphics and video content."}], 
-    features: [{title:"Multi-Platform Strategy", desc:"Instagram, LinkedIn, Twitter, and Facebook."}, {title:"Analytics & Reporting", desc:"Track growth and engagement with detailed reports."}], 
-    process: "Audience Analysis -> Content Calendar Creation -> Publishing -> Community Management" 
-  },
-  "performance-marketing": { 
-    title: "Performance Marketing", 
-    subtitle: "Data-Driven ROI", 
-    description: "Data-driven ad campaigns designed to maximize your ROI. We manage Google Ads, Facebook Ads, and LinkedIn Ads to generate high-quality leads.", 
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop", 
-    benefits: [{title: "Immediate Results", description: "Start generating leads and sales instantly."}, {title: "Targeted Audience", description: "Reach exact demographics and interests."}, {title: "Measurable ROI", description: "Track every penny spent and earned."}], 
-    features: [{title:"A/B Testing", desc:"Continuous optimization of ad creatives and copy."}, {title:"Retargeting Campaigns", desc:"Bring back visitors who didn't convert initially."}], 
-    process: "Campaign Strategy -> Ad Creation -> Launch -> Optimization & Scaling" 
-  },
-  "b2b-lead-generation": {
-    title: "B2B Lead Generation",
-    subtitle: "Automate Your Sales Pipeline",
-    description: "Fill your sales pipeline predictably with automated cold-email systems and highly targeted LinkedIn outreach. We handle the data scraping, copywriting, and inbox management.",
-    image: "https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Predictable Revenue", description: "A steady flow of meetings booked on your calendar."}, {title: "Scale Outreach", description: "Contact thousands of ideal prospects every month."}, {title: "Done-for-You", description: "Focus on closing deals, not prospecting."}],
-    features: [{title:"Advanced Personalization", desc:"AI-driven icebreakers that increase reply rates."}, {title:"Deliverability Setup", desc:"Technical configuration to ensure emails avoid the spam folder."}],
-    process: "Targeting Strategy -> Domain Setup -> Copywriting -> Launch & Meeting Booking"
-  },
-  "brand-identity": {
-    title: "Brand Identity Setup",
-    subtitle: "Look Premium Instantly",
-    description: "Build trust with investors and enterprise clients through a cohesive, professional brand identity. We design logos, color palettes, typography, and complete corporate stationery.",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Instant Credibility", description: "Look like a well-funded, established corporation."}, {title: "Brand Consistency", description: "Unified aesthetic across your website, pitch deck, and socials."}, {title: "Memorable Impact", description: "Stand out in a crowded market."}],
-    features: [{title:"Comprehensive Guidelines", desc:"A rulebook for how to use your new brand assets."}, {title:"Social Media Kits", desc:"Ready-to-use templates for LinkedIn and Instagram."}],
-    process: "Discovery & Moodboarding -> Concept Creation -> Refinement -> Final Asset Delivery"
-  },
-  "influencer-marketing": {
-    title: "Influencer Marketing",
-    subtitle: "Amplify Your Reach",
-    description: "Leverage industry leaders and niche creators to amplify your brand's credibility. We handle the end-to-end process from identifying the right influencers to negotiating rates and measuring campaign ROI.",
-    image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Instant Trust", description: "Borrow credibility from established industry voices."}, {title: "Targeted Reach", description: "Get in front of highly engaged, niche audiences."}, {title: "Authentic Content", description: "User-generated content that performs better than traditional ads."}],
-    features: [{title:"Vetted Network", desc:"Access to our curated list of high-ROI creators."}, {title:"Performance Tracking", desc:"Detailed analytics on engagement, reach, and conversions."}],
-    process: "Audience Analysis -> Creator Matching -> Campaign Briefing -> Content Go-Live"
-  },
-
-  // Legal & Compliance Services
-  "dpiit-registration": {
-    title: "DPIIT Startup India Registration",
-    subtitle: "Unlock Government Benefits",
-    description: "The most critical registration for early-stage startups. We help you get recognized by DPIIT, opening the door to Angel Tax exemptions (Section 56), fast-track patents, and seed fund eligibility.",
-    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Angel Tax Exemption", description: "Raise funds without heavy tax penalties."}, {title: "Tender Relaxations", description: "Exemptions from prior experience/turnover in government tenders."}, {title: "Self-Certification", description: "Compliance with labour and environmental laws made easy."}],
-    features: [{title:"Guaranteed Approval", desc:"We handle the complex application correctly the first time."}, {title:"Inter-Ministerial Board Support", desc:"Assistance for advanced tax exemption applications."}],
-    process: "Document Collection -> Application Drafting -> DPIIT Submission -> Certificate Issuance"
-  },
-  "pitch-deck-creation": {
-    title: "Pitch Deck & Financial Modeling",
-    subtitle: "Raise Capital Successfully",
-    description: "Professional investor pitch decks and precise financial models. We craft your narrative, visualize your traction, and build the 3-year financial projections that VC firms demand.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Stand Out to VCs", description: "A visually stunning deck that grabs attention."}, {title: "Defend Your Valuation", description: "Robust financial models that prove your worth."}, {title: "Clear Narrative", description: "Distill your complex tech into an easy-to-understand story."}],
-    features: [{title:"Market Sizing (TAM/SAM/SOM)", desc:"Accurate data research for your industry."}, {title:"Cap Table Structuring", desc:"Forecast equity dilution correctly."}],
-    process: "Founders Interview -> Financial Modeling -> Narrative & Copywriting -> Design & Review"
-  },
-  "virtual-cfo": {
-    title: "Virtual CFO Services",
-    subtitle: "Enterprise Finance Management",
-    description: "Enterprise-level financial strategy and management at a fraction of the cost. We handle your bookkeeping, compliance, cash flow forecasting, and monthly MIS reporting.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Investor Ready", description: "Maintain clean books that will pass any due diligence."}, {title: "Strategic Insights", description: "Know exactly where you are bleeding cash."}, {title: "Zero Penalties", description: "Never miss a GST, TDS, or ROC filing deadline."}],
-    features: [{title:"Monthly MIS Reports", desc:"Clear dashboards summarizing financial health."}, {title:"Burn Rate Monitoring", desc:"Real-time tracking of your startup runway."}],
-    process: "System Onboarding -> Historical Cleanup -> Routine Bookkeeping -> Monthly Strategy Reviews"
-  },
-  "trademark-registration": {
-    title: "Trademark & IP Registration",
-    subtitle: "Protect Your Brand",
-    description: "Legally protect your brand name, logo, and intellectual property. We conduct thorough trademark searches and handle the entire filing process to secure your rights.",
-    image: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2000&auto=format&fit=crop",
-    benefits: [{title: "Exclusive Rights", description: "Prevent competitors from stealing your identity."}, {title: "Franchise Ready", description: "Create a licensable asset for future growth."}, {title: "Legal Protection", description: "Grounds to sue for infringement and counterfeiting."}],
-    features: [{title:"Thorough Search", desc:"Ensure your name isn't already taken before filing."}, {title:"Objection Handling", desc:"We reply to registry objections on your behalf."}],
-    process: "Trademark Search -> Filing Application -> Using 'TM' Symbol -> Certificate Issuance"
-  },
-  "pitch-deck": {
-    title: "Pitch Deck Preparation",
-    subtitle: "Raise Capital Successfully",
-    description: "Professional investor pitch decks and precise financial models. We craft your narrative, visualize your traction, and build the projections that VC firms demand.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop",
-    benefits: ["Stand Out to VCs", "Defend Your Valuation", "Clear Narrative"],
-    features: [{title:"Market Sizing", desc:"Accurate data research for your industry."}, {title:"Compelling Story", desc:"Distill your complex tech into an easy-to-understand story."}],
-    process: "Founders Interview -> Content & Narrative -> Design -> Final Review"
-  },
-  "financial-modeling": {
-    title: "Financial Modeling",
-    subtitle: "Forecast Your Growth",
-    description: "Robust financial models that prove your worth. We build 3-5 year financial projections, cap table structuring, and unit economics analysis for your startup.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop",
-    benefits: ["Investor Ready", "Cap Table Clarity", "Burn Rate Strategy"],
-    features: [{title:"Revenue Projections", desc:"Detailed forecasting based on unit economics."}, {title:"Scenario Analysis", desc:"Best, base, and worst-case scenario planning."}],
-    process: "Data Collection -> Assumption Building -> Model Construction -> Review & Polish"
-  },
-  "business-plan": {
-    title: "Business Plan Strategy",
-    subtitle: "Roadmap to Success",
-    description: "Comprehensive business plans that outline your go-to-market strategy, competitive analysis, and operational roadmap to ensure long-term scalability.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2000&auto=format&fit=crop",
-    benefits: ["Strategic Clarity", "Market Positioning", "Operational Focus"],
-    features: [{title:"Competitor Analysis", desc:"In-depth research into market leaders and gaps."}, {title:"Go-to-Market Strategy", desc:"Clear steps on how to acquire your first 1,000 customers."}],
-    process: "Strategy Session -> Market Research -> Drafting -> Finalization"
-  },
-  "dpiit-recognition": {
-    title: "DPIIT Recognition Support",
-    subtitle: "Unlock Government Benefits",
-    description: "The most critical registration for early-stage startups. We help you get recognized by DPIIT, opening the door to Angel Tax exemptions, fast-track patents, and seed funds.",
-    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2000&auto=format&fit=crop",
-    benefits: ["Angel Tax Exemption", "Tender Relaxations", "Self-Certification"],
-    features: [{title:"Guaranteed Approval", desc:"We handle the complex application correctly the first time."}, {title:"Tax Exemption Support", desc:"Assistance for advanced Section 80IAC applications."}],
-    process: "Document Collection -> Application Drafting -> DPIIT Submission -> Certificate Issuance"
-  },
-  "valuation": {
-    title: "Valuation Certificates",
-    subtitle: "Determine Your Startup's Worth",
-    description: "Certified startup valuation reports by registered valuers. Essential for fundraising, issuing ESOPs, and compliance with Income Tax and FEMA regulations.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop",
-    benefits: ["Regulatory Compliance", "Fundraising Readiness", "Accurate Worth"],
-    features: [{title:"DCF Method", desc:"Discounted Cash Flow method for accurate future projections."}, {title:"Registered Valuer", desc:"Reports signed by IBBI registered valuers."}],
-    process: "Financial Review -> Method Selection -> Draft Report -> Final Certification"
-  },
-  "whatsapp-green-tick": {
-    title: "WhatsApp Green Tick",
-    subtitle: "Build Official Brand Trust",
-    description: "Get the official WhatsApp Green Tick verification for your business API account to build immediate trust and credibility with your customers.",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=2000&auto=format&fit=crop",
-    benefits: ["Instant Credibility", "Higher Open Rates", "Brand Authenticity"],
-    features: [{title:"API Integration", desc:"Setup of WhatsApp Business API."}, {title:"Verification Support", desc:"We handle the PR and documentation required by Meta."}],
-    process: "Business Verification -> PR Placement -> Meta Application -> Green Tick Approval"
-  },
-  "digital-marketing": {
-    title: "Digital Marketing Growth",
-    subtitle: "Scale Your Audience",
-    description: "End-to-end digital marketing solutions including SEO, paid advertising, and content marketing to drive high-quality leads and scale your customer base.",
-    image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?q=80&w=2000&auto=format&fit=crop",
-    benefits: ["Targeted Traffic", "Higher Conversions", "Measurable ROI"],
-    features: [{title:"Omnichannel Strategy", desc:"Presence across search, social, and display."}, {title:"Data-Driven Decisions", desc:"Continuous optimization based on analytics."}],
-    process: "Audit -> Strategy -> Campaign Execution -> Optimization"
-  },
-  "sales-training": {
-    title: "Sales & Leadership Training",
-    subtitle: "Empower Your Team",
-    description: "Expert-led workshops and training programs to transform your founders and executives into high-closing sales leaders and effective managers.",
-    image: "https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=2000&auto=format&fit=crop",
-    benefits: ["Higher Closing Rates", "Effective Leadership", "Team Motivation"],
-    features: [{title:"B2B Sales Tactics", desc:"Proven frameworks for enterprise sales."}, {title:"Leadership Coaching", desc:"Developing core management competencies."}],
-    process: "Needs Assessment -> Custom Curriculum -> Workshop Delivery -> Ongoing Coaching"
-  }
+  "udyam-registration": { title: "MSME Udyam Registration", subtitle: "MSME Recognition", description: "Register your business as an MSME to access collateral-free loans, subsidies, and government tender priority.", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop", benefits: ["Collateral Free Loans", "Subsidy on Patents", "Protection against delayed payments"], features: [{title:"MSME Benefits", desc:"Unlock a host of state and central government incentives."}], process: "Aadhaar Verification -> Udyam Portal Submission -> Certificate Generation" }
 };
-
-export function generateStaticParams() {
-  return Object.keys(servicesData).map((slug) => ({
-    slug,
-  }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const fallback = servicesData[slug];
-  const imageUrl = fallback?.image;
-  return await getServicePageMetadata(slug, imageUrl);
-}
-
-export default async function ServiceDetailsPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-
-  const fallback = servicesData[slug];
-  if (!fallback) {
-    notFound();
-  }
-
-  const serviceImage = fallback.image || "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop";
-
-  const service = {
-    title: fallback.title || "Service Details",
-    subtitle: fallback.subtitle || "Expert Consulting",
-    description: fallback.description || "Expert business guidance and consultancy support.",
-    image: serviceImage,
-    benefits: fallback.benefits || ["Quality Guidance", "Growth Acceleration", "Professional Support"],
-    features: fallback.features || [{ title: "Strategic Advising", desc: "Expert mentorship to guide your corporate goals." }],
-    process: fallback.process || "Apply -> Review -> Execute",
-    faqs: fallback.faqs || [],
-    whyChooseUs: fallback.whyChooseUs || [],
-    testimonials: fallback.testimonials || [],
-    cta: fallback.cta || null,
-    pricing: fallback.pricing || null,
-  };
-
-  // Structured schema for search engine rich results
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": service.title,
-    "description": service.description,
-    "provider": {
-      "@type": "Organization",
-      "name": "VenturesNodes",
-      "url": "https://venturesnodes.com",
-      "logo": "https://venturesnodes.com/logo.png"
-    }
-  };
-
-  return (
-    <main className="flex min-h-screen flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <PageHero 
-        title={service.title} 
-        breadcrumb={[
-          { name: "Services", href: "/services" },
-          { name: service.title }
-        ]}
-      />
-      
-      <section className="section-padding bg-gray-50/50">
-        <div className="container-custom">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
-            {/* Sidebar */}
-            <div className="w-full lg:w-1/3 order-2 lg:order-1">
-              <div className="sticky top-32">
-                <ServiceSidebar activeSlug={slug} />
-              </div>
-            </div>
-
-            {/* Content Area */}
-            <div className="w-full lg:w-2/3 order-1 lg:order-2">
-              <div className="mb-16 rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] relative group">
-                <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent z-10 opacity-60 mix-blend-multiply pointer-events-none transition-opacity duration-500 group-hover:opacity-40"></div>
-                <img 
-                  src={service.image} 
-                  alt={service.title} 
-                  className="w-full h-[400px] md:h-[500px] object-cover transition-transform duration-1000 scale-105 group-hover:scale-100"
-                />
-                <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 z-20">
-                  <div className="inline-flex items-center gap-2 bg-primary/90 backdrop-blur-md text-white font-bold py-2 px-5 rounded-full shadow-xl uppercase text-xs md:text-sm tracking-widest mb-4">
-                    {service.subtitle}
-                  </div>
-                  <h2 className="text-3xl md:text-5xl font-bold text-white font-heading tracking-tight drop-shadow-lg leading-tight">
-                    {service.title}
-                  </h2>
-                </div>
-              </div>
-              
-              <div className="prose prose-lg max-w-none">
-                <p className="text-muted-foreground leading-relaxed mb-12 whitespace-pre-line text-[17px] md:text-[19px] font-body border-l-4 border-primary pl-6">
-                  {service.description}
-                </p>
-              </div>
-
-              {/* Features Bento Box */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
-                {service.features.map((feature: any, idx: number) => (
-                  <div key={idx} className="p-8 bg-white rounded-[24px] border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(5,165,199,0.1)] hover:-translate-y-2 hover:border-primary/20 transition-all duration-500 group">
-                    <h3 className="font-heading font-bold uppercase text-secondary mb-4 text-xl group-hover:text-primary transition-colors">{feature.title}</h3>
-                    <p className="text-muted-foreground text-[15px] leading-relaxed font-body">
-                      {feature.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Benefits */}
-              <h3 className="text-3xl font-bold text-secondary font-heading uppercase tracking-tight mb-8">Key Benefits</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-20">
-                {service.benefits.map((benefit: any, idx: number) => (
-                  <div key={idx} className="flex flex-col gap-3 p-6 bg-white border border-gray-100 rounded-[20px] shadow-sm hover:shadow-md transition-shadow">
-                    <div className="flex items-start gap-4">
-                      <div className="bg-primary/10 p-2 rounded-full shrink-0">
-                        <CheckCircle2 className="w-6 h-6 text-primary" />
-                      </div>
-                      <div className="mt-1">
-                        <span className="font-bold text-secondary font-heading tracking-wide text-lg">
-                          {typeof benefit === 'string' ? benefit : benefit.title}
-                        </span>
-                        {typeof benefit === 'object' && benefit.description && (
-                          <p className="text-muted-foreground text-[14px] mt-2 font-body leading-relaxed">
-                            {benefit.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Process Section */}
-              <div className="p-10 md:p-14 bg-secondary rounded-[32px] text-white shadow-[0_20px_50px_rgba(11,18,33,0.3)] relative overflow-hidden mb-16 border border-white/10">
-                <div className="relative z-10">
-                  <h3 className="text-3xl font-bold font-heading uppercase tracking-tight mb-10 text-white">Our Process</h3>
-                  <div className="flex flex-col sm:flex-row flex-wrap gap-8 sm:gap-4 items-start sm:items-center">
-                    {service.process.split(' -> ').map((step: string, index: number, arr: string[]) => (
-                      <div key={index} className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                        <div className="flex items-center gap-4 group cursor-default">
-                          <span className="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/20 text-primary font-heading font-bold text-xl group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 shadow-inner">
-                            {index + 1}
-                          </span>
-                          <span className="font-heading tracking-wider font-semibold text-lg">{step}</span>
-                        </div>
-                        {index < arr.length - 1 && <div className="hidden sm:block h-[2px] w-8 lg:w-12 bg-white/10 ml-2"></div>}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                {/* Background glowing orb */}
-                <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none mix-blend-screen"></div>
-              </div>
-              {/* Pricing Section (SEO) */}
-              {service.pricing && (
-                <div className="mb-12 p-8 border-2 border-primary/20 bg-primary/5 rounded-xl text-center">
-                  <h3 className="text-2xl font-bold font-heading uppercase tracking-tight text-secondary mb-2">Pricing</h3>
-                  <p className="text-xl font-bold text-primary">{service.pricing}</p>
-                </div>
-              )}
-
-              {/* Why Choose Us Section (SEO) */}
-              {service.whyChooseUs && service.whyChooseUs.length > 0 && (
-                <div className="mb-16">
-                  <h3 className="text-2xl font-bold text-secondary font-heading uppercase tracking-tight mb-8">Why Choose Us</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {service.whyChooseUs.map((reason: string, idx: number) => (
-                      <div key={idx} className="flex items-center gap-3 p-4 bg-muted rounded-md border border-gray-200">
-                        <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
-                        <span className="font-medium text-secondary text-sm">{reason}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Testimonials Section (E-E-A-T) */}
-              {service.testimonials && service.testimonials.length > 0 && (
-                <div className="mb-16">
-                  <h3 className="text-2xl font-bold text-secondary font-heading uppercase tracking-tight mb-8">Client Success Stories</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {service.testimonials.map((test: any, idx: number) => (
-                      <div key={idx} className="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary">
-                        <p className="italic text-muted-foreground mb-4">"{test.quote}"</p>
-                        <p className="font-bold text-secondary">{test.author}</p>
-                        {test.company && <p className="text-xs text-muted-foreground uppercase tracking-widest">{test.company}</p>}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* FAQ Section (SEO) */}
-              {service.faqs && service.faqs.length > 0 && (
-                <div className="mb-16">
-                  <h3 className="text-2xl font-bold text-secondary font-heading uppercase tracking-tight mb-8">Frequently Asked Questions</h3>
-                  <div className="space-y-4">
-                    {service.faqs.map((faq: any, idx: number) => (
-                      <div key={idx} className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-                        <h4 className="font-bold text-secondary text-lg mb-2">{faq.question}</h4>
-                        <p className="text-muted-foreground text-sm leading-relaxed">{faq.answer}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* CTA Section (SEO) */}
-              {service.cta && (
-                <div className="mb-12 text-center bg-secondary p-12 rounded-xl text-white">
-                  <h3 className="text-3xl font-bold font-heading uppercase tracking-tight mb-6">{service.cta.title}</h3>
-                  <a href={service.cta.buttonLink || "/contact"} className="inline-block bg-primary hover:bg-white hover:text-secondary text-white font-bold px-8 py-4 rounded-full uppercase tracking-widest transition-all shadow-lg hover:shadow-xl">
-                    {service.cta.buttonText || "Get Started"}
-                  </a>
-                </div>
-              )}
-
-              {/* Off-Page SEO Widgets */}
-              <SocialShare title={service.title} />
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-}

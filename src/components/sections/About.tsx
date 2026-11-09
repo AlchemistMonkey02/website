@@ -64,35 +64,35 @@ export const About = ({ data }: AboutProps) => {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="flex flex-col gap-8"
         >
-          <div className="flex items-center gap-4">
-            <span className="h-[2px] w-10 bg-primary" />
-            <span className="text-primary font-heading font-bold uppercase tracking-widest text-[13px]">
+          <div className="flex items-center gap-2.5">
+            <span className="w-6 h-1.5 rounded-full bg-primary" />
+            <span className="text-primary font-heading font-bold uppercase tracking-[0.18em] text-[12px]">
               {subtitle}
             </span>
           </div>
 
-          <h2 className="text-[32px] md:text-[44px] font-bold text-[#0B1221] leading-[1.1] font-heading tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-secondary leading-[1.15] font-heading tracking-tight">
             {title}
           </h2>
 
-          <p className="text-gray-500 text-[16px] leading-relaxed">
+          <p className="text-slate-600 text-[15px] md:text-[16px] leading-relaxed font-body">
             {description}
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-6 mt-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-6 mt-1">
             {features.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-4 group">
-                <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shrink-0">
+              <div key={idx} className="flex items-center gap-3 group">
+                <div className="h-7 w-7 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-200 shrink-0">
                   <Check className="h-4 w-4" />
                 </div>
-                <span className="font-bold text-[#0B1221] text-[13px] tracking-wide leading-tight">{item}</span>
+                <span className="font-semibold text-slate-800 text-[14px] leading-tight font-body">{item}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-8">
+          <div className="mt-4">
             <Link href="/about" className="btn-primary">
-              Learn More About Us <ArrowRight className="w-4 h-4 ml-2" />
+              Learn More About Our Firm <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </div>
         </motion.div>

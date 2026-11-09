@@ -1,8 +1,8 @@
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
-import Image from "next/image";
-
 import { getPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getAllFaqs, getPageContent } from "@/lib/cms";
 
 export async function generateMetadata() {
   return await getPageMetadata("faq");
@@ -10,11 +10,11 @@ export async function generateMetadata() {
 
 const fallbackFaqs = [
   {
-    question: "What types of business structures can I register with Venture Nodes?",
+    question: "What types of business structures can I register with VenturesNodes?",
     answer: "We provide end-to-end registration services for Private Limited Companies (Pvt Ltd), Limited Liability Partnerships (LLP), One Person Companies (OPC), Section 8 Companies (NGOs), Partnership Firms, and Sole Proprietorships. Our expert consultants handle all DSC, DIN, name approvals, and SPICe+ Ministry filings."
   },
   {
-    question: "How does Venture Nodes help in securing startup government funding like the Seed Fund Scheme?",
+    question: "How does VenturesNodes help in securing startup government funding like the Seed Fund Scheme?",
     answer: "We assist startups in obtaining DPIIT Recognition, drafting detailed project reports (DPRs), preparing pitch decks, choosing appropriate government schemes (like the Startup India Seed Fund, RKVY RAFTAAR, or Samridh Scheme), and navigating incubator presentation rounds successfully."
   },
   {
@@ -35,10 +35,10 @@ const fallbackFaqs = [
   }
 ];
 
-import { JsonLd } from "@/components/seo/JsonLd";
-
 export default async function FAQPage() {
-  const faqs = fallbackFaqs;
+  const cmsFaqs = getAllFaqs();
+  const faqs = cmsFaqs.length > 0 ? cmsFaqs : fallbackFaqs;
+  const cmsPage = getPageContent("faq", {});
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -53,10 +53,12 @@ export default async function FAQPage() {
     }))
   };
 
+  const heroTitle = cmsPage.hero?.title || "Frequently Asked Questions";
+
   return (
     <main className="flex min-h-screen flex-col">
       <JsonLd data={faqSchema} />
-      <PageHero title="FAQ" />
+      <PageHero title={heroTitle} />
       
       <section className="section-white overflow-hidden">
         <div className="container-custom">
@@ -74,10 +76,10 @@ export default async function FAQPage() {
               <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-accent rounded-full -z-10 blur-2xl opacity-50" />
               <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary rounded-full -z-10 blur-2xl opacity-30" />
               
-              <div className="mt-12 p-10 bg-secondary rounded-md text-white">
-                <h3 className="font-heading text-2xl font-bold uppercase mb-4">Still Have Questions?</h3>
-                <p className="text-white/60 text-sm mb-6 leading-relaxed">
-                  Our dedicated support team is available 24/7 to assist you with any technical or business inquiries.
+              <div className="mt-12 p-10 bg-secondary rounded-2xl text-white shadow-xl border border-white/10">
+                <h3 className="font-heading text-2xl font-bold uppercase mb-4 text-white">Still Have Questions?</h3>
+                <p className="text-slate-200 text-sm mb-6 leading-relaxed">
+                  Our dedicated consulting team is available to assist you with scheme eligibility or incorporation inquiries.
                 </p>
                 <a href="/contact" className="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-xs hover:gap-4 transition-all">
                   Contact Support <span>→</span>
@@ -95,7 +97,7 @@ export default async function FAQPage() {
                   Find Your Answers Here
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  We've compiled a list of our most frequently asked questions to help you understand our process, services, and commitment to excellence.
+                  We've compiled answers to the most common questions regarding startup grants, MSME registration, and business compliance.
                 </p>
               </div>
               

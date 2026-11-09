@@ -1,0 +1,24 @@
+{
+  "hero": {
+    "badge": "Comprehensive Scheme & Advisory Catalog",
+    "title": "Empowering Indian Startups with Strategic Consulting & Grants",
+    "description": "Explore over 50+ government schemes, seed funding initiatives, corporate incorporation services, and enterprise digital solutions designed to fuel your business growth from incubation to scale.",
+    "trustBadges": [
+      "Official Scheme Advisory",
+      "Dedicated Founder Handholding",
+      "50+ Specialized Services",
+      "Transparent & Genuine Support"
+    ]
+  },
+  "search": {
+    "placeholder": "Search all services (e.g. Seed Fund, GST, Mobile App, AI Chatbots, PMEGP)..."
+  },
+  "cta": {
+    "badge": "Free 1-on-1 Strategy Session",
+    "title": "Need Guidance Selecting the Best Scheme for Your Business?",
+    "description": "Our senior startup consultants evaluate your business model, entity type, and funding requirements to match you with the highest-probability government grants and advisory programs.",
+    "btnText": "Book Free Strategy Call",
+    "btnLink": "/contact"
+  }
+}
+

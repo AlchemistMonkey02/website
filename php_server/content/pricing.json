@@ -1,0 +1,107 @@
+[
+  {
+    "tier_name": "Starter Plan",
+    "price": "₹4,999",
+    "period": "One-time",
+    "description": "Ideal for early-stage founders beginning their compliance and registration journey.",
+    "is_popular": 0,
+    "features": [
+      {
+        "text": "Startup India DPIIT Recognition",
+        "included": true
+      },
+      {
+        "text": "MSME Udyam Registration",
+        "included": true
+      },
+      {
+        "text": "Government Scheme Eligibility Report",
+        "included": true
+      },
+      {
+        "text": "Dedicated Consultant Support",
+        "included": true
+      },
+      {
+        "text": "Pitch Deck & Financial Modeling",
+        "included": false
+      },
+      {
+        "text": "Incubator Presentation Coaching",
+        "included": false
+      }
+    ],
+    "button_text": "Get Started",
+    "button_link": "/contact"
+  },
+  {
+    "tier_name": "Growth Accelerator",
+    "price": "₹14,999",
+    "period": "One-time",
+    "description": "Comprehensive grant preparation and seed funding application support.",
+    "is_popular": 1,
+    "features": [
+      {
+        "text": "All Starter Plan Features",
+        "included": true
+      },
+      {
+        "text": "Startup India Seed Fund (SISFS) Application",
+        "included": true
+      },
+      {
+        "text": "Professional 12-Slide Pitch Deck Prep",
+        "included": true
+      },
+      {
+        "text": "3-Year Financial Model & Valuation Sheet",
+        "included": true
+      },
+      {
+        "text": "Incubator Matching & Pitch Rehearsals",
+        "included": true
+      },
+      {
+        "text": "Post-Sanction Compliance Guidance",
+        "included": true
+      }
+    ],
+    "button_text": "Accelerate Funding",
+    "button_link": "/contact"
+  },
+  {
+    "tier_name": "Enterprise / Scale",
+    "price": "₹29,999",
+    "period": "One-time",
+    "description": "Full-spectrum institutional funding advisory, RKVY grants, and corporate setup.",
+    "is_popular": 0,
+    "features": [
+      {
+        "text": "Complete Pvt Ltd Company Incorporation",
+        "included": true
+      },
+      {
+        "text": "High-Value Grant Applications (RKVY / Textile / Samridh)",
+        "included": true
+      },
+      {
+        "text": "Comprehensive Detailed Project Report (DPR)",
+        "included": true
+      },
+      {
+        "text": "Direct VC & Angel Network Outreach",
+        "included": true
+      },
+      {
+        "text": "1-on-1 Virtual CFO Advisory",
+        "included": true
+      },
+      {
+        "text": "Priority 24/7 WhatsApp Hotline",
+        "included": true
+      }
+    ],
+    "button_text": "Scale Your Venture",
+    "button_link": "/contact"
+  }
+]

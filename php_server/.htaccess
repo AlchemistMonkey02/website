@@ -1,10 +1,7 @@
+DirectoryIndex index.php index.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
-
-  # Force WWW and HTTPS in one rule
-  RewriteCond %{HTTP_HOST} !^www\. [NC,OR]
-  RewriteCond %{HTTPS} off
-  RewriteRule ^(.*)$ https://www.venturesnodes.com/$1 [L,R=301]
 
   # Fix Next.js Windows build bug for __PAGE__.txt prefetch files
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -12,9 +9,12 @@
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^(.+)/__next\.([^\./]+)\.__PAGE__\.txt$ $1/__next.$2/__PAGE__.txt [L]
 
-  # Only rewrite to index.php if ALL of these conditions are met:
-  RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|mp4|webm|php)$ [NC]
+  # Pass direct static files, admin, api, uploads, and assets straight through
+  RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|webp|gif|ico|svg|woff|woff2|ttf|eot|mp4|webm|pdf|php)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/admin [NC]
   RewriteCond %{REQUEST_URI} !^/seo-admin [NC]
+  RewriteCond %{REQUEST_URI} !^/api [NC]
+  RewriteCond %{REQUEST_URI} !^/uploads [NC]
   RewriteCond %{REQUEST_URI} !^/_next [NC]
   RewriteCond %{REQUEST_URI} !^/index\.php$ [NC]
   RewriteRule ^(.*)$ index.php [QSA,L]

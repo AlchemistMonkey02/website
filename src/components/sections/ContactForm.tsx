@@ -29,16 +29,22 @@ export const ContactForm = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "Accept": "application/json",
         },
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
+      let result: any = null;
+      try {
+        result = await response.json();
+      } catch {
+        // Fallback
+      }
 
-      if (response.ok && result.success) {
+      if (response.ok && (result === null || result.success !== false)) {
         setSubmitted(true);
       } else {
-        setError(result.message || "Failed to submit. Please try again.");
+        setError(result?.message || "Failed to submit. Please try again.");
       }
     } catch (err) {
       setError("An error occurred. Please try again.");
@@ -52,18 +58,18 @@ export const ContactForm = () => {
       <motion.div
         initial={{ opacity: 1, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white p-12 rounded-md shadow-2xl text-center border border-primary/10"
+        className="bg-white p-12 rounded-3xl shadow-xl text-center border border-slate-100"
       >
-        <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-primary">
-          <ArrowRight className="w-10 h-10 rotate-[-45deg]" />
+        <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-5 text-emerald-600 border border-emerald-100">
+          <ArrowRight className="w-8 h-8 rotate-[-45deg]" />
         </div>
-        <h2 className="text-3xl font-bold text-secondary font-heading uppercase mb-4">Message Sent!</h2>
-        <p className="text-muted-foreground">Thank you for reaching out. Our team will get back to you shortly.</p>
+        <h2 className="text-2xl md:text-3xl font-bold text-secondary font-heading mb-2">Inquiry Received</h2>
+        <p className="text-slate-600 text-sm max-w-sm mx-auto font-body">Thank you for contacting VenturesNodes. A senior advisor will review your requirements and reach out within 24 hours.</p>
         <button
           onClick={() => setSubmitted(false)}
-          className="mt-8 text-primary font-bold uppercase tracking-widest text-xs border-b border-primary pb-1"
+          className="mt-6 text-primary font-semibold text-xs tracking-wider uppercase hover:underline cursor-pointer"
         >
-          SEND ANOTHER MESSAGE
+          Send Another Inquiry
         </button>
       </motion.div>
     );
@@ -74,78 +80,84 @@ export const ContactForm = () => {
       initial={{ opacity: 1, x: 20 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
-      className="bg-white p-8 md:p-12 rounded-md shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-black/5"
+      className="bg-white p-8 md:p-12 rounded-3xl shadow-[0_16px_40px_rgba(7,13,30,0.06)] border border-slate-200/80"
     >
-      <div className="mb-10">
-        <span className="text-primary font-bold text-xs uppercase tracking-widest mb-4 block">Get In Touch</span>
-        <h2 className="text-3xl md:text-4xl font-bold text-secondary font-heading uppercase tracking-tight">
-          Ready to Start Your <span className="text-primary">Business?</span>
+      <div className="mb-8">
+        <div className="inline-flex items-center gap-2 mb-2">
+          <span className="w-2 h-2 rounded-full bg-primary" />
+          <span className="text-primary font-bold text-xs uppercase tracking-wider font-heading">Consultation Desk</span>
+        </div>
+        <h2 className="text-2xl md:text-3xl font-bold text-secondary font-heading tracking-tight leading-snug">
+          Connect With Our <span className="text-primary">Advisory Team</span>
         </h2>
+        <p className="text-slate-500 text-sm mt-1 font-body">Share your requirement and get strategic direction on IT scaling, AI and central funding schemes.</p>
       </div>
 
-      <form className="space-y-6" onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="name" className="sr-only">Your Name</label>
+      <form className="space-y-4" onSubmit={handleSubmit}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="name" className="text-xs font-semibold text-slate-700">Full Name</label>
             <input
               id="name"
               name="name"
               type="text"
-              placeholder="Your Name"
+              placeholder="e.g. Rahul Sharma"
               required
               aria-label="Your Name"
-              className="w-full px-6 py-4 bg-muted border border-transparent rounded-sm focus:border-primary focus:bg-white outline-none transition-all font-medium text-sm"
+              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800"
             />
           </div>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="email" className="sr-only">Your Email</label>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="email" className="text-xs font-semibold text-slate-700">Official / Work Email</label>
             <input
               id="email"
               name="email"
               type="email"
-              placeholder="Your Email"
+              placeholder="name@company.com"
               required
               aria-label="Your Email"
-              className="w-full px-6 py-4 bg-muted border border-transparent rounded-sm focus:border-primary focus:bg-white outline-none transition-all font-medium text-sm"
+              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="phone" className="sr-only">Phone Number</label>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="phone" className="text-xs font-semibold text-slate-700">Phone / WhatsApp</label>
             <input
               id="phone"
               name="phone"
               type="tel"
-              placeholder="Phone Number"
-              aria-label="Phone Number"
-              className="w-full px-6 py-4 bg-muted border border-transparent rounded-sm focus:border-primary focus:bg-white outline-none transition-all font-medium text-sm"
+              placeholder="+91 98765 43210"
+              required
+              aria-label="Your Phone"
+              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800"
             />
           </div>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="subject" className="sr-only">Subject</label>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="subject" className="text-xs font-semibold text-slate-700">Advisory Area</label>
             <input
               id="subject"
               name="subject"
               type="text"
-              placeholder="Subject"
+              placeholder="e.g. IT Architecture / Seed Fund"
+              required
               aria-label="Subject"
-              className="w-full px-6 py-4 bg-muted border border-transparent rounded-sm focus:border-primary focus:bg-white outline-none transition-all font-medium text-sm"
+              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800"
             />
           </div>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <label htmlFor="message" className="sr-only">Your Message</label>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="message" className="text-xs font-semibold text-slate-700">Project / Consultation Brief</label>
           <textarea
             id="message"
             name="message"
-            placeholder="Your Message"
-            rows={5}
+            placeholder="Tell us about your venture, current stage, and specific goals..."
+            rows={4}
             required
             aria-label="Your Message"
-            className="w-full px-6 py-4 bg-muted border border-transparent rounded-sm focus:border-primary focus:bg-white outline-none transition-all font-medium text-sm resize-none"
+            className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800 resize-none"
           />
         </div>
 
@@ -153,16 +165,17 @@ export const ContactForm = () => {
 
         <button
           disabled={isSubmitting}
-          className="btn-primary w-full md:w-auto mt-4 !px-12 flex items-center justify-center gap-2"
+          className="btn-primary w-full md:w-auto mt-2 !px-8 flex items-center justify-center gap-2 cursor-pointer"
         >
           {isSubmitting ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              SENDING...
+              <span>Sending Details...</span>
             </>
           ) : (
             <>
-              SEND MESSAGE HERE <ArrowRight className="ml-2 w-4 h-4" />
+              <span>Submit Consultation Request</span>
+              <ArrowRight className="ml-1 w-4 h-4" />
             </>
           )}
         </button>

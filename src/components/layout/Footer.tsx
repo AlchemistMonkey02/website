@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Phone, MapPin, Building, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, ShieldCheck, Download, ExternalLink } from "lucide-react";
+import { openServiceApplyModal } from "@/components/sections/ServiceApplyModal";
 
 interface FooterProps {
   settings?: {
@@ -14,16 +15,44 @@ interface FooterProps {
     footerDescription?: string;
     copyrightText?: string;
     disclaimer?: string;
-    footerQuickLinks?: Array<{ name: string; href: string }>;
-    footerOffices?: string[];
+    social_linkedin?: string;
+    social_twitter?: string;
+    social_instagram?: string;
+    social_facebook?: string;
+    social_youtube?: string;
   } | null;
 }
 
-const fallbackQuickLinks = [
-  { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
-  { name: "Our Services", href: "/services" },
-  { name: "Contact Us", href: "/contact" },
+const SERVICES_LINKS = [
+  { name: "Registration", href: "/services?category=legal" },
+  { name: "Finance & Funding", href: "/services?category=schemes" },
+  { name: "Certifications", href: "/services/zed-certification" },
+  { name: "Branding", href: "/services?category=marketing" },
+  { name: "Operations", href: "/services?category=it" },
+  { name: "Legal & CA", href: "/services?category=legal" },
+  { name: "MSME Benefits", href: "/services/udyam-registration" },
+  { name: "IPO & Valuation", href: "/services/valuation" }
+];
+
+const POPULAR_SCHEMES_LINKS = [
+  { name: "PMEGP", href: "/services/pmegp-scheme" },
+  { name: "Mudra Loan", href: "/services/pmmy-scheme" },
+  { name: "CGTMSE", href: "/services/cgtmse-scheme" },
+  { name: "Startup India", href: "/services/startup-india" },
+  { name: "Stand-Up India", href: "/services?category=schemes" },
+  { name: "CLCSS / ZED", href: "/services/zed-certification" },
+  { name: "NIDHI Schemes", href: "/services/seed-fund" }
+];
+
+const COMPANY_LINKS = [
+  { name: "About", href: "/about" },
+  { name: "Success Stories", href: "/projects" },
+  { name: "VenturesNodes Insights", href: "/blog" },
+  { name: "Blogs", href: "/blog" },
+  { name: "Business Suchna", href: "/services" },
+  { name: "Careers", href: "/contact" },
+  { name: "Contact", href: "/contact" },
+  { name: "Case Studies", href: "/projects" }
 ];
 
 export const Footer = ({ settings }: FooterProps) => {
@@ -33,51 +62,144 @@ export const Footer = ({ settings }: FooterProps) => {
   const logoImage = settings?.logoImage || "/logo.png";
   const logoText = settings?.logoText || "Ventures ";
   const logoHighlight = settings?.logoTextHighlight || "Nodes";
-  const description = settings?.footerDescription || "We guide and consult Indian startups and MSMEs to build an Atmanirbhar Bharat.";
+  const description = settings?.footerDescription || "VenturesNodes is India's premier MSME and startup business consulting firm, guiding entrepreneurs through registrations, government schemes, non-dilutive seed grants, and bank-grade DPR preparation.";
   const copyright = settings?.copyrightText || `© ${new Date().getFullYear()} VenturesNodes. All rights reserved.`;
-  const disclaimer = settings?.disclaimer || "VenturesNodes is a consultancy service provider specializing in startup consultation. We are not associated or in collaboration with any Government/Non-Government Agency / Institutions / Organisation / Department. For service payments, please ensure all transactions are made directly to our official company account.";
+  const disclaimer = settings?.disclaimer || "VenturesNodes is an independent business consultancy service provider specializing in MSME and startup consultation. We are not associated or in collaboration with any Government/Non-Government Agency / Institutions / Organisation / Department. For service payments, please ensure all transactions are made directly to our official company account.";
 
-  const quickLinks = settings?.footerQuickLinks && settings.footerQuickLinks.length > 0
-    ? settings.footerQuickLinks
-    : fallbackQuickLinks;
-
-  const offices = settings?.footerOffices && settings.footerOffices.length > 0
-    ? settings.footerOffices
-    : ["Jaipur"];
+  const linkedin = settings?.social_linkedin || "https://linkedin.com/company/venturesnodes";
+  const twitter = settings?.social_twitter || "https://twitter.com/venturesnodes";
+  const instagram = settings?.social_instagram || "https://instagram.com/venturesnodes";
+  const facebook = settings?.social_facebook || "https://facebook.com/venturesnodes";
+  const youtube = settings?.social_youtube || "https://youtube.com/@venturesnodes";
 
   return (
-    <footer className="bg-secondary text-white pt-20 pb-8 overflow-hidden relative border-t border-white/10">
-      {/* Deep Luxury Mesh Gradient Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-secondary via-secondary to-[#040812] opacity-90 z-0"></div>
-      </div>
-
+    <footer 
+      className="text-white pt-20 pb-8 overflow-hidden relative border-t border-[#0493B1]/40"
+      style={{
+        background: "#0493B1",
+        backgroundImage: "linear-gradient(90deg, rgba(4, 147, 177, 1) 0%, rgba(14, 23, 60, 1) 40%, rgba(37, 33, 34, 1) 100%)"
+      }}
+    >
       <div className="container-custom relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        
+        {/* Main 4-Column Grid (Brand + 3 Navigation Columns from Screenshot) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-16 pb-12 border-b border-white/15">
 
-          {/* Brand Info */}
-          <div className="flex flex-col gap-6">
+          {/* Column 1: Brand & Contact Info (span 4) */}
+          <div className="lg:col-span-4 flex flex-col gap-5">
             <Link href="/" className="flex items-center gap-2">
               {logoImage && (
                 <img src={logoImage} alt="VenturesNodes Logo" className="h-10 w-auto object-contain brightness-0 invert" />
               )}
-              <span className="font-heading font-bold text-2xl uppercase tracking-tight text-white">
-                {logoText}<span className="text-primary">{logoHighlight}</span>
+              <span className="font-heading font-bold text-2xl tracking-tight text-white">
+                {logoText}<span className="text-[#38D2F0]">{logoHighlight}</span>
               </span>
             </Link>
-            <p className="text-white/70 leading-relaxed text-[14px]">
+
+            <p className="text-white/85 text-sm leading-relaxed font-body pr-4">
               {description}
             </p>
+
+            {/* Direct Contact Points */}
+            <div className="space-y-3 pt-2 text-xs sm:text-sm text-white/90 font-body">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#38D2F0] shrink-0 mt-1" />
+                <span className="leading-snug text-white/90">{address}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-[#38D2F0] shrink-0" />
+                <a href={`tel:${phone}`} className="hover:text-white transition text-white/90">{phone}</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-[#38D2F0] shrink-0" />
+                <a href={`mailto:${email}`} className="hover:text-white transition text-white/90">{email}</a>
+              </div>
+            </div>
+
+            {/* Social Media Handles */}
+            <div className="pt-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-white/80 font-heading mb-3">
+                Follow Us
+              </div>
+              <div className="flex items-center gap-2.5">
+                {linkedin && (
+                  <a
+                    href={linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition shadow-sm"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                  </a>
+                )}
+                {twitter && (
+                  <a
+                    href={twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X Twitter"
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition shadow-sm"
+                  >
+                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </a>
+                )}
+                {instagram && (
+                  <a
+                    href={instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition shadow-sm"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                  </a>
+                )}
+                {facebook && (
+                  <a
+                    href={facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition shadow-sm"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    </svg>
+                  </a>
+                )}
+                {youtube && (
+                  <a
+                    href={youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition shadow-sm"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="flex flex-col gap-6">
-            <h3 className="text-[15px] font-bold font-heading uppercase tracking-wider text-white border-b border-white/10 pb-4">Quick Links</h3>
-            <ul className="flex flex-col gap-3 text-white/70 text-[14px]">
-              {quickLinks.map((link, idx) => (
+          {/* Column 2: Our Services (matching user screenshot) */}
+          <div className="lg:col-span-3 flex flex-col gap-4">
+            <h3 className="text-base font-bold font-heading text-white tracking-wide">
+              Our Services
+            </h3>
+            <ul className="flex flex-col gap-2.5 text-white/80 text-sm font-body">
+              {SERVICES_LINKS.map((link, idx) => (
                 <li key={idx}>
-                  <Link href={link.href} className="hover:text-primary transition-colors flex items-center gap-2 group">
-                    <ArrowRight className="w-3 h-3 text-primary opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all duration-300" />
+                  <Link href={link.href} className="hover:text-white hover:translate-x-0.5 transition-all inline-block">
                     {link.name}
                   </Link>
                 </li>
@@ -85,69 +207,79 @@ export const Footer = ({ settings }: FooterProps) => {
             </ul>
           </div>
 
-          {/* Contact Details */}
-          <div className="flex flex-col gap-6">
-            <h3 className="text-[15px] font-bold font-heading uppercase tracking-wider text-white border-b border-white/10 pb-4">Contact Us</h3>
-            <div className="flex flex-col gap-5">
-              <div className="flex items-start gap-4">
-                <div className="mt-0.5 h-8 w-8 rounded-full bg-white/5 flex items-center justify-center text-primary shrink-0 transition-colors hover:bg-primary/20">
-                  <MapPin className="h-4 w-4" />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-white font-bold text-[13px] uppercase tracking-wide">Head Office</span>
-                  <span className="text-white/70 text-[14px] leading-relaxed">{address}</span>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="mt-0.5 h-8 w-8 rounded-full bg-white/5 flex items-center justify-center text-primary shrink-0 transition-colors hover:bg-primary/20">
-                  <Mail className="h-4 w-4" />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-white font-bold text-[13px] uppercase tracking-wide">Email</span>
-                  <span className="text-white/70 text-[14px]">{email}</span>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="mt-0.5 h-8 w-8 rounded-full bg-white/5 flex items-center justify-center text-primary shrink-0 transition-colors hover:bg-primary/20">
-                  <Phone className="h-4 w-4" />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-white font-bold text-[13px] uppercase tracking-wide">Phone</span>
-                  <span className="text-white/70 text-[14px]">{phone}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Branch Offices */}
-          <div className="flex flex-col gap-6">
-            <h3 className="text-[15px] font-bold font-heading uppercase tracking-wider text-white border-b border-white/10 pb-4">Our Offices</h3>
-            <div className="flex flex-col gap-4">
-              {offices.map((office, idx) => (
-                <div key={idx} className="flex items-center gap-3">
-                  <Building className="h-4 w-4 text-primary" />
-                  <span className="text-white/70 text-[14px]">{office}</span>
-                </div>
+          {/* Column 3: Popular Schemes (matching user screenshot) */}
+          <div className="lg:col-span-3 flex flex-col gap-4">
+            <h3 className="text-base font-bold font-heading text-white tracking-wide">
+              Popular Schemes
+            </h3>
+            <ul className="flex flex-col gap-2.5 text-white/80 text-sm font-body">
+              {POPULAR_SCHEMES_LINKS.map((link, idx) => (
+                <li key={idx}>
+                  <Link href={link.href} className="hover:text-white hover:translate-x-0.5 transition-all inline-block">
+                    {link.name}
+                  </Link>
+                </li>
               ))}
-            </div>
+              <li className="pt-1">
+                <Link 
+                  href="/services" 
+                  className="font-bold text-[#38D2F0] hover:text-white inline-flex items-center gap-1 transition-colors font-heading text-sm"
+                >
+                  <span>View All Schemes</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Company (matching user screenshot) */}
+          <div className="lg:col-span-2 flex flex-col gap-4">
+            <h3 className="text-base font-bold font-heading text-white tracking-wide">
+              Company
+            </h3>
+            <ul className="flex flex-col gap-2.5 text-white/80 text-sm font-body">
+              {COMPANY_LINKS.map((link, idx) => (
+                <li key={idx}>
+                  <Link href={link.href} className="hover:text-white hover:translate-x-0.5 transition-all inline-block">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-1">
+                <a
+                  href="/uploads/venturesnodes_service_guide.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/90 hover:text-white transition-colors inline-flex items-center gap-1.5 text-xs font-semibold"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#38D2F0]" />
+                  <span>Company Profile (PDF)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Disclaimer & Transparency Notice */}
+        <div className="pb-8 border-b border-white/15 text-[11px] leading-relaxed text-white/75 font-body">
+          <div className="flex items-start gap-2 max-w-5xl">
+            <ShieldCheck className="w-4 h-4 text-[#38D2F0] shrink-0 mt-0.5" />
+            <span>{disclaimer}</span>
           </div>
         </div>
 
-        {/* Disclaimer */}
-        <div className="mb-8 p-6 bg-white/[0.02] border border-white/5 rounded-xl text-white/50 text-[12px] leading-relaxed flex flex-col gap-2">
-          <p><strong>Disclaimer:</strong> {disclaimer}</p>
-          <p><strong>GSTIN:</strong> 08IVOPK8634K1ZN (Ventures Nodes Business Solution)</p>
-        </div>
-
-        {/* Bottom copyright & socials */}
-        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-[13px] text-white/40">
+        {/* Bottom Bar: Copyright & Legal Policies */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75 font-body">
           <p>{copyright}</p>
-          <div className="flex flex-wrap justify-center gap-6 font-medium tracking-wide">
-            <Link href="/legal/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
-            <Link href="/legal/terms-conditions" className="hover:text-primary transition-colors">Terms & Conditions</Link>
-            <Link href="/legal/refund-policy" className="hover:text-primary transition-colors">Refund Policy</Link>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/legal/privacy-policy" className="hover:text-white transition">Privacy Policy</Link>
+            <Link href="/legal/terms-conditions" className="hover:text-white transition">Terms &amp; Conditions</Link>
+            <Link href="/legal/refund-policy" className="hover:text-white transition">Refund Policy</Link>
+            <Link href="/location/jaipur" className="hover:text-white transition">Jaipur Office</Link>
           </div>
         </div>
+
       </div>
     </footer>
   );

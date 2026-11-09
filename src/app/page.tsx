@@ -1,46 +1,34 @@
 import { Hero } from "@/components/sections/Hero";
 // import { Stats } from "@/components/sections/Stats";
-import { ServicePaths } from "@/components/sections/ServicePaths";
+import { LiveSchemeTicker } from "@/components/sections/LiveSchemeTicker";
 import { Incubation } from "@/components/sections/Incubation";
+import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+import { ServicePaths } from "@/components/sections/ServicePaths";
+import { GrantMatrix } from "@/components/sections/GrantMatrix";
+import { IndiaStateMap } from "@/components/sections/IndiaStateMap";
+import { GoogleReviews } from "@/components/sections/GoogleReviews";
+import { Blog } from "@/components/sections/Blog";
+import { FounderFaq } from "@/components/sections/FounderFaq";
+import { FinalBookConsultation } from "@/components/sections/FinalBookConsultation";
 import { Reels } from "@/components/sections/Reels";
-// import { Founders } from "@/components/sections/Founders";
-import { LeadMagnet } from "@/components/sections/LeadMagnet";
+import { CustomBlocksRenderer } from "@/components/sections/CustomBlocksRenderer";
 import { getPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-
-import fs from "fs";
-import path from "path";
+import { getPageContent, getAllServices, getAllBlogPosts } from "@/lib/cms";
 
 export async function generateMetadata() {
   return await getPageMetadata("home");
 }
 
 export default async function Home() {
-  let cmsData: any = {};
-  try {
-    const filePath = path.join(process.cwd(), "content", "pages", "home.json");
-    const fileContents = fs.readFileSync(filePath, "utf8");
-    cmsData = JSON.parse(fileContents);
-  } catch (e) {
-    console.error("Error reading home.json", e);
-  }
+  const cmsData = getPageContent("home", {});
 
-  // Hardcoded complete data for the home page so nothing is left empty
-  const data = {
-    // ... rest remains same
-    stats: [
-      { value: "100+ Cr", label: "Disbursed via Govt Schemes", icon: "bank" },
-      { value: "5,000+", label: "Startup India Certificates", icon: "file" },
-      { value: "10,000+", label: "Startups Funded", icon: "users" },
-      { value: "95%", label: "MSME Success Rate", icon: "shield" },
-    ],
-    process: [
-      { id: "incorporation", title: "Company Setup & Compliance", description: "Launch your business correctly with zero compliance headaches." },
-      { id: "grants", title: "Government Grants & Funds", description: "Unlock seed funding and non-dilutive capital for your venture." },
-      { id: "strategy", title: "Strategic Consultancy", description: "Expert guidance for pitch decks and scalable business models." },
-      { id: "growth", title: "Digital Ecosystem & Scale", description: "Accelerate your market reach with digital transformation." }
-    ],
-    services: [
+  // Hardcoded complete data for the home page as default fallback
+  const allCmsServices = getAllServices();
+  const allCmsBlogs = getAllBlogPosts();
+  const servicesList = allCmsServices.length > 0 
+    ? allCmsServices.map((s: any) => ({ title: s.title, slug: s.slug }))
+    : [
       { title: "Startup India Registration", slug: "startup-india" },
       { title: "MSME Udyam Registration", slug: "udyam-registration" },
       { title: "Private Limited Company", slug: "register-private-limited" },
@@ -61,17 +49,42 @@ export default async function Home() {
       { title: "Sales & Leadership Training", slug: "sales-training" },
       { title: "Agri-Preneur Cohort", slug: "agri-preneur-cohort" },
       { title: "Boost Trading Business", slug: "trading-business-boost" }
+    ];
+
+  const data = {
+    stats: cmsData.stats || [
+      { value: "1-on-1", label: "Dedicated Founder Guidance", icon: "users" },
+      { value: "Official", label: "Govt Scheme Guidelines Aligned", icon: "shield" },
+      { value: "End-to-End", label: "Application & Documentation Care", icon: "file" },
+      { value: "100%", label: "Transparency & Confidentiality", icon: "bank" },
     ],
+    process: cmsData.process || [
+      { id: "incorporation", title: "Company Setup & Compliance", description: "Launch your business correctly with zero compliance headaches." },
+      { id: "grants", title: "Government Grants & Funds", description: "Unlock seed funding and non-dilutive capital for your venture." },
+      { id: "strategy", title: "Strategic Consultancy", description: "Expert guidance for pitch decks and scalable business models." },
+      { id: "growth", title: "Digital Ecosystem & Scale", description: "Accelerate your market reach with digital transformation." }
+    ],
+    services: servicesList,
+    blogs: allCmsBlogs,
     about: {
-      subtitle: "Ecosystem Support",
-      title: "The Strongest Support Ecosystem for Startups & MSMEs",
-      description: "Providing pan-India guidance. Connect with institutional support, receive expert training, and nurture your startup from idea to scale.",
-      centersCount: "Pan-India",
-      presenceText: "Reach",
-      trustedText: "Empowering MSMEs",
-      image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+      subtitle: cmsData.about?.subtitle || "About VenturesNodes",
+      title: cmsData.about?.title || "The Institutional Support Ecosystem for Startups & MSMEs",
+      description: cmsData.about?.description || "India's dedicated executive consultancy bridging ambitious entrepreneurs with non-dilutive sovereign capital, statutory corporate structuring, and bank-grade DPRs.",
+      aboutUsTitle: cmsData.about?.aboutUsTitle || "Who We Are",
+      aboutUsSubtitle: cmsData.about?.aboutUsSubtitle || "Architecting Bharat's Sovereign Growth",
+      aboutUs: cmsData.about?.aboutUs || "VenturesNodes is India's dedicated MSME and startup business consulting firm. Based in Jaipur and serving founders across all 28 states, we replace fragmented agents with chartered financial engineering, DPIIT alignment, and verified incubator routing.",
+      missionTitle: cmsData.about?.missionTitle || "Our Mission",
+      missionSubtitle: cmsData.about?.missionSubtitle || "Democratizing Non-Dilutive Capital",
+      mission: cmsData.about?.mission || "To democratize access to central and state startup schemes, ensuring high-potential founders across India secure sovereign funding, bank-grade DPR approval, and statutory compliance without surrendering promoter equity.",
+      visionTitle: cmsData.about?.visionTitle || "Our Vision",
+      visionSubtitle: cmsData.about?.visionSubtitle || "India's Most Trusted Advisory Firm",
+      vision: cmsData.about?.vision || "To be India's most trusted executive startup advisory firm, recognized for research-driven financial modeling, statutory transparency, ethical pricing, and seamless pan-India incubator alignment.",
+      ctaText: cmsData.about?.ctaText || "Schedule Consultation",
+      ctaLink: cmsData.about?.ctaLink || "/contact",
+      secondaryCtaText: cmsData.about?.secondaryCtaText || "Explore All Services",
+      secondaryCtaLink: cmsData.about?.secondaryCtaLink || "/services"
     },
-    reels: [
+    reels: cmsData.reels || [
       { platform: "youtube", videoUrl: "https://www.youtube.com/shorts/3iZk3zJ2N-8" },
       { platform: "youtube", videoUrl: "https://www.youtube.com/shorts/7N_7T3f_Tf8" },
       { platform: "youtube", videoUrl: "https://www.youtube.com/shorts/3iZk3zJ2N-8" }
@@ -96,7 +109,7 @@ export default async function Home() {
           "postalCode": "302020",
           "addressCountry": "IN"
         },
-        "description": "VenturesNodes is a premier Indian startup consultancy in Mansarovar, Jaipur specializing in government grants, MSME registration, Startup India compliance, and seed funding advisory.",
+        "description": "VenturesNodes is a dedicated Indian startup consultancy in Mansarovar, Jaipur specializing in government grants, MSME registration, Startup India compliance, and seed funding advisory.",
         "areaServed": "India",
         "priceRange": "$$"
       },
@@ -147,13 +160,45 @@ export default async function Home() {
   return (
     <main className="flex min-h-screen flex-col">
       <JsonLd data={homeSchema} />
+      
+      {/* 1. Hero Section */}
       <Hero data={cmsData} />
-      <LeadMagnet />
-      <ServicePaths data={data.process} services={data.services} />
+      
+      {/* Real-time Central & State Allocation Ticker */}
+      <LiveSchemeTicker />
+
+      {/* 2. About Section */}
       <Incubation data={data.about} />
-      {/* <Founders /> */}
-      {/* <Stats data={data.stats} /> */}
+
+      {/* 3. Why Choose Us Section */}
+      <WhyChooseUs data={cmsData.whyChooseUs} />
+
+      {/* 4. Our Services (Consulting Pathways) */}
+      <ServicePaths data={data.process} services={data.services} />
+
+      {/* 5. Top Latest Govt Schemes Matrix */}
+      <GrantMatrix data={cmsData.grantMatrix} />
+
+      {/* 6. Interactive India SVG Map (Matching Screenshot: Strongest network of Incubation centres in India) */}
+      <IndiaStateMap />
+
+      {/* 8. Google Reviews & Founder Testimonials */}
+      <GoogleReviews />
+
+      {/* 9. Blog Articles */}
+      <Blog data={data.blogs} />
+
+      {/* 10. FAQs Section */}
+      <FounderFaq data={cmsData.founderFaq} />
+
+      {/* 11. Last Button: Book Consultation for Free */}
+      <FinalBookConsultation data={cmsData.finalCta} />
+
+      {/* Founder Video Bytes */}
       <Reels data={data.reels} />
+
+      {/* CMS Custom Blocks */}
+      <CustomBlocksRenderer blocks={cmsData.custom_blocks} />
     </main>
   );
 }

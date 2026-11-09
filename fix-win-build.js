@@ -67,26 +67,34 @@ console.log('[Next-Win-Fix] Starting Next.js Windows build post-processing...');
 processDirectory(outDir);
 
 // Automatically copy php_server contents to the out directory
+function copyRecursiveSync(src, dest) {
+  const exists = fs.existsSync(src);
+  const stats = exists && fs.statSync(src);
+  const isDirectory = exists && stats.isDirectory();
+  if (isDirectory) {
+    if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
+    fs.readdirSync(src).forEach(function(childItemName) {
+      copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName));
+    });
+  } else {
+    fs.copyFileSync(src, dest);
+  }
+}
+
 const phpServerDir = path.join(__dirname, 'php_server');
 if (fs.existsSync(phpServerDir)) {
   console.log('[Next-Win-Fix] Copying PHP SEO Server files to out directory...');
-  
-  function copyRecursiveSync(src, dest) {
-    const exists = fs.existsSync(src);
-    const stats = exists && fs.statSync(src);
-    const isDirectory = exists && stats.isDirectory();
-    if (isDirectory) {
-      if (!fs.existsSync(dest)) fs.mkdirSync(dest);
-      fs.readdirSync(src).forEach(function(childItemName) {
-        copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName));
-      });
-    } else {
-      fs.copyFileSync(src, dest);
-    }
-  }
-
   copyRecursiveSync(phpServerDir, outDir);
   console.log('[Next-Win-Fix] PHP files successfully integrated into the build!');
+}
+
+// Automatically copy content directory to out/content
+const contentDir = path.join(__dirname, 'content');
+const outContentDir = path.join(outDir, 'content');
+if (fs.existsSync(contentDir)) {
+  console.log('[Next-Win-Fix] Copying CMS content directory to out...');
+  copyRecursiveSync(contentDir, outContentDir);
+  console.log('[Next-Win-Fix] CMS content files successfully integrated into the build!');
 }
 
 // Copy llms.txt files

@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# SQLite database files & WAL locks
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+php_server/data/*.sqlite*
+
