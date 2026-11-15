@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   MapPin, 
@@ -491,7 +492,13 @@ const INNOVATION_HUBS = [
   { id: "kerala", label: "Kochi", cx: 679.4, cy: 2512.9 }
 ];
 
-export const IndiaStateMap = () => {
+
+export interface IndiaStateMapProps {
+  isHero?: boolean;
+  showBreadcrumbs?: boolean;
+}
+
+export const IndiaStateMap = ({ isHero = false, showBreadcrumbs = false }: IndiaStateMapProps) => {
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
@@ -537,12 +544,28 @@ export const IndiaStateMap = () => {
   };
 
   return (
-    <section id="incubation-map" className="py-20 md:py-28 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/50 relative overflow-hidden">
+    <section 
+      id="incubation-map" 
+      className={`relative overflow-hidden bg-gradient-to-b from-slate-50/70 via-white to-slate-50/70 ${
+        isHero 
+          ? "pt-32 sm:pt-36 lg:pt-40 pb-16 md:pb-24 border-b border-slate-200/80" 
+          : "py-20 md:py-28"
+      }`}
+    >
       {/* Background Decor */}
       <div className="absolute inset-0 bg-radial-gradient from-blue-50/40 via-white to-transparent pointer-events-none" />
 
-      <div className="container-custom relative z-10">
+      <div className="container-custom relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        {/* Breadcrumb Navigation when rendered as hero */}
+        {showBreadcrumbs && (
+          <nav className="flex items-center gap-2 text-xs md:text-sm font-medium text-slate-500 mb-6 sm:mb-8">
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span className="text-secondary font-bold">Services Catalog</span>
+          </nav>
+        )}
+
         {/* Top Header: Simple, Clean & Punchy */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold font-heading uppercase tracking-wider mb-4 shadow-2xs">
@@ -550,10 +573,17 @@ export const IndiaStateMap = () => {
             <span>Pan-India Presence</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-secondary font-heading tracking-tight leading-[1.15]">
-            Government Schemes &amp; <br className="hidden sm:inline" />
-            <span className="text-primary">Grants Across India</span>
-          </h2>
+          {isHero ? (
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-secondary font-heading tracking-tight leading-[1.15]">
+              Government Schemes &amp; <br className="hidden sm:inline" />
+              <span className="text-primary">Grants Across India</span>
+            </h1>
+          ) : (
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-secondary font-heading tracking-tight leading-[1.15]">
+              Government Schemes &amp; <br className="hidden sm:inline" />
+              <span className="text-primary">Grants Across India</span>
+            </h2>
+          )}
 
           <p className="mt-3 text-slate-500 text-sm sm:text-base max-w-xl mx-auto font-body">
             Explore central and state-level funding programs, grants, and incubators to support your business growth.

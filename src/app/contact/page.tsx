@@ -26,19 +26,19 @@ export default async function ContactPage() {
       icon: "MapPin",
       title: "Our Address",
       details: [settings.address || "312, 3rd Floor, Mansarovar Plaza, Madhyam Marg, Mansarovar, Jaipur, Rajasthan, 302020"],
-      color: "bg-orange-100 text-primary"
+      color: "bg-[#0E173C]/5 text-[#0E173C] border border-[#0E173C]/10"
     },
     {
       icon: "Phone",
       title: "Contact Number",
       details: [settings.phone || "+91 70231 49122"],
-      color: "bg-green-100 text-secondary"
+      color: "bg-[#0E173C]/5 text-[#0E173C] border border-[#0E173C]/10"
     },
     {
       icon: "Mail",
       title: "Email Address",
       details: [settings.email || "Contact@venturesnodes.com"],
-      color: "bg-blue-100 text-blue-600"
+      color: "bg-[#0E173C]/5 text-[#0E173C] border border-[#0E173C]/10"
     }
   ];
 
@@ -113,8 +113,8 @@ export default async function ContactPage() {
                   At the core of our ethos lies a dedication to our clients. Your success is our shared triumph, and we are here to help you navigate registrations, schemes, and startup scale.
                 </p>
                 
-                <div className="flex items-center gap-6 p-8 bg-secondary rounded-2xl text-white shadow-xl border border-white/10">
-                  <div className="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shrink-0 shadow-lg shadow-primary/30">
+                <div className="flex items-center gap-6 p-8 bg-[#0E173C] rounded-2xl text-white shadow-xl border border-white/10">
+                  <div className="w-14 h-14 bg-white/10 text-white rounded-full flex items-center justify-center shrink-0 border border-white/20">
                     <Clock className="w-7 h-7 text-white" />
                   </div>
                   <div>

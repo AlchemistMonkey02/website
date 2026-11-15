@@ -226,18 +226,18 @@ export const StateSchemesMap = () => {
   };
 
   return (
-    <section id="state-schemes-map" className="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden border-t border-slate-800">
+    <section id="state-schemes-map" className="py-20 md:py-28 bg-[#0E173C] text-white relative overflow-hidden border-t border-white/10">
       {/* Background Ambience */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-950/30 via-slate-900 to-slate-950 pointer-events-none" />
-      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-primary/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute inset-0 bg-transparent pointer-events-none" />
+      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-white/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-80 h-80 bg-white/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container-custom relative z-10">
         
         {/* Header Block */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
-            <Globe2 className="w-3.5 h-3.5 text-primary" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
+            <Globe2 className="w-3.5 h-3.5 text-white" />
             <span>Pan-India State Policy Network</span>
           </div>
 
@@ -245,7 +245,7 @@ export const StateSchemesMap = () => {
             State-Specific Startup &amp; MSME Schemes Across India
           </h2>
 
-          <p className="text-slate-300 text-base md:text-lg leading-relaxed font-body">
+          <p className="text-white/70 text-base md:text-lg leading-relaxed font-body">
             Beyond central government grants, each state offers dedicated non-dilutive funds, power subsidies, and stamp duty exemptions. Click any state below to view its official incentives.
           </p>
         </div>
@@ -254,13 +254,13 @@ export const StateSchemesMap = () => {
         <div className="mb-10">
           {/* Mobile Select */}
           <div className="block lg:hidden mb-4">
-            <label className="block text-xs font-bold uppercase tracking-wider text-blue-300 font-heading mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-white/80 font-heading mb-2">
               Select Your State:
             </label>
             <select
               value={activeStateId}
               onChange={(e) => setActiveStateId(e.target.value)}
-              className="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm outline-none focus:border-primary"
+              className="w-full bg-[#0E173C] border border-white/20 text-white rounded-xl px-4 py-3 text-sm outline-none focus:border-white"
             >
               {ALL_STATES_LIST.map((s) => (
                 <option key={s.id} value={s.id}>{s.name} ({s.region})</option>
@@ -300,7 +300,7 @@ export const StateSchemesMap = () => {
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400 font-heading">
                   Interactive Map of India
                 </span>
-                <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-0.5 rounded-md">
+                <span className="text-[11px] font-semibold text-white bg-white/10 border border-white/20 px-2.5 py-0.5 rounded-md">
                   Active State: {activeState.name}
                 </span>
               </div>
@@ -318,70 +318,70 @@ export const StateSchemesMap = () => {
                   {/* Subtle Background Outline of India */}
                   <path
                     d="M170 30 L220 20 L270 50 L310 90 L330 140 L370 160 L440 180 L470 210 L440 240 L380 230 L350 250 L360 300 L320 340 L310 400 L270 480 L250 540 L230 480 L200 420 L160 360 L140 300 L110 260 L120 200 L110 160 L140 120 Z"
-                    fill="#1E293B"
-                    stroke="#334155"
+                    fill="#0E173C"
+                    stroke="#FFFFFF"
                     strokeWidth="1.5"
-                    className="opacity-40"
+                    className="opacity-20"
                   />
 
                   {/* Interactive State Polygons */}
                   {/* 1. Rajasthan */}
                   <path
                     d="M110 150 L180 140 L200 180 L180 240 L120 230 L95 190 Z"
-                    fill={activeStateId === "rajasthan" ? "#2563EB" : "#334155"}
+                    fill={activeStateId === "rajasthan" ? "#FFFFFF" : "#1E293B"}
                     stroke="#FFFFFF"
                     strokeWidth={activeStateId === "rajasthan" ? "2.5" : "1"}
-                    className="cursor-pointer transition-all duration-300 hover:fill-blue-500 hover:opacity-100"
+                    className="cursor-pointer transition-all duration-300 hover:fill-white/80 hover:opacity-100"
                     onClick={() => setActiveStateId("rajasthan")}
                   >
                     <title>Rajasthan (Click to view policy)</title>
                   </path>
-                  <text x="140" y="195" fill="#FFFFFF" fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
+                  <text x="140" y="195" fill={activeStateId === "rajasthan" ? "#0E173C" : "#FFFFFF"} fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
                     Rajasthan
                   </text>
 
                   {/* 2. Gujarat */}
                   <path
                     d="M90 220 L140 230 L150 280 L100 290 L70 250 Z"
-                    fill={activeStateId === "gujarat" ? "#2563EB" : "#334155"}
+                    fill={activeStateId === "gujarat" ? "#FFFFFF" : "#1E293B"}
                     stroke="#FFFFFF"
                     strokeWidth={activeStateId === "gujarat" ? "2.5" : "1"}
-                    className="cursor-pointer transition-all duration-300 hover:fill-blue-500"
+                    className="cursor-pointer transition-all duration-300 hover:fill-white/80"
                     onClick={() => setActiveStateId("gujarat")}
                   >
                     <title>Gujarat (Click to view policy)</title>
                   </path>
-                  <text x="110" y="260" fill="#FFFFFF" fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
+                  <text x="110" y="260" fill={activeStateId === "gujarat" ? "#0E173C" : "#FFFFFF"} fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
                     Gujarat
                   </text>
 
                   {/* 3. Maharashtra */}
                   <path
                     d="M130 290 L210 280 L230 350 L160 370 L120 320 Z"
-                    fill={activeStateId === "maharashtra" ? "#2563EB" : "#334155"}
+                    fill={activeStateId === "maharashtra" ? "#FFFFFF" : "#1E293B"}
                     stroke="#FFFFFF"
                     strokeWidth={activeStateId === "maharashtra" ? "2.5" : "1"}
-                    className="cursor-pointer transition-all duration-300 hover:fill-blue-500"
+                    className="cursor-pointer transition-all duration-300 hover:fill-white/80"
                     onClick={() => setActiveStateId("maharashtra")}
                   >
                     <title>Maharashtra (Click to view policy)</title>
                   </path>
-                  <text x="175" y="330" fill="#FFFFFF" fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
+                  <text x="175" y="330" fill={activeStateId === "maharashtra" ? "#0E173C" : "#FFFFFF"} fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
                     Maharashtra
                   </text>
 
                   {/* 4. Karnataka */}
                   <path
                     d="M150 380 L210 380 L210 460 L160 450 Z"
-                    fill={activeStateId === "karnataka" ? "#2563EB" : "#334155"}
+                    fill={activeStateId === "karnataka" ? "#FFFFFF" : "#1E293B"}
                     stroke="#FFFFFF"
                     strokeWidth={activeStateId === "karnataka" ? "2.5" : "1"}
-                    className="cursor-pointer transition-all duration-300 hover:fill-blue-500"
+                    className="cursor-pointer transition-all duration-300 hover:fill-white/80"
                     onClick={() => setActiveStateId("karnataka")}
                   >
                     <title>Karnataka (Click to view policy)</title>
                   </path>
-                  <text x="185" y="420" fill="#FFFFFF" fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
+                  <text x="185" y="420" fill={activeStateId === "karnataka" ? "#0E173C" : "#FFFFFF"} fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
                     Karnataka
                   </text>
 
@@ -390,7 +390,7 @@ export const StateSchemesMap = () => {
                     cx="195"
                     cy="145"
                     r="12"
-                    fill={activeStateId === "delhi" ? "#2563EB" : "#0284C7"}
+                    fill={activeStateId === "delhi" ? "#FFFFFF" : "#1E293B"}
                     stroke="#FFFFFF"
                     strokeWidth="2"
                     className="cursor-pointer transition-all duration-300 hover:scale-125"
@@ -398,58 +398,58 @@ export const StateSchemesMap = () => {
                   >
                     <title>Delhi NCR (Click to view policy)</title>
                   </circle>
-                  <text x="195" y="130" fill="#38BDF8" fontSize="9" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
+                  <text x="195" y="130" fill={activeStateId === "delhi" ? "#0E173C" : "#FFFFFF"} fontSize="9" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
                     Delhi NCR
                   </text>
 
                   {/* 6. Uttar Pradesh */}
                   <path
                     d="M205 140 L310 145 L320 210 L220 210 Z"
-                    fill={activeStateId === "uttarpradesh" ? "#2563EB" : "#334155"}
+                    fill={activeStateId === "uttarpradesh" ? "#FFFFFF" : "#1E293B"}
                     stroke="#FFFFFF"
                     strokeWidth={activeStateId === "uttarpradesh" ? "2.5" : "1"}
-                    className="cursor-pointer transition-all duration-300 hover:fill-blue-500"
+                    className="cursor-pointer transition-all duration-300 hover:fill-white/80"
                     onClick={() => setActiveStateId("uttarpradesh")}
                   >
                     <title>Uttar Pradesh (Click to view policy)</title>
                   </path>
-                  <text x="260" y="180" fill="#FFFFFF" fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
+                  <text x="260" y="180" fill={activeStateId === "uttarpradesh" ? "#0E173C" : "#FFFFFF"} fontSize="10" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
                     Uttar Pradesh
                   </text>
 
                   {/* 7. Telangana */}
                   <path
                     d="M220 330 L280 330 L270 390 L220 380 Z"
-                    fill={activeStateId === "telangana" ? "#2563EB" : "#334155"}
+                    fill={activeStateId === "telangana" ? "#FFFFFF" : "#1E293B"}
                     stroke="#FFFFFF"
                     strokeWidth={activeStateId === "telangana" ? "2.5" : "1"}
-                    className="cursor-pointer transition-all duration-300 hover:fill-blue-500"
+                    className="cursor-pointer transition-all duration-300 hover:fill-white/80"
                     onClick={() => setActiveStateId("telangana")}
                   >
                     <title>Telangana (Click to view policy)</title>
                   </path>
-                  <text x="248" y="360" fill="#FFFFFF" fontSize="9" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
+                  <text x="248" y="360" fill={activeStateId === "telangana" ? "#0E173C" : "#FFFFFF"} fontSize="9" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
                     Telangana
                   </text>
 
                   {/* 8. Tamil Nadu */}
                   <path
                     d="M190 460 L250 460 L240 540 L195 520 Z"
-                    fill={activeStateId === "tamilnadu" ? "#2563EB" : "#334155"}
+                    fill={activeStateId === "tamilnadu" ? "#FFFFFF" : "#1E293B"}
                     stroke="#FFFFFF"
                     strokeWidth={activeStateId === "tamilnadu" ? "2.5" : "1"}
-                    className="cursor-pointer transition-all duration-300 hover:fill-blue-500"
+                    className="cursor-pointer transition-all duration-300 hover:fill-white/80"
                     onClick={() => setActiveStateId("tamilnadu")}
                   >
                     <title>Tamil Nadu (Click to view policy)</title>
                   </path>
-                  <text x="220" y="495" fill="#FFFFFF" fontSize="9" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
+                  <text x="220" y="495" fill={activeStateId === "tamilnadu" ? "#0E173C" : "#FFFFFF"} fontSize="9" fontWeight="bold" textAnchor="middle" className="pointer-events-none font-heading">
                     Tamil Nadu
                   </text>
 
                   {/* Jaipur HQ Indicator Beacon */}
-                  <circle cx="160" cy="180" r="5" fill="#38BDF8" className="animate-ping opacity-75" />
-                  <circle cx="160" cy="180" r="3.5" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1" />
+                  <circle cx="160" cy="180" r="5" fill="#FFFFFF" className="animate-ping opacity-75" />
+                  <circle cx="160" cy="180" r="3.5" fill="#FFFFFF" stroke="#0E173C" strokeWidth="1" />
                 </svg>
 
               </div>
@@ -478,7 +478,7 @@ export const StateSchemesMap = () => {
                     <span className="text-xs font-bold uppercase tracking-wider text-primary font-heading bg-primary/10 border border-primary/30 px-3 py-1 rounded-md">
                       {activeState.name} State Framework
                     </span>
-                    <span className="text-xs text-blue-200">
+                    <span className="text-xs text-white/80">
                       Nodal: {activeState.nodalAgency}
                     </span>
                   </div>
@@ -490,35 +490,35 @@ export const StateSchemesMap = () => {
 
                 {/* Quantum Metric Pills */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="bg-slate-900/90 border border-slate-700 p-4 rounded-xl">
-                    <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-heading mb-1">
+                  <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+                    <div className="text-[11px] font-bold text-white/70 uppercase tracking-wider font-heading mb-1">
                       Max State Seed Grant
                     </div>
-                    <div className="text-lg sm:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-white font-heading">
+                    <div className="text-lg sm:text-xl font-black text-white font-heading">
                       {activeState.maxGrant}
                     </div>
                   </div>
 
-                  <div className="bg-slate-900/90 border border-slate-700 p-4 rounded-xl">
-                    <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-heading mb-1">
+                  <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+                    <div className="text-[11px] font-bold text-white/70 uppercase tracking-wider font-heading mb-1">
                       Loan &amp; Interest Subsidy
                     </div>
-                    <div className="text-lg sm:text-xl font-black text-emerald-400 font-heading">
+                    <div className="text-lg sm:text-xl font-black text-white font-heading">
                       {activeState.subsidyRate}
                     </div>
                   </div>
                 </div>
 
                 {/* Key State Incentives Bullet List */}
-                <div className="bg-slate-900/60 border border-slate-800 p-5 rounded-2xl">
-                  <div className="text-xs font-bold text-blue-300 uppercase tracking-wider font-heading mb-3 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-primary" />
+                <div className="bg-white/5 border border-white/10 p-5 rounded-2xl">
+                  <div className="text-xs font-bold text-white/80 uppercase tracking-wider font-heading mb-3 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-white" />
                     <span>State Policy Highlights &amp; Statutory Exemptions:</span>
                   </div>
                   <div className="space-y-2.5">
                     {activeState.incentives.map((inc, iIdx) => (
-                      <div key={iIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 font-body">
-                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <div key={iIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/80 font-body">
+                        <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5" />
                         <span>{inc}</span>
                       </div>
                     ))}
@@ -526,13 +526,13 @@ export const StateSchemesMap = () => {
                 </div>
 
                 {/* Nodal Incubators in this State */}
-                <div className="text-xs text-slate-400 space-y-1 font-body">
-                  <span className="font-bold text-slate-300 uppercase tracking-wider font-heading">
+                <div className="text-xs text-white/70 space-y-1 font-body">
+                  <span className="font-bold text-white uppercase tracking-wider font-heading">
                     Partner State Incubators:
                   </span>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {activeState.incubators.map((incb, ibIdx) => (
-                      <span key={ibIdx} className="bg-slate-800 text-slate-300 border border-slate-700/80 px-2.5 py-1 rounded-md text-xs">
+                      <span key={ibIdx} className="bg-white/10 text-white border border-white/20 px-2.5 py-1 rounded-md text-xs">
                         🏛️ {incb}
                       </span>
                     ))}
@@ -540,8 +540,8 @@ export const StateSchemesMap = () => {
                 </div>
 
                 {/* Location Note */}
-                <div className="text-xs text-blue-300/80 bg-blue-950/40 border border-blue-900/40 p-3 rounded-xl flex items-center gap-2 font-body">
-                  <Compass className="w-4 h-4 text-primary shrink-0" />
+                <div className="text-xs text-white/80 bg-white/5 border border-white/10 p-3 rounded-xl flex items-center gap-2 font-body">
+                  <Compass className="w-4 h-4 text-white shrink-0" />
                   <span>{activeState.headquartersNote}</span>
                 </div>
 
@@ -549,10 +549,10 @@ export const StateSchemesMap = () => {
             </AnimatePresence>
 
             {/* Bottom Actions */}
-            <div className="pt-6 mt-6 border-t border-slate-700/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="pt-6 mt-6 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 onClick={handleConsultState}
-                className="btn-primary py-3.5 px-6 text-xs sm:text-sm font-bold shadow-lg shadow-primary/30 flex items-center justify-center gap-2 cursor-pointer !rounded-xl"
+                className="py-3.5 px-6 text-xs sm:text-sm font-bold shadow-lg flex items-center justify-center gap-2 cursor-pointer rounded-xl bg-white text-[#0E173C] hover:bg-white/90"
               >
                 <span>Apply for {activeState.name} Schemes</span>
                 <ArrowRight className="w-4 h-4" />

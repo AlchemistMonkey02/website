@@ -26,7 +26,7 @@ export const Founders = () => {
             <p className="text-muted-foreground mb-4 text-sm max-w-xs">
               Extensive experience in startup ecosystem, helping scale multiple businesses from idea to funding.
             </p>
-            <a href="#" className="text-blue-600 hover:underline text-sm font-medium">LinkedIn Profile</a>
+            <a href="#" className="text-[#0E173C] hover:underline text-sm font-semibold">LinkedIn Profile</a>
           </div>
 
           {/* Founder 2 */}
@@ -40,7 +40,7 @@ export const Founders = () => {
             <p className="text-muted-foreground mb-4 text-sm max-w-xs">
               Expert in government grants, compliance, and incubation strategy with years of specialized consulting.
             </p>
-            <a href="#" className="text-blue-600 hover:underline text-sm font-medium">LinkedIn Profile</a>
+            <a href="#" className="text-[#0E173C] hover:underline text-sm font-semibold">LinkedIn Profile</a>
           </div>
         </div>
       </div>

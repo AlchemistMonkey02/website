@@ -48,13 +48,13 @@ export const AssessmentForm = () => {
 
   if (success) {
     return (
-      <div className="bg-emerald-50 p-8 rounded-2xl text-center border border-emerald-100 shadow-sm">
-        <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3 text-emerald-700">
+      <div className="bg-[#0E173C]/5 p-8 rounded-2xl text-center border border-[#0E173C]/10 shadow-sm">
+        <div className="w-12 h-12 bg-[#0E173C] rounded-full flex items-center justify-center mx-auto mb-3 text-white">
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="text-2xl font-bold text-slate-900 font-heading mb-2">Assessment Received!</h3>
+        <h3 className="text-2xl font-bold text-[#0E173C] font-heading mb-2">Assessment Received!</h3>
         <p className="text-slate-600 text-sm max-w-md mx-auto font-body">
           Thank you for reaching out. A senior consultant will review your profile against active grant schemes and contact you within 24 hours.
         </p>
@@ -65,35 +65,35 @@ export const AssessmentForm = () => {
   return (
     <form className="space-y-5" onSubmit={handleSubmit}>
       {error && (
-        <div className="bg-red-50 p-4 rounded-xl border border-red-200 text-red-700 text-sm font-body">
+        <div className="bg-[#0E173C]/5 p-4 rounded-xl border border-[#0E173C]/20 text-[#0E173C] text-sm font-body">
           {error}
         </div>
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-700 font-body">First Name</label>
-          <input required name="firstName" type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-primary focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800" placeholder="e.g. Rahul" />
+          <input required name="firstName" type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0E173C] focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800" placeholder="e.g. Rahul" />
         </div>
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-700 font-body">Last Name</label>
-          <input required name="lastName" type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-primary focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800" placeholder="Sharma" />
+          <input required name="lastName" type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0E173C] focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800" placeholder="Sharma" />
         </div>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-700 font-body">Email</label>
-          <input required name="email" type="email" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-primary focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800" placeholder="name@company.com" />
+          <input required name="email" type="email" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0E173C] focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800" placeholder="name@company.com" />
         </div>
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-700 font-body">Phone / WhatsApp</label>
-          <input required name="phone" type="tel" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-primary focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800" placeholder="+91 98765 43210" />
+          <input required name="phone" type="tel" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0E173C] focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800" placeholder="+91 98765 43210" />
         </div>
       </div>
 
       <div className="space-y-1.5">
         <label className="text-xs font-semibold text-slate-700 font-body">Company / Venture Stage</label>
-        <select name="companyStage" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-primary focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800">
+        <select name="companyStage" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0E173C] focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800">
           <option value="Idea Stage">Idea Stage (Concept Validation)</option>
           <option value="Prototype Ready">Prototype / MVP Ready</option>
           <option value="Early Revenue">Early Revenue / Seed Stage</option>

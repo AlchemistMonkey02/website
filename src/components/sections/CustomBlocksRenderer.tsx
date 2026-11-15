@@ -234,13 +234,13 @@ export const CustomBlocksRenderer: React.FC<CustomBlocksRendererProps> = ({ bloc
           return (
             <section key={key} className="w-full py-4">
               <div className="container-custom max-w-7xl">
-                <div className="relative rounded-3xl overflow-hidden p-8 sm:p-12 md:p-16 bg-[linear-gradient(135deg,rgba(4,147,177,0.85)_0%,#0E173C_45%,#252122_100%)] text-white border border-[#0493B1]/30 shadow-2xl">
-                  <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-                  <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
+                <div className="relative rounded-3xl overflow-hidden p-8 sm:p-12 md:p-16 bg-[#0E173C] text-white border border-white/15 shadow-2xl">
+                  <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+                  <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/5 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
 
                   <div className="relative z-10 max-w-3xl mx-auto text-center">
                     {block.badge && (
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-sky-300 border border-white/15 mb-6">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white/80 border border-white/15 mb-6">
                         <Sparkles className="w-3.5 h-3.5" />
                         {block.badge}
                       </span>
@@ -248,7 +248,7 @@ export const CustomBlocksRenderer: React.FC<CustomBlocksRendererProps> = ({ bloc
                     <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight mb-5">
                       {block.title || "Ready to Take Your Venture to the Next Level?"}
                     </h3>
-                    <p className="text-base sm:text-lg text-slate-300 font-body leading-relaxed mb-8 max-w-2xl mx-auto">
+                    <p className="text-base sm:text-lg text-white/70 font-body leading-relaxed mb-8 max-w-2xl mx-auto">
                       {block.description || "Connect with our senior advisory team to unlock grants, seed funding, and corporate transformation."}
                     </p>
 
@@ -258,7 +258,7 @@ export const CustomBlocksRenderer: React.FC<CustomBlocksRendererProps> = ({ bloc
                           <button
                             type="button"
                             data-open-apply-modal="true"
-                            className="btn-primary inline-flex items-center gap-2 text-sm font-bold px-8 py-4 rounded-xl shadow-xl shadow-primary/30"
+                            className="inline-flex items-center gap-2 text-sm font-bold px-8 py-4 rounded-xl bg-white text-[#0E173C] hover:bg-white/90 shadow-xl"
                           >
                             <PhoneCall className="w-4 h-4" /> {block.primaryBtnText}
                           </button>
@@ -325,11 +325,11 @@ export const CustomBlocksRenderer: React.FC<CustomBlocksRendererProps> = ({ bloc
                     return (
                       <div
                         key={cIdx}
-                        className="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-[0_2px_12px_rgba(7,13,30,0.04)] hover:shadow-[0_16px_36px_rgba(2,132,199,0.12)] hover:border-sky-300 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                        className="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-[0_2px_12px_rgba(7,13,30,0.04)] hover:shadow-xl hover:border-[#0E173C]/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-3 mb-5">
-                            <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-primary">
+                            <div className="w-12 h-12 rounded-2xl bg-[#0E173C] text-white flex items-center justify-center">
                               <CardIcon className="w-6 h-6" />
                             </div>
                             {card.badge && (
@@ -348,7 +348,7 @@ export const CustomBlocksRenderer: React.FC<CustomBlocksRendererProps> = ({ bloc
                         {card.link && (
                           <Link 
                             href={card.link}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-sky-600 transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E173C] hover:opacity-75 transition-colors"
                           >
                             Explore Details <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
@@ -366,11 +366,11 @@ export const CustomBlocksRenderer: React.FC<CustomBlocksRendererProps> = ({ bloc
         if (block.type === "notice") {
           const type = block.noticeType || "info";
           const styles = {
-            info: { bg: "bg-sky-50 border-sky-200 text-sky-950", icon: Info, iconColor: "text-sky-600" },
-            success: { bg: "bg-emerald-50 border-emerald-200 text-emerald-950", icon: CheckCircle2, iconColor: "text-emerald-600" },
-            warning: { bg: "bg-amber-50 border-amber-200 text-amber-950", icon: AlertTriangle, iconColor: "text-amber-600" },
-            tip: { bg: "bg-purple-50 border-purple-200 text-purple-950", icon: Lightbulb, iconColor: "text-purple-600" }
-          }[type];
+            info: { bg: "bg-[#0E173C]/5 border-[#0E173C]/15 text-[#0E173C]", icon: Info, iconColor: "text-[#0E173C]" },
+            success: { bg: "bg-[#0E173C]/5 border-[#0E173C]/15 text-[#0E173C]", icon: CheckCircle2, iconColor: "text-[#0E173C]" },
+            warning: { bg: "bg-[#0E173C]/5 border-[#0E173C]/15 text-[#0E173C]", icon: AlertTriangle, iconColor: "text-[#0E173C]" },
+            tip: { bg: "bg-[#0E173C]/5 border-[#0E173C]/15 text-[#0E173C]", icon: Lightbulb, iconColor: "text-[#0E173C]" }
+          }[type] || { bg: "bg-[#0E173C]/5 border-[#0E173C]/15 text-[#0E173C]", icon: Info, iconColor: "text-[#0E173C]" };
 
           const NoticeIcon = styles.icon;
 

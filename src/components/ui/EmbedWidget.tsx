@@ -30,31 +30,31 @@ export const EmbedWidget = ({ title, category }: EmbedWidgetProps) => {
   };
 
   return (
-    <div className="flex flex-col gap-4 p-8 bg-secondary text-white rounded-xl shadow-xl my-8 relative overflow-hidden">
+    <div className="flex flex-col gap-4 p-8 bg-[#0E173C] text-white rounded-xl shadow-xl my-8 relative overflow-hidden border border-white/10">
       <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-2.5">
-          <Code className="w-5 h-5 text-primary" />
+          <Code className="w-5 h-5 text-white" />
           <h4 className="font-heading font-bold uppercase tracking-wider text-sm text-white">
             Feature this {category || "Service"} (Build Backlinks)
           </h4>
         </div>
-        <span className="text-[10px] bg-primary text-white font-bold px-2.5 py-1 rounded uppercase tracking-wider shadow-md">
+        <span className="text-[10px] bg-white text-[#0E173C] font-bold px-2.5 py-1 rounded uppercase tracking-wider shadow-md">
           Embed Code
         </span>
       </div>
 
       <div className="relative z-10">
-        <p className="text-white/60 text-xs leading-relaxed mb-4">
+        <p className="text-white/70 text-xs leading-relaxed mb-4 font-body">
           Want to share our expert details, calculators, or programs on your business blog? Copy the HTML snippet below to embed a live interactive window with an authoritative backlink citation.
         </p>
 
-        <div className="relative bg-black/40 rounded-lg p-4 font-mono text-[11px] text-white/80 overflow-x-auto border border-white/5 max-h-[120px] whitespace-pre select-all">
+        <div className="relative bg-black/40 rounded-lg p-4 font-mono text-[11px] text-white/80 overflow-x-auto border border-white/10 max-h-[120px] whitespace-pre select-all">
           {embedCode}
         </div>
 
         <button
           onClick={handleCopy}
-          className="mt-4 w-full bg-primary hover:bg-primary/90 text-white font-heading text-xs font-bold uppercase tracking-wider py-3 px-6 rounded flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.98]"
+          className="mt-4 w-full bg-white hover:bg-white/90 text-[#0E173C] font-heading text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.98] cursor-pointer"
         >
           <AnimatePresence mode="wait">
             {copied ? (
@@ -65,7 +65,7 @@ export const EmbedWidget = ({ title, category }: EmbedWidgetProps) => {
                 exit={{ opacity: 1, scale: 0.8 }}
                 className="flex items-center gap-2"
               >
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-[#0E173C]" />
                 <span>Copied Code Successfully!</span>
               </motion.div>
             ) : (

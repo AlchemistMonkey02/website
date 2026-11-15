@@ -142,12 +142,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   };
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-slate-800 antialiased selection:bg-primary/20 selection:text-primary">
+    <main className="min-h-screen bg-white text-slate-800 antialiased selection:bg-[#0E173C]/20 selection:text-[#0E173C]">
       <JsonLd data={serviceSchema} />
 
       {/* Hero Section */}
-      <section className="relative pt-52 sm:pt-56 lg:pt-60 pb-16 md:pb-20 bg-gradient-to-b from-secondary via-[#09102A] to-[#050A1C] text-white overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/15 via-transparent to-transparent pointer-events-none"></div>
+      <section className="relative pt-36 sm:pt-40 lg:pt-44 pb-16 md:pb-20 bg-[#0E173C] text-white overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none"></div>
         
         <div className="container-custom relative z-10 max-w-7xl">
           {/* Breadcrumb */}
@@ -163,15 +163,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <div className="lg:col-span-8">
               {/* Trust Badges */}
               <div className="flex flex-wrap items-center gap-2.5 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/20 text-blue-300 border border-primary/30 shadow-sm" data-cms-field="service_subtitle">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20 shadow-sm" data-cms-field="service_subtitle">
                   <Sparkles className="w-3.5 h-3.5" />
                   {service.subtitle || "DPIIT Verified Scheme"}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Dedicated 1-on-1 Guidance
+                <span className="inline-flex items-center gap-1.5 text-xs text-white/80 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
+                  <ShieldCheck className="w-3.5 h-3.5 text-white" /> Dedicated 1-on-1 Guidance
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
-                  <Award className="w-3.5 h-3.5 text-primary" /> Pan-India Advisory
+                <span className="inline-flex items-center gap-1.5 text-xs text-white/80 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
+                  <Award className="w-3.5 h-3.5 text-white" /> Pan-India Advisory
                 </span>
               </div>
 
@@ -181,7 +181,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               </h1>
 
               {/* Lead Paragraph */}
-              <p className="text-base sm:text-lg md:text-xl text-slate-300 font-body leading-relaxed max-w-3xl mb-8" data-cms-field="service_lead">
+              <p className="text-base sm:text-lg md:text-xl text-white/80 font-body leading-relaxed max-w-3xl mb-8" data-cms-field="service_lead">
                 {service.description ? service.description.slice(0, 220) + (service.description.length > 220 ? '...' : '') : "End-to-end consulting, grant application structuring, and investor-readiness support by VenturesNodes."}
               </p>
 
@@ -194,7 +194,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     pricing: service.pricing || service.subtitle,
                     category: service.category
                   }}
-                  className="btn-primary inline-flex items-center gap-2 text-sm font-bold px-7 py-4 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 text-sm font-bold px-7 py-4 rounded-xl bg-white text-[#0E173C] hover:bg-white/90 shadow-lg transition-all cursor-pointer"
                 >
                   <PhoneCall className="w-4 h-4" /> Apply for this Service
                 </ServiceApplyTrigger>
@@ -202,7 +202,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   href="/eligibility" 
                   className="inline-flex items-center gap-2 px-6 py-4 rounded-xl text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
                 >
-                  <TrendingUp className="w-4 h-4 text-primary" /> Check Grant Eligibility
+                  <TrendingUp className="w-4 h-4 text-white" /> Check Grant Eligibility
                 </Link>
               </div>
             </div>
@@ -210,25 +210,25 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             {/* Quick Spec Matrix Card */}
             <div className="lg:col-span-4">
               <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-2xl">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-4 flex items-center gap-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-white/80 mb-4 flex items-center gap-2">
                   <Landmark className="w-4 h-4" /> Scheme Specifications
                 </h3>
                 <div className="space-y-4 text-xs sm:text-sm">
                   <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                    <span className="text-slate-400">Funding / Value:</span>
+                    <span className="text-white/60">Funding / Value:</span>
                     <span className="font-bold text-white text-right" data-cms-field="service_pricing">{service.pricing || service.subtitle || "Up to ₹50 Lakhs"}</span>
                   </div>
                   <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                    <span className="text-slate-400">Processing Window:</span>
-                    <span className="font-bold text-emerald-400">15 - 45 Business Days</span>
+                    <span className="text-white/60">Processing Window:</span>
+                    <span className="font-bold text-white">15 - 45 Business Days</span>
                   </div>
                   <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                    <span className="text-slate-400">Eligible Entities:</span>
+                    <span className="text-white/60">Eligible Entities:</span>
                     <span className="font-bold text-white">Pvt Ltd, LLP, MSME</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-400">Consultancy Mode:</span>
-                    <span className="font-bold text-blue-300">1-on-1 Dedicated Advisor</span>
+                    <span className="text-white/60">Consultancy Mode:</span>
+                    <span className="font-bold text-white">1-on-1 Dedicated Advisor</span>
                   </div>
                 </div>
               </div>
@@ -312,7 +312,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                         key={idx}
                         className="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-primary/30 transition-all duration-300 flex flex-col"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-sky-50 text-primary flex items-center justify-center font-bold mb-4">
+                        <div className="w-10 h-10 rounded-xl bg-[#0E173C] text-white flex items-center justify-center font-bold mb-4">
                           0{idx + 1}
                         </div>
                         <h4 className="font-heading font-bold text-secondary text-lg mb-2">
@@ -329,8 +329,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
               {/* Key Benefits Bento Box */}
               {benefitsList.length > 0 && (
-                <div className="bg-gradient-to-br from-[#0B254C] via-[#0E356D] to-[#0A2244] text-white rounded-3xl p-8 md:p-12 shadow-xl border border-blue-400/25">
-                  <span className="text-xs font-bold uppercase tracking-widest text-blue-300 mb-2 block">
+                <div className="bg-[#0E173C] text-white rounded-3xl p-8 md:p-12 shadow-xl border border-white/15">
+                  <span className="text-xs font-bold uppercase tracking-widest text-white/80 mb-2 block">
                     Strategic Advantages
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-8">
@@ -340,7 +340,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {benefitsList.map((ben: any, idx: number) => (
                       <div key={idx} className="flex items-start gap-4 p-5 rounded-2xl bg-white/5 border border-white/10">
-                        <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-white shrink-0 mt-0.5" />
                         <div>
                           <h5 className="font-bold text-white text-base mb-1">{ben.title}</h5>
                           {ben.description && (
@@ -433,9 +433,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               </div>
 
               {/* Bottom High-Converting Founder CTA Card */}
-              <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-br from-secondary via-[#0C1B2E] to-[#0A1626] text-white shadow-xl relative overflow-hidden">
+              <div className="p-8 md:p-12 rounded-3xl bg-[#0E173C] text-white shadow-xl relative overflow-hidden border border-white/10">
                 <div className="relative z-10 max-w-2xl">
-                  <span className="text-xs font-bold uppercase tracking-widest text-primary mb-2 block">
+                  <span className="text-xs font-bold uppercase tracking-widest text-white/80 mb-2 block font-heading">
                     Zero Risk Advisory
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-4 leading-tight">
@@ -488,7 +488,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                       pricing: service.pricing || service.subtitle,
                       category: service.category
                     }}
-                    className="block text-center w-full py-3.5 px-4 bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl transition-all shadow-md shadow-primary/25 mb-4 cursor-pointer"
+                    className="block text-center w-full py-3.5 px-4 bg-[#0E173C] hover:bg-[#0E173C]/90 text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl transition-all shadow-md mb-4 cursor-pointer"
                   >
                     Schedule Free Consultation &rarr;
                   </ServiceApplyTrigger>
@@ -497,26 +497,26 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     href={`https://api.whatsapp.com/send?phone=917023149122&text=${encodeURIComponent(`Hi VenturesNodes, I want to apply for ${service.title}.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm"
+                    className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-[#0E173C]/5 hover:bg-[#0E173C]/10 text-[#0E173C] border border-[#0E173C]/20 text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm"
                   >
-                    <span>💬 Chat on WhatsApp</span>
+                    <span>Chat on WhatsApp</span>
                   </a>
                 </div>
 
                 {/* Know More & Guidelines Card in Sidebar */}
-                <div className="bg-gradient-to-br from-slate-900 to-secondary text-white rounded-3xl p-6 border border-white/10 shadow-lg">
+                <div className="bg-[#0E173C] text-white rounded-3xl p-6 border border-white/15 shadow-lg">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 text-[#38BDF8] flex items-center justify-center font-extrabold text-xs shadow-md">
-                      <FileText className="w-5 h-5 text-primary" />
+                    <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center font-extrabold text-xs shadow-md">
+                      <FileText className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 block">Scheme Blueprint</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Scheme Blueprint</span>
                       <h4 className="font-heading font-bold text-white text-sm line-clamp-1" id="sidebar-pdf-brochure-heading">
                         {brochureTitle}
                       </h4>
                     </div>
                   </div>
-                  <p className="text-slate-300 text-xs leading-relaxed mb-4">
+                  <p className="text-white/70 text-xs leading-relaxed mb-4">
                     Explore eligibility criteria, funding disbursement phases, and download official PDF guidelines.
                   </p>
                   <ServiceKnowMoreTrigger
@@ -531,22 +531,22 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                       slug: slug,
                       documents: documentsList
                     }}
-                    className="group/km inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-300 hover:text-white transition-colors duration-200 cursor-pointer pt-2"
+                    className="group/km inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white/80 hover:text-white transition-colors duration-200 cursor-pointer pt-2"
                   >
-                    <span className="underline underline-offset-4 decoration-blue-400/50 group-hover/km:decoration-white">Know More & Download PDF</span>
+                    <span className="underline underline-offset-4 decoration-white/50 group-hover/km:decoration-white">Know More & Download PDF</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/km:translate-x-1" />
                   </ServiceKnowMoreTrigger>
                 </div>
 
                 {/* Free Eligibility Assessment Card */}
-                <div className="bg-gradient-to-br from-slate-900 to-secondary text-white rounded-3xl p-7 shadow-xl">
-                  <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-2">
+                <div className="bg-[#0E173C] text-white rounded-3xl p-7 shadow-xl border border-white/15">
+                  <div className="flex items-center gap-2 text-white/80 font-bold text-xs uppercase tracking-wider mb-2">
                     <TrendingUp className="w-4 h-4" /> Instant Assessment
                   </div>
                   <h4 className="font-heading font-bold text-lg text-white mb-2 leading-snug">
                     Are You Eligible for Grants & Subsidies?
                   </h4>
-                  <p className="text-slate-300 text-xs leading-relaxed mb-5">
+                  <p className="text-white/70 text-xs leading-relaxed mb-5">
                     Answer 4 quick questions to get an automated grant feasibility report from our advisory algorithm.
                   </p>
                   <Link 
@@ -560,8 +560,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 {/* Related Services in Category */}
                 {relatedServices.length > 0 && (
                   <div className="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80">
-                    <h4 className="font-heading font-bold text-secondary text-base uppercase tracking-wider mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-primary" /> Related Services
+                    <h4 className="font-heading font-bold text-[#0E173C] text-base uppercase tracking-wider mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-[#0E173C]" /> Related Services
                     </h4>
                     <div className="space-y-3">
                       {relatedServices.map((rel: any) => (
@@ -570,10 +570,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                           href={`/services/${rel.slug}`}
                           className="group block p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200"
                         >
-                          <div className="text-xs font-semibold text-primary mb-1">{rel.subtitle || "Govt Scheme"}</div>
-                          <div className="text-sm font-bold text-secondary group-hover:text-primary transition-colors flex items-center justify-between">
+                          <div className="text-xs font-semibold text-[#0E173C]/80 mb-1">{rel.subtitle || "Govt Scheme"}</div>
+                          <div className="text-sm font-bold text-[#0E173C] group-hover:opacity-80 transition-opacity flex items-center justify-between">
                             <span>{rel.title}</span>
-                            <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary" />
+                            <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#0E173C]" />
                           </div>
                         </Link>
                       ))}
@@ -582,9 +582,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 )}
 
                 {/* Assurance Box */}
-                <div className="p-5 rounded-2xl bg-sky-50/60 border border-sky-100/80 text-center">
-                  <ShieldCheck className="w-8 h-8 text-primary mx-auto mb-2" />
-                  <div className="font-bold text-secondary text-xs uppercase tracking-wider mb-1">
+                <div className="p-5 rounded-2xl bg-[#0E173C]/5 border border-[#0E173C]/10 text-center">
+                  <ShieldCheck className="w-8 h-8 text-[#0E173C] mx-auto mb-2" />
+                  <div className="font-bold text-[#0E173C] text-xs uppercase tracking-wider mb-1">
                     VenturesNodes Assurance
                   </div>
                   <p className="text-slate-600 text-xs leading-relaxed">

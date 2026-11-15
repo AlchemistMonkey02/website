@@ -67,12 +67,12 @@ export const AboutLeadership = ({ team }: AboutLeadershipProps) => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-primary text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
-            <Users2 className="w-3.5 h-3.5 text-primary" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E173C]/5 border border-[#0E173C]/15 text-[#0E173C] text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
+            <Users2 className="w-3.5 h-3.5 text-[#0E173C]" />
             <span>Executive Leadership &amp; Advisory Council</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-secondary tracking-tight font-heading leading-[1.15] mb-5">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0E173C] tracking-tight font-heading leading-[1.15] mb-5">
             Meet the Strategists Guiding Your Venture
           </h2>
 
@@ -101,10 +101,10 @@ export const AboutLeadership = ({ team }: AboutLeadershipProps) => {
 
                 {/* Details */}
                 <div className="p-6">
-                  <h3 className="text-lg font-bold text-secondary font-heading group-hover:text-primary transition-colors">
+                  <h3 className="text-lg font-bold text-[#0E173C] font-heading">
                     {member.name}
                   </h3>
-                  <div className="text-xs font-bold text-primary uppercase tracking-wider font-heading mt-1 mb-3">
+                  <div className="text-xs font-bold text-[#0E173C] uppercase tracking-wider font-heading mt-1 mb-3">
                     {member.role}
                   </div>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-body line-clamp-3">
@@ -117,7 +117,7 @@ export const AboutLeadership = ({ team }: AboutLeadershipProps) => {
               <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                 <button
                   onClick={() => openServiceApplyModal({ serviceTitle: `Advisory Consultation with ${member.name}`, category: "Leadership Desk" })}
-                  className="text-xs font-bold text-primary hover:text-blue-700 transition flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0E173C] hover:opacity-75 transition flex items-center gap-1 cursor-pointer"
                 >
                   <span>Book Consultation</span>
                   <ArrowRight className="w-3.5 h-3.5" />

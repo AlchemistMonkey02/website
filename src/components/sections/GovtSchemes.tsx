@@ -41,7 +41,7 @@ export const GovtSchemes = ({ data }: GovtSchemesProps) => {
     : defaultSchemes;
 
   return (
-    <section className="py-24 bg-[#f8fafc] relative">
+    <section className="py-24 bg-white relative">
       <div className="container-custom relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
           <motion.div
@@ -52,15 +52,15 @@ export const GovtSchemes = ({ data }: GovtSchemesProps) => {
             className="max-w-2xl"
           >
             <div className="flex items-center gap-3 mb-6">
-              <span className="w-10 h-[2px] bg-primary"></span>
-              <span className="text-primary font-heading font-bold uppercase tracking-widest text-[13px]">
+              <span className="w-10 h-[2px] bg-[#0E173C]"></span>
+              <span className="text-[#0E173C] font-heading font-bold uppercase tracking-widest text-[13px]">
                 Top Government Schemes & Grants
               </span>
             </div>
-            <h2 className="text-[32px] md:text-[44px] font-bold font-heading text-secondary leading-[1.1] tracking-tight mb-4">
-              Discover Exclusive <span className="text-primary">Funding Opportunities</span>
+            <h2 className="text-[32px] md:text-[44px] font-bold font-heading text-[#0E173C] leading-[1.1] tracking-tight mb-4">
+              Discover Exclusive <span className="underline decoration-[#0E173C]/30 decoration-2 underline-offset-4">Funding Opportunities</span>
             </h2>
-            <p className="text-secondary/70 text-[16px] leading-relaxed">
+            <p className="text-slate-600 text-[16px] leading-relaxed font-body">
               Grants, and subsidies to accelerate your startup's growth and scale globally.
             </p>
           </motion.div>
@@ -85,18 +85,18 @@ export const GovtSchemes = ({ data }: GovtSchemesProps) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
-              className="bg-white border border-black/5 p-8 md:p-10 rounded-2xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:border-primary/20 transition-all duration-500 group flex flex-col h-full"
+              className="bg-white border border-slate-200/80 p-8 md:p-10 rounded-2xl hover:shadow-[0_20px_50px_rgba(14,23,60,0.08)] hover:border-[#0E173C]/30 transition-all duration-500 group flex flex-col h-full"
             >
-              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-primary transition-colors duration-300">
-                <Landmark className="w-7 h-7 text-primary group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
+              <div className="w-14 h-14 bg-[#0E173C]/5 border border-[#0E173C]/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#0E173C] transition-colors duration-300">
+                <Landmark className="w-7 h-7 text-[#0E173C] group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
               </div>
-              <h3 className="text-[20px] font-bold font-heading mb-4 text-secondary group-hover:text-primary transition-colors leading-tight">
+              <h3 className="text-[20px] font-bold font-heading mb-4 text-[#0E173C] leading-tight">
                 {scheme.title}
               </h3>
-              <p className="text-secondary/60 text-[15px] mb-8 line-clamp-3 leading-relaxed flex-1">
+              <p className="text-slate-600 text-[15px] mb-8 line-clamp-3 leading-relaxed flex-1 font-body">
                 {scheme.description}
               </p>
-              <Link href={scheme.slug ? `/services/${scheme.slug}` : "/services"} className="inline-flex items-center text-primary font-bold uppercase tracking-wide text-[13px] hover:text-secondary transition-colors mt-auto" aria-label={`Read more about ${scheme.title}`}>
+              <Link href={scheme.slug ? `/services/${scheme.slug}` : "/services"} className="inline-flex items-center text-[#0E173C] font-bold uppercase tracking-wide text-[13px] hover:opacity-75 transition-colors mt-auto font-heading" aria-label={`Read more about ${scheme.title}`}>
                 Read More <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
               </Link>
             </motion.div>

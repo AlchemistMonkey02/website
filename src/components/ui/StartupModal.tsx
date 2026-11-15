@@ -43,26 +43,26 @@ export interface StartupModalProps {
 const defaultLeftPanel = (
   <div className="relative z-10 flex flex-col justify-between h-full p-8 md:p-10 text-white w-full">
     {/* Ambient Glows */}
-    <div className="absolute -top-16 -left-16 w-48 h-48 bg-sky-500/20 rounded-full blur-3xl pointer-events-none" />
-    <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
+    <div className="absolute -top-16 -left-16 w-48 h-48 bg-white/5 rounded-full blur-3xl pointer-events-none" />
+    <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-white/5 rounded-full blur-3xl pointer-events-none" />
 
     <div>
       {/* Executive Badge */}
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-6 shadow-sm">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-300 font-heading">
+        <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-white font-heading">
           Executive Advisory Session
         </span>
       </div>
 
       <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug font-heading">
         Accelerate Your <br />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-white">
-          Venture & IT Scale
+        <span className="text-white">
+          Venture &amp; IT Scale
         </span>
       </h3>
 
-      <p className="text-slate-300 text-sm mt-3 leading-relaxed font-body">
+      <p className="text-white/80 text-sm mt-3 leading-relaxed font-body">
         Get direct strategic guidance from senior consultants on enterprise IT, AI automation, and non-dilutive government grants.
       </p>
 
@@ -70,18 +70,18 @@ const defaultLeftPanel = (
       <div className="grid grid-cols-2 gap-3 mt-6">
         <div className="p-3.5 rounded-xl bg-white/[0.07] border border-white/10 backdrop-blur-sm">
           <div className="text-base font-bold text-white font-heading">1-on-1 Guidance</div>
-          <div className="text-[11px] text-slate-300">Dedicated Scheme Advisor</div>
+          <div className="text-[11px] text-white/70">Dedicated Scheme Advisor</div>
         </div>
         <div className="p-3.5 rounded-xl bg-white/[0.07] border border-white/10 backdrop-blur-sm">
           <div className="text-base font-bold text-white font-heading">Zero Jargon</div>
-          <div className="text-[11px] text-slate-300">Clear & Transparent Steps</div>
+          <div className="text-[11px] text-white/70">Clear &amp; Transparent Steps</div>
         </div>
       </div>
     </div>
 
     {/* Trust Footer */}
-    <div className="pt-6 border-t border-white/10 mt-6 flex items-center gap-2 text-xs text-slate-300">
-      <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+    <div className="pt-6 border-t border-white/10 mt-6 flex items-center gap-2 text-xs text-white/80">
+      <ShieldCheck className="w-4 h-4 text-white shrink-0" />
       <span>100% Confidential • Direct Consultant Callback</span>
     </div>
   </div>
@@ -242,7 +242,7 @@ export function StartupModal({
         </button>
 
         {/* Left Side - Executive Panel */}
-        <div className="hidden md:flex flex-col items-center justify-center w-[44%] bg-[linear-gradient(135deg,rgba(4,147,177,0.7)_0%,#0E173C_45%,#252122_100%)] relative overflow-hidden">
+        <div className="hidden md:flex flex-col items-center justify-center w-[44%] bg-[#0E173C] relative overflow-hidden">
           {leftPanel || defaultLeftPanel}
         </div>
 
@@ -252,21 +252,21 @@ export function StartupModal({
             <div className="max-w-[420px] w-full mx-auto">
               <div className="mb-6">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="h-1.5 w-6 bg-primary rounded-full" />
-                  <span className="text-[12px] font-bold uppercase tracking-wider text-primary font-heading">VenturesNodes Advisory</span>
+                  <div className="h-1.5 w-6 bg-[#0E173C] rounded-full" />
+                  <span className="text-[12px] font-bold uppercase tracking-wider text-[#0E173C] font-heading">VenturesNodes Advisory</span>
                 </div>
-                <h2 className="text-[24px] font-bold text-slate-900 tracking-tight font-heading leading-tight">
+                <h2 className="text-[24px] font-bold text-[#0E173C] tracking-tight font-heading leading-tight">
                   {modalTitle}
                 </h2>
                 {modalSubtitle && (
-                  <p className="text-slate-500 text-[14px] mt-1.5 leading-relaxed font-body">
+                  <p className="text-slate-600 text-[14px] mt-1.5 leading-relaxed font-body">
                     {modalSubtitle}
                   </p>
                 )}
               </div>
 
               {error && (
-                <div className="mb-4 p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl text-center">
+                <div className="mb-4 p-3 text-sm text-[#0E173C] bg-[#0E173C]/5 border border-[#0E173C]/20 rounded-xl text-center font-body">
                   {error}
                 </div>
               )}
@@ -280,7 +280,7 @@ export function StartupModal({
                         required={field.required}
                         placeholder={field.placeholder}
                         rows={3}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-sky-100 outline-none transition-all placeholder:text-slate-400 text-[14px] text-slate-800 resize-none font-body bg-slate-50/50 hover:bg-white focus:bg-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0E173C] focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all placeholder:text-slate-400 text-[14px] text-slate-800 resize-none font-body bg-slate-50/50 hover:bg-white focus:bg-white"
                       ></textarea>
                     ) : (
                       <input
@@ -288,7 +288,7 @@ export function StartupModal({
                         name={field.name}
                         required={field.required}
                         placeholder={field.placeholder}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-sky-100 outline-none transition-all placeholder:text-slate-400 text-[14px] text-slate-800 font-body bg-slate-50/50 hover:bg-white focus:bg-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0E173C] focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all placeholder:text-slate-400 text-[14px] text-slate-800 font-body bg-slate-50/50 hover:bg-white focus:bg-white"
                       />
                     )}
                   </div>
@@ -323,10 +323,10 @@ export function StartupModal({
             </div>
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-8">
-              <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2 border border-emerald-100 shadow-sm">
+              <div className="w-16 h-16 bg-[#0E173C]/5 text-[#0E173C] rounded-full flex items-center justify-center mx-auto mb-2 border border-[#0E173C]/10 shadow-sm">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 font-heading">{successTitle}</h2>
+              <h2 className="text-2xl font-bold text-[#0E173C] font-heading">{successTitle}</h2>
               <p className="text-slate-600 text-sm max-w-sm font-body leading-relaxed">{successMessage}</p>
             </div>
           )}

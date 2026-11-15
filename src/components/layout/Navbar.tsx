@@ -4,38 +4,9 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Mail, Phone, MapPin, Search, ChevronDown, Sparkles } from "lucide-react";
+import { Menu, X, Mail, Phone, MapPin, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { openServiceApplyModal } from "@/components/sections/ServiceApplyModal";
-
-const fallbackNavLinks = [
-  { 
-    name: "Home", 
-    href: "/",
-  },
-  { 
-    name: "About", 
-    href: "/about",
-    submenu: [
-      { name: "About Us", href: "/about" },
-      { name: "FAQ", href: "/faq" },
-    ]
-  },
-  { 
-    name: "Services", 
-    href: "/services",
-    submenu: [
-      { name: "Govt. Schemes & Grants", href: "/services#schemes-services" },
-      { name: "IT Services", href: "/services#it-services" },
-      { name: "AI Services", href: "/services#ai-services" },
-      { name: "Marketing Services", href: "/services#marketing-services" },
-      { name: "Legal & Compliance", href: "/services#legal-services" },
-    ]
-  },
-  { name: "Blog", href: "/blog" },
-  { name: "Contact", href: "/contact" },
-];
-
 
 interface NavbarProps {
   settings?: {
@@ -52,7 +23,7 @@ interface NavbarProps {
   }> | null;
 }
 
-export const Navbar = ({ settings, categories }: NavbarProps) => {
+export const Navbar = ({ settings }: NavbarProps) => {
   const address = settings?.address || "312, 3rd Floor, Mansarovar Plaza, Madhyam Marg, Mansarovar, Jaipur, Rajasthan, 302020";
   const phone = settings?.phone || "+91 70231 49122";
   const email = settings?.email || "Contact@venturesnodes.com";
@@ -60,41 +31,55 @@ export const Navbar = ({ settings, categories }: NavbarProps) => {
   const logoText = settings?.logoText || "Ventures ";
   const logoHighlight = settings?.logoTextHighlight || "Nodes";
 
-  const servicesSubmenu = (categories && categories.length > 0)
-    ? categories.map((c: any) => ({
-        name: c.name || c.title || c.slug,
-        href: `/services?category=${c.slug || c.id}`
-      }))
-    : [
-        { name: "Govt. Schemes & Grants", href: "/services?category=schemes" },
-        { name: "IT Services", href: "/services?category=it" },
-        { name: "AI Services", href: "/services?category=ai" },
-        { name: "Marketing Services", href: "/services?category=marketing" },
-        { name: "Legal & Compliance", href: "/services?category=legal" },
-      ];
-
   const navLinks = [
-    { name: "Home", href: "/" },
     { 
       name: "About", 
       href: "/about",
       submenu: [
-        { name: "About Us", href: "/about" },
-        { name: "FAQ", href: "/faq" },
+        { name: "About VenturesNodes", href: "/about" },
+        { name: "Mission & Vision", href: "/about#mission-vision" },
+        { name: "Why Choose Us", href: "/#why-choose-us" },
+        { name: "Founder FAQ", href: "/faq" },
       ]
     },
     { 
       name: "Services", 
       href: "/services",
-      submenu: servicesSubmenu
+      submenu: [
+        { name: "Business Consultancy & DPRs", href: "/services?category=schemes" },
+        { name: "AI Solutions & Automation", href: "/services?category=ai" },
+        { name: "Technology & Software Engineering", href: "/services?category=it" },
+        { name: "Digital Transformation & Growth", href: "/services?category=marketing" },
+        { name: "Legal, Tax & Statutory Compliance", href: "/services?category=legal" },
+      ]
     },
-    { name: "Blog", href: "/blog" },
+    { 
+      name: "Industries", 
+      href: "/#industries",
+      submenu: [
+        { name: "Manufacturing & Industrial", href: "/#industries" },
+        { name: "Retail & E-Commerce", href: "/#industries" },
+        { name: "Healthcare & MedTech", href: "/#industries" },
+        { name: "Education & EdTech", href: "/#industries" },
+        { name: "Startups & High-Growth Tech", href: "/#industries" },
+        { name: "SMEs & Traditional Enterprises", href: "/#industries" },
+      ]
+    },
+    { 
+      name: "Insights", 
+      href: "/blog",
+      submenu: [
+        { name: "All Articles & Insights", href: "/blog" },
+        { name: "Government Scheme Guides", href: "/blog?category=schemes" },
+        { name: "AI & Automation Trends", href: "/blog?category=ai" },
+        { name: "Founder Reviews & Stories", href: "/#google-reviews" },
+      ]
+    },
     { name: "Contact", href: "/contact" },
   ];
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -112,17 +97,17 @@ export const Navbar = ({ settings, categories }: NavbarProps) => {
         <div className="container-custom flex items-center justify-between">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2 text-xs font-medium">
-              <MapPin className="w-3.5 h-3.5 text-primary" />
+              <MapPin className="w-3.5 h-3.5 text-white/80" />
               <span>{address}</span>
             </div>
           </div>
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-2 text-xs font-medium">
-              <Phone className="w-3.5 h-3.5 text-primary" />
+              <Phone className="w-3.5 h-3.5 text-white/80" />
               <span>{phone}</span>
             </div>
             <div className="flex items-center gap-2 text-xs font-medium border-l border-white/20 pl-8">
-              <Mail className="w-3.5 h-3.5 text-primary" />
+              <Mail className="w-3.5 h-3.5 text-white/80" />
               <span>{email}</span>
             </div>
           </div>
@@ -161,33 +146,31 @@ export const Navbar = ({ settings, categories }: NavbarProps) => {
                   <div 
                     key={link.name} 
                     className="relative py-2 group"
-                    onMouseEnter={() => setHoveredLink(link.name)}
-                    onMouseLeave={() => setHoveredLink(null)}
                   >
                     <Link
                       href={link.href}
                       className={cn(
                         "relative z-10 flex items-center gap-1.5 font-heading text-[14px] font-semibold tracking-tight px-3.5 py-2 rounded-full transition-all duration-200",
                         isActive
-                          ? "text-primary bg-[#F0FDFE] border border-primary/20 font-bold shadow-xs" 
-                          : "text-slate-700 hover:text-primary hover:bg-[#F0FDFE]/70"
+                          ? "text-[#0E173C] bg-slate-100 font-bold shadow-xs" 
+                          : "text-slate-700 hover:text-[#0E173C] hover:bg-slate-50"
                       )}
                     >
                       {link.name}
                       {link.submenu && link.submenu.length > 0 && (
-                        <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-transform duration-200 group-hover:rotate-180" />
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0E173C] transition-transform duration-200 group-hover:rotate-180" />
                       )}
                     </Link>
 
                     {/* Dropdown Menu */}
                     {link.submenu && link.submenu.length > 0 && (
                       <div className="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0 z-50">
-                        <div className="bg-white shadow-[0_16px_40px_rgba(7,13,30,0.12)] rounded-2xl p-2 min-w-[240px] border border-slate-100 overflow-hidden">
+                        <div className="bg-white shadow-[0_16px_40px_rgba(14,23,60,0.12)] rounded-2xl p-2 min-w-[240px] border border-slate-100 overflow-hidden">
                           {link.submenu.map((sub) => (
                             <Link
                               key={sub.name}
                               href={sub.href}
-                              className="block px-4 py-2.5 text-slate-700 hover:text-primary hover:bg-[#F0FDFE] rounded-xl font-heading text-[13.5px] font-medium transition-all duration-150"
+                              className="block px-4 py-2.5 text-slate-700 hover:text-[#0E173C] hover:bg-slate-50 rounded-xl font-heading text-[13.5px] font-medium transition-all duration-150"
                             >
                               {sub.name}
                             </Link>
@@ -206,7 +189,7 @@ export const Navbar = ({ settings, categories }: NavbarProps) => {
                 onClick={() => openServiceApplyModal({ serviceTitle: "Executive Strategy Consultation", category: "Advisory Consultation" })}
                 className="hidden sm:inline-flex btn-primary !px-5 !py-2.5 !text-[13.5px] !rounded-full whitespace-nowrap shadow-sm hover:shadow-md cursor-pointer"
               >
-                Book Consultation
+                Get Consultation
               </button>
               <button
                 className="lg:hidden text-secondary p-2 hover:bg-slate-100 rounded-full transition-colors"

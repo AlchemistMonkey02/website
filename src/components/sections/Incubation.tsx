@@ -1,295 +1,168 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { 
-  Building2, 
-  Target, 
-  Sparkles, 
-  CheckCircle2, 
-  ArrowRight, 
-  ShieldCheck,
-  MapPin,
-  TrendingUp,
-  Compass
-} from "lucide-react";
+import React from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { Check } from "lucide-react";
+import { openServiceApplyModal } from "@/components/sections/ServiceApplyModal";
 
 interface IncubationProps {
   data?: {
     subtitle?: string;
     title?: string;
     description?: string;
-    aboutUsTitle?: string;
-    aboutUsSubtitle?: string;
-    aboutUs?: string;
-    missionTitle?: string;
-    missionSubtitle?: string;
-    mission?: string;
-    visionTitle?: string;
-    visionSubtitle?: string;
-    vision?: string;
+    features?: string[];
+    phone?: string;
     ctaText?: string;
-    ctaLink?: string;
     secondaryCtaText?: string;
-    secondaryCtaLink?: string;
   } | null;
 }
 
 export const Incubation = ({ data }: IncubationProps) => {
-  const subtitle = data?.subtitle || "About VenturesNodes";
-  const title = data?.title || "The Institutional Support Ecosystem for Startups & MSMEs";
+  const subtitle = data?.subtitle || "04 • ABOUT VENTURESNODES";
+  const title = data?.title || "Who We Are & What We Do";
   const description = data?.description || 
-    "India's dedicated executive consultancy bridging ambitious entrepreneurs with non-dilutive sovereign capital, statutory corporate structuring, and bank-grade DPRs.";
+    "VenturesNodes is India's dedicated executive business consultancy and technology advisory firm. We bridge high-potential Indian startups, MSMEs, and enterprises with non-dilutive sovereign capital, bank-grade Detailed Project Reports (DPR), bespoke AI automation, and institutional compliance.";
 
-  const aboutUsTitle = data?.aboutUsTitle || "About Us";
-  const aboutUsSubtitle = data?.aboutUsSubtitle || "Architecting Bharat's Sovereign Growth";
-  const aboutUs = data?.aboutUs || 
-    "VenturesNodes is India's dedicated MSME and startup business consulting firm. Based in Jaipur and serving founders across all 28 states, we replace fragmented agents with chartered financial engineering, DPIIT alignment, and verified incubator routing.";
+  const features = data?.features || [
+    "Our Mission: Democratize non-dilutive capital and modern technology across Bharat without surrendering promoter equity.",
+    "What We Do: Bank-grade DPR financial modeling, central & state grant routing (SISFS, PMEGP, RKVY), and AI transformation.",
+    "Business Approach: Research-driven financial engineering, 100% equity preservation, and direct alignment with 190+ accredited incubators."
+  ];
 
-  const missionTitle = data?.missionTitle || "Our Mission";
-  const missionSubtitle = data?.missionSubtitle || "Democratizing Non-Dilutive Capital";
-  const mission = data?.mission || 
-    "To democratize access to central and state startup schemes, ensuring high-potential founders across India secure sovereign funding, bank-grade DPR approval, and statutory compliance without surrendering promoter equity.";
-
-  const visionTitle = data?.visionTitle || "Our Vision";
-  const visionSubtitle = data?.visionSubtitle || "India's Most Trusted Advisory Firm";
-  const vision = data?.vision || 
-    "To be India's most trusted executive startup advisory firm, recognized for research-driven financial modeling, statutory transparency, ethical pricing, and seamless pan-India incubator alignment.";
-
-  const ctaText = data?.ctaText || "Schedule Consultation";
-  const ctaLink = data?.ctaLink || "/contact";
-  const secondaryCtaText = data?.secondaryCtaText || "Explore All Services";
-  const secondaryCtaLink = data?.secondaryCtaLink || "/services";
+  const phone = data?.phone || "+91 70231 49122";
+  const ctaText = data?.ctaText || "Get Consultation";
+  const secondaryCtaText = data?.secondaryCtaText || "Explore Our Mission & Vision";
 
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-b from-slate-50/60 via-white to-slate-50/60 relative overflow-hidden border-y border-slate-100" id="about-us">
-      {/* Subtle Background Glows */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-blue-100/25 rounded-full blur-[120px] pointer-events-none" />
+    <section className="py-20 md:py-28 bg-white relative overflow-hidden border-y border-slate-100" id="about">
+      
+      {/* Background Soft Glows */}
+      <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[600px] h-[350px] bg-[#0E173C]/3 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-[#0E173C]/2 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container-custom relative z-10 max-w-7xl">
+      <div className="container-custom relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 md:mb-16">
-          <motion.div
-            initial={{ opacity: 1, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 mb-4"
-          >
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-primary font-heading font-bold uppercase tracking-[0.16em] text-xs">
-              {subtitle}
-            </span>
-          </motion.div>
+        {/* 2-Column Showcase Grid matching Reference Design */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          <motion.h2 
-            initial={{ opacity: 1, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-secondary leading-[1.15] tracking-tight mb-5"
-          >
-            {title}
-          </motion.h2>
-          
-          <motion.p 
-            initial={{ opacity: 1, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-slate-600 text-base md:text-lg leading-relaxed font-body"
-          >
-            {description}
-          </motion.p>
-        </div>
-
-        {/* 3 Harmonious Pillars Grid: About Us | Our Mission | Our Vision */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          
-          {/* Card 1: About Us / Who We Are */}
-          <motion.div
-            initial={{ opacity: 1, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-col justify-between bg-white rounded-[26px] p-7 sm:p-8 border border-slate-200/90 shadow-[0_10px_30px_rgba(11,37,76,0.04)] hover:shadow-[0_20px_45px_rgba(11,37,76,0.09)] hover:border-blue-300 transition-all duration-300 relative group overflow-hidden"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0493B1] to-[#0E173C]" />
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-                  <Building2 className="w-6 h-6" />
-                </div>
-                <span className="text-[11px] font-bold font-heading uppercase px-3 py-1 rounded-full bg-blue-50/80 text-primary border border-blue-100 tracking-wider">
-                  Who We Are
-                </span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold font-heading text-secondary mb-1">
-                {aboutUsTitle}
-              </h3>
-              <p className="text-xs font-semibold text-primary font-heading uppercase tracking-wide mb-3.5">
-                {aboutUsSubtitle}
-              </p>
-              
-              <p className="text-slate-600 text-sm sm:text-[14.5px] leading-relaxed font-body">
-                {aboutUs}
-              </p>
-            </div>
-
-            <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5">
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                <span>Pan-India Reach Across All 28 States</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                <span>Headquartered in Mansarovar, Jaipur</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                <span>Full-Spectrum 55+ Business Services</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Card 2: Our Mission */}
-          <motion.div
-            initial={{ opacity: 1, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-col justify-between bg-white rounded-[26px] p-7 sm:p-8 border border-slate-200/90 shadow-[0_10px_30px_rgba(11,37,76,0.04)] hover:shadow-[0_20px_45px_rgba(11,37,76,0.09)] hover:border-emerald-300 transition-all duration-300 relative group overflow-hidden"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-[#0493B1]" />
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 group-hover:scale-105 transition-transform">
-                  <Target className="w-6 h-6" />
-                </div>
-                <span className="text-[11px] font-bold font-heading uppercase px-3 py-1 rounded-full bg-emerald-50/80 text-emerald-700 border border-emerald-100 tracking-wider">
-                  Core Purpose
-                </span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold font-heading text-secondary mb-1">
-                {missionTitle}
-              </h3>
-              <p className="text-xs font-semibold text-emerald-700 font-heading uppercase tracking-wide mb-3.5">
-                {missionSubtitle}
-              </p>
-              
-              <p className="text-slate-600 text-sm sm:text-[14.5px] leading-relaxed font-body">
-                {mission}
-              </p>
-            </div>
-
-            <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5">
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>100% Non-Dilutive Sovereign Capital</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Zero Founder Equity Dilution</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Bank-Grade Detailed Project Reports (DPRs)</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Card 3: Our Vision */}
-          <motion.div
-            initial={{ opacity: 1, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col justify-between bg-white rounded-[26px] p-7 sm:p-8 border border-slate-200/90 shadow-[0_10px_30px_rgba(11,37,76,0.04)] hover:shadow-[0_20px_45px_rgba(11,37,76,0.09)] hover:border-sky-300 transition-all duration-300 relative group overflow-hidden"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0493B1] via-[#0E173C] to-[#252122]" />
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 group-hover:scale-105 transition-transform">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <span className="text-[11px] font-bold font-heading uppercase px-3 py-1 rounded-full bg-sky-50/80 text-sky-700 border border-sky-100 tracking-wider">
-                  Long-Term Impact
-                </span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold font-heading text-secondary mb-1">
-                {visionTitle}
-              </h3>
-              <p className="text-xs font-semibold text-sky-700 font-heading uppercase tracking-wide mb-3.5">
-                {visionSubtitle}
-              </p>
-              
-              <p className="text-slate-600 text-sm sm:text-[14.5px] leading-relaxed font-body">
-                {vision}
-              </p>
-            </div>
-
-            <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5">
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                <span>Tier-1 Accredited Incubator Network</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                <span>100% Ethical & Transparent Process</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                <span>1-on-1 Dedicated Specialist Handholding</span>
-              </div>
-            </div>
-          </motion.div>
-
-        </div>
-
-        {/* Bottom Executive Trust & Action Banner */}
-        <motion.div
-          initial={{ opacity: 1, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-12 md:mt-16 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col md:flex-row items-center justify-between gap-6"
-        >
-          <div className="flex items-center gap-4 text-center md:text-left">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-primary flex items-center justify-center shrink-0 hidden sm:flex">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-base sm:text-lg font-bold font-heading text-secondary">
-                Looking for sovereign grant eligibility or corporate structuring?
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-500 font-body mt-0.5">
-                Schedule a direct 1-on-1 feasibility consultation with our senior advisory team in Jaipur or online.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
-            <Link 
-              href={ctaLink} 
-              className="btn-primary flex items-center justify-center text-sm font-semibold whitespace-nowrap px-6 py-3"
-              aria-label="Schedule Consultation with VenturesNodes"
-            >
-              {ctaText} <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
+          {/* Left Column: 3-Image Executive Collage */}
+          <div className="lg:col-span-6 relative">
             
-            <Link 
-              href={secondaryCtaLink} 
-              className="btn-secondary flex items-center justify-center text-sm font-semibold whitespace-nowrap px-6 py-3"
-              aria-label="Explore All 55+ Business Services"
-            >
-              {secondaryCtaText}
-            </Link>
+            {/* Background Decorative Accent Shapes */}
+            <div className="absolute -top-6 -right-4 w-44 h-44 bg-[#0E173C]/10 rounded-3xl -z-10 rotate-12 blur-xs pointer-events-none" />
+            <div className="absolute -bottom-8 -left-6 w-56 h-56 bg-[#0E173C]/5 rounded-full blur-2xl -z-10 pointer-events-none" />
+
+            {/* Collage Stage Container */}
+            <div className="relative max-w-[520px] mx-auto">
+              
+              {/* Top Row: Two Complementary Consulting Photos */}
+              <div className="grid grid-cols-12 gap-4 sm:gap-5 items-end mb-4 sm:mb-5">
+                
+                {/* Photo 1: Consultant with laptop and coffee */}
+                <div className="col-span-6 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border-[5px] border-white aspect-[4/4.8] relative bg-slate-100 group">
+                  <Image
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800"
+                    alt="Senior Consultant at VenturesNodes"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 300px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+                {/* Photo 2: Strategic Discussion & Collaboration */}
+                <div className="col-span-6 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border-[5px] border-white aspect-[4/4] relative bg-slate-100 group">
+                  <Image
+                    src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800"
+                    alt="Strategic Advisory Team Collaboration"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 300px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+              </div>
+
+              {/* Bottom Row: Full Professional Team Seated Together */}
+              <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border-[5px] border-white aspect-[16/9.5] bg-slate-100 group">
+                <Image
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=1200"
+                  alt="VenturesNodes Dedicated Advisory Team"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+            </div>
+
           </div>
-        </motion.div>
+
+          {/* Right Column: Content, Key Features & CTAs */}
+          <div className="lg:col-span-6 flex flex-col justify-center">
+            
+            {/* Top Badge */}
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-primary font-heading font-extrabold uppercase tracking-[0.18em] text-xs sm:text-[13px]">
+                {subtitle}
+              </span>
+            </div>
+
+            {/* Headline */}
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0E173C] font-heading tracking-tight leading-[1.18] mb-5">
+              {title}
+            </h2>
+
+            {/* Paragraph */}
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-body mb-6">
+              {description}
+            </p>
+
+            {/* 3 Checkmark Feature Points */}
+            <div className="space-y-3.5 mb-7">
+              {features.map((feature, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <div className="w-5 h-5 rounded-full bg-[#0E173C] text-white border border-[#0E173C] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                  </div>
+                  <p className="text-[#0E173C] font-semibold text-xs sm:text-[14px] leading-snug">
+                    {feature}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Direct Inquiry Contact Row */}
+            <div className="mb-8 flex items-center gap-2 text-slate-700 text-sm sm:text-base font-medium">
+              <span>Call to ask any question</span>
+              <a 
+                href={`tel:${phone.replace(/[^0-9+]/g, '')}`}
+                className="text-[#0E173C] font-bold hover:underline tracking-wide font-heading"
+              >
+                {phone}
+              </a>
+            </div>
+
+            {/* Two Action Buttons */}
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                onClick={() => openServiceApplyModal({ serviceTitle: "Advisory Strategy Consultation", category: "Integrity Review" })}
+                className="btn-primary py-3.5 px-8 rounded-xl font-bold text-sm sm:text-base shadow-lg cursor-pointer hover:scale-105 active:scale-95 transition-all text-center"
+              >
+                {ctaText}
+              </button>
+
+              <Link
+                href="/about"
+                className="py-3.5 px-8 rounded-xl font-bold text-sm sm:text-base border border-[#0E173C]/20 text-[#0E173C] hover:bg-[#0E173C]/5 hover:border-[#0E173C]/40 transition-all text-center"
+              >
+                {secondaryCtaText}
+              </Link>
+            </div>
+
+          </div>
+
+        </div>
 
       </div>
     </section>

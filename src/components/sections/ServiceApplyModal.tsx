@@ -134,7 +134,7 @@ export const ServiceApplyModal = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 bg-secondary/80 backdrop-blur-md"
+            className="fixed inset-0 bg-[#0E173C]/80 backdrop-blur-md"
           />
 
           {/* Modal Container */}
@@ -146,7 +146,7 @@ export const ServiceApplyModal = () => {
             className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden z-10 border border-slate-200/80 my-8"
           >
             {/* Header Strip with Service Name */}
-            <div className="bg-[linear-gradient(90deg,rgba(4,147,177,0.92)_0%,#0E173C_45%,#252122_100%)] text-white p-6 sm:p-8 relative border-b border-[#0493B1]/30">
+            <div className="bg-[#0E173C] text-white p-6 sm:p-8 relative border-b border-white/15">
               <button
                 onClick={() => setIsOpen(false)}
                 className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors"
@@ -156,11 +156,11 @@ export const ServiceApplyModal = () => {
               </button>
 
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-primary/20 text-[#38BDF8] border border-primary/30">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
                   <Sparkles className="w-3 h-3" /> Official Application
                 </span>
                 {serviceData.pricing && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold text-white bg-white/10 border border-white/20">
                     <Landmark className="w-3 h-3" /> {serviceData.pricing}
                   </span>
                 )}
@@ -169,7 +169,7 @@ export const ServiceApplyModal = () => {
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-heading text-white tracking-tight leading-tight">
                 Apply for {serviceData.serviceTitle}
               </h2>
-              <p className="text-slate-300 text-xs sm:text-sm mt-1.5 font-body">
+              <p className="text-white/80 text-xs sm:text-sm mt-1.5 font-body">
                 Fill in your details below. Our senior grant & legal advisors will assess your eligibility and contact you.
               </p>
             </div>
@@ -183,20 +183,20 @@ export const ServiceApplyModal = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-6 sm:py-8"
                 >
-                  <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-100 shadow-inner">
+                  <div className="w-16 h-16 bg-[#0E173C]/5 text-[#0E173C] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#0E173C]/15 shadow-inner">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
 
-                  <h3 className="text-2xl font-bold text-secondary font-heading mb-2">
+                  <h3 className="text-2xl font-bold text-[#0E173C] font-heading mb-2">
                     Application Successfully Submitted!
                   </h3>
                   <p className="text-slate-600 text-sm leading-relaxed max-w-md mx-auto mb-6 font-body">
-                    Thank you, <strong className="text-secondary">{formData.name}</strong>. Your application for <strong className="text-primary">{serviceData.serviceTitle}</strong> has been logged in our priority queue.
+                    Thank you, <strong className="text-[#0E173C]">{formData.name}</strong>. Your application for <strong className="text-[#0E173C]">{serviceData.serviceTitle}</strong> has been logged in our priority queue.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-sky-50 border border-sky-100 text-left max-w-md mx-auto mb-6 text-xs sm:text-sm text-slate-700 space-y-1.5">
-                    <div className="flex items-center gap-2 font-bold text-secondary">
-                      <ShieldCheck className="w-4 h-4 text-primary" /> What happens next?
+                  <div className="p-4 rounded-2xl bg-[#0E173C]/5 border border-[#0E173C]/15 text-left max-w-md mx-auto mb-6 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-[#0E173C]">
+                      <ShieldCheck className="w-4 h-4 text-[#0E173C]" /> What happens next?
                     </div>
                     <p className="text-slate-600 leading-relaxed text-xs">
                       A Senior Grant & Compliance Specialist will review your entity details and reach out on <strong>{formData.phone}</strong> within 24 business hours for a 1-on-1 strategy call.
@@ -208,7 +208,7 @@ export const ServiceApplyModal = () => {
                       href={`https://api.whatsapp.com/send?phone=917023149122&text=${waText}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition-all shadow-md shadow-emerald-500/20"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0E173C] hover:bg-[#162456] text-white font-bold text-sm transition-all shadow-md"
                     >
                       <span>💬 Chat Instantly on WhatsApp</span>
                     </a>
@@ -224,7 +224,7 @@ export const ServiceApplyModal = () => {
                 /* FORM STATE */
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {error && (
-                    <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs sm:text-sm font-medium">
+                    <div className="p-3.5 rounded-xl bg-[#0E173C]/5 border border-[#0E173C]/20 text-[#0E173C] text-xs sm:text-sm font-medium font-body">
                       {error}
                     </div>
                   )}
@@ -233,7 +233,7 @@ export const ServiceApplyModal = () => {
                     {/* Full Name */}
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 font-heading">
-                        Full Name <span className="text-red-500">*</span>
+                        Full Name <span className="text-[#0E173C]">*</span>
                       </label>
                       <input
                         type="text"
@@ -249,7 +249,7 @@ export const ServiceApplyModal = () => {
                     {/* Phone Number */}
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 font-heading">
-                        WhatsApp / Mobile No. <span className="text-red-500">*</span>
+                        WhatsApp / Mobile No. <span className="text-[#0E173C]">*</span>
                       </label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
@@ -272,7 +272,7 @@ export const ServiceApplyModal = () => {
                     {/* Email Address */}
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 font-heading">
-                        Email Address <span className="text-red-500">*</span>
+                        Email Address <span className="text-[#0E173C]">*</span>
                       </label>
                       <input
                         type="email"
@@ -394,7 +394,7 @@ export const ServiceApplyModal = () => {
 
                   {/* Trust Footer */}
                   <div className="flex items-center justify-center gap-2 text-center text-[11.5px] text-slate-500 pt-2">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#0E173C]" />
                     <span>100% Confidential • Directly stored in CRM • Certified DPIIT Advisory</span>
                   </div>
                 </form>

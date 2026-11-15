@@ -264,18 +264,18 @@ export const GrantMatrix = ({ data }: GrantMatrixProps) => {
   return (
     <section id="grant-matrix" className="py-20 md:py-28 bg-slate-50 relative overflow-hidden border-t border-slate-200/80">
       {/* Subtle background ambient grids */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(14,23,60,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,23,60,0.06)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none" />
 
       <div className="container-custom relative z-10">
         
         {/* Header Block */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E6F7FA] border border-[#B4ECF5] text-primary text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E173C]/5 border border-[#0E173C]/15 text-[#0E173C] text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
+            <Sparkles className="w-3.5 h-3.5 text-[#0E173C]" />
             <span>{badge}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-secondary tracking-tight font-heading leading-[1.15] mb-5">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0E173C] tracking-tight font-heading leading-[1.15] mb-5">
             {title}
           </h2>
 
@@ -381,23 +381,23 @@ export const GrantMatrix = ({ data }: GrantMatrixProps) => {
                         {scheme.ministry}
                       </span>
                       
-                      <div className="flex items-center gap-1.5 bg-[#E6F7FA] border border-[#B4ECF5] px-3 py-1 rounded-md text-primary font-bold text-xs">
-                        <Coins className="w-3.5 h-3.5 text-primary" />
+                      <div className="flex items-center gap-1.5 bg-[#0E173C]/5 border border-[#0E173C]/15 px-3 py-1 rounded-md text-[#0E173C] font-bold text-xs">
+                        <Coins className="w-3.5 h-3.5 text-[#0E173C]" />
                         <span>{scheme.quantum}</span>
                       </div>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-xl sm:text-2xl font-bold text-secondary font-heading leading-snug group-hover:text-primary transition-colors mb-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#0E173C] font-heading leading-snug group-hover:text-[#0E173C] transition-colors mb-2">
                       {scheme.title}
                     </h3>
 
                     {/* Subtitle / Nature Tag */}
                     <div className="flex flex-wrap items-center gap-2 mb-4">
-                      <span className="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                      <span className="text-xs font-medium text-[#0E173C] bg-[#0E173C]/5 border border-[#0E173C]/15 px-2.5 py-0.5 rounded-full">
                         ✓ {scheme.nature}
                       </span>
-                      <span className="text-xs font-medium text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">
+                      <span className="text-xs font-medium text-[#0E173C] bg-[#0E173C]/5 border border-[#0E173C]/15 px-2.5 py-0.5 rounded-full">
                         Stage: {scheme.stage}
                       </span>
                     </div>

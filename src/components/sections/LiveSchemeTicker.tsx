@@ -24,12 +24,12 @@ const TICKER_ITEMS: SchemeTickerItem[] = [
 
 export const LiveSchemeTicker = () => {
   return (
-    <div className="bg-[linear-gradient(90deg,rgba(4,147,177,0.92)_0%,rgba(14,23,60,0.96)_40%,rgba(37,33,34,0.98)_100%)] border-y border-[#0493B1]/40 py-3.5 overflow-hidden relative z-20 text-white select-none">
+    <div className="bg-[#0E173C] border-y border-white/10 py-3.5 overflow-hidden relative z-20 text-white select-none">
       <div className="flex items-center">
         {/* Static Prefix on Desktop */}
-        <div className="hidden lg:flex items-center gap-2 pl-6 pr-4 border-r border-[#0493B1]/40 bg-[#0E173C] z-10 shrink-0">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#38D2F0] font-heading">
+        <div className="hidden lg:flex items-center gap-2 pl-6 pr-4 border-r border-white/10 bg-[#0E173C] z-10 shrink-0">
+          <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+          <span className="text-[11px] font-bold uppercase tracking-widest text-white/80 font-heading">
             Live Central Schemes
           </span>
         </div>
@@ -41,13 +41,13 @@ export const LiveSchemeTicker = () => {
               <Link
                 key={idx}
                 href={item.slug.startsWith("services") ? `/${item.slug}` : `/services/${item.slug}`}
-                className="flex items-center gap-2.5 hover:text-blue-300 transition-colors group shrink-0"
+                className="flex items-center gap-2.5 hover:opacity-80 transition-opacity group shrink-0"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary/80" />
+                <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
                 <span className="text-xs font-semibold text-slate-200 group-hover:text-white font-body">
                   {item.title}
                 </span>
-                <span className="text-[11px] font-bold text-sky-400 bg-blue-950/80 border border-blue-800/60 px-2 py-0.5 rounded font-heading">
+                <span className="text-[11px] font-bold text-white bg-white/10 border border-white/20 px-2 py-0.5 rounded font-heading">
                   {item.quantum}
                 </span>
                 <span className="text-[10px] text-slate-400 font-medium hidden sm:inline">

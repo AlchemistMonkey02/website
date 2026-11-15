@@ -43,7 +43,7 @@ export default async function ServicesPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#F8FAFC]">
+    <main className="flex min-h-screen flex-col bg-white">
       <JsonLd data={servicesSchema} />
       <Services 
         data={cmsServices.length > 0 ? cmsServices : null} 

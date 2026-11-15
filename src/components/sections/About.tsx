@@ -1,101 +1,169 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Check, ArrowRight, ShieldCheck } from "lucide-react";
+import React from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { Check } from "lucide-react";
+import { openServiceApplyModal } from "@/components/sections/ServiceApplyModal";
 
 interface AboutProps {
   data?: {
     subtitle?: string;
     title?: string;
     description?: string;
-    experienceYears?: string;
     features?: string[];
-    mainImage?: any;
-  };
+    phone?: string;
+    ctaText?: string;
+    secondaryCtaText?: string;
+  } | null;
 }
 
 export const About = ({ data }: AboutProps) => {
-  const subtitle = data?.subtitle || "About Our Company";
-  const title = data?.title || "Guiding startups and MSMEs towards exponential business growth";
-  const description = data?.description || "At Venture Nodes, we specialize in helping entrepreneurs register, grow, and secure institutional funding for their dream businesses. From hassle-free corporate incorporation and ISO standards compliance to securing high-value government scheme grants (like Startup India Seed Fund and RKVY RAFTAAR), we are your trusted growth partners.";
-  const features = data?.features || [
-    "Seamless Registrations",
-    "Government Scheme Grants",
-    "ISO Compliance Audit",
-    "Incubation Acceleration"
-  ];
-  const mainImageUrl = typeof data?.mainImage === "string"
-    ? data.mainImage
-    : (data?.mainImage?.url || "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800");
+  const subtitle = data?.subtitle || "ABOUT VENTURESNODES";
+  const title = data?.title || "We're Trusted Professional Consultancy Company";
+  const description = data?.description || 
+    "The business consultancy company stands as a stalwart beacon of guidance and innovation, offering a multifaceted array of services tailored to propel enterprises toward their zenith. At its core, this entity operates as a bastion of strategic insight, employing a cadre of seasoned professionals.";
 
+  const features = data?.features || [
+    "Remain flexible and adaptive to swiftly respond to changing market dynamics and client needs.",
+    "Empower clients through knowledge transfer, skill-building, and fostering a culture of self-sufficiency.",
+    "Facilitate a culture of ongoing learning and refinement to ensure sustained success and growth."
+  ];
+
+  const phone = data?.phone || "+91 98765-43210";
+  const ctaText = data?.ctaText || "Make An Appointment";
+  const secondaryCtaText = data?.secondaryCtaText || "View Our Services";
 
   return (
-    <section id="about" className="section-white overflow-hidden py-20 md:py-28">
-      <div className="container-custom grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-        <motion.div
-          initial={{ opacity: 1, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative"
-        >
-          {/* Image Container */}
-          <div className="relative z-10 rounded-[24px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border-[6px] border-white bg-white">
-            <img 
-              src={mainImageUrl} 
-              alt={data?.mainImage?.alt || "About Venture Nodes"} 
-              className="w-full h-auto object-cover min-h-[500px]"
-            />
-          </div>
+    <section className="py-20 md:py-28 bg-white relative overflow-hidden border-y border-slate-100" id="about">
+      
+      {/* Background Soft Glows */}
+      <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[600px] h-[350px] bg-[#0E173C]/2 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-[#0E173C]/2 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="container-custom relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* 2-Column Showcase Grid matching Reference Design */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* Expert Badge */}
-          <div className="absolute -bottom-6 -right-6 md:-bottom-10 md:-right-10 z-20 bg-primary p-6 md:p-8 rounded-2xl shadow-[0_15px_40px_rgba(4,147,177,0.3)] text-white flex flex-col items-center justify-center min-w-[150px] md:min-w-[180px] border border-white/20">
-            <ShieldCheck className="w-10 h-10 mb-3 text-white" strokeWidth={1.5} />
-            <div className="text-[16px] md:text-[18px] font-bold font-heading leading-none mb-1">Expert Team</div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-center text-white/80">Dedicated Advisors</div>
-          </div>
-        </motion.div>
+          {/* Left Column: 3-Image Executive Collage */}
+          <div className="lg:col-span-6 relative">
+            
+            {/* Background Decorative Accent Shapes */}
+            <div className="absolute -top-6 -right-4 w-44 h-44 bg-[#0E173C]/10 rounded-3xl -z-10 rotate-12 blur-xs pointer-events-none" />
+            <div className="absolute -bottom-8 -left-6 w-56 h-56 bg-[#0E173C]/5 rounded-full blur-2xl -z-10 pointer-events-none" />
 
-        <motion.div 
-          initial={{ opacity: 1, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="flex flex-col gap-8"
-        >
-          <div className="flex items-center gap-2.5">
-            <span className="w-6 h-1.5 rounded-full bg-primary" />
-            <span className="text-primary font-heading font-bold uppercase tracking-[0.18em] text-[12px]">
-              {subtitle}
-            </span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-secondary leading-[1.15] font-heading tracking-tight">
-            {title}
-          </h2>
-
-          <p className="text-slate-600 text-[15px] md:text-[16px] leading-relaxed font-body">
-            {description}
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-6 mt-1">
-            {features.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-3 group">
-                <div className="h-7 w-7 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-200 shrink-0">
-                  <Check className="h-4 w-4" />
+            {/* Collage Stage Container */}
+            <div className="relative max-w-[520px] mx-auto">
+              
+              {/* Top Row: Two Complementary Consulting Photos */}
+              <div className="grid grid-cols-12 gap-4 sm:gap-5 items-end mb-4 sm:mb-5">
+                
+                {/* Photo 1: Consultant with laptop and coffee */}
+                <div className="col-span-6 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border-[5px] border-white aspect-[4/4.8] relative bg-slate-100 group">
+                  <Image
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800"
+                    alt="Senior Consultant at VenturesNodes"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 300px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
-                <span className="font-semibold text-slate-800 text-[14px] leading-tight font-body">{item}</span>
+
+                {/* Photo 2: Strategic Discussion & Collaboration */}
+                <div className="col-span-6 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border-[5px] border-white aspect-[4/4] relative bg-slate-100 group">
+                  <Image
+                    src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800"
+                    alt="Strategic Advisory Team Collaboration"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 300px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
               </div>
-            ))}
+
+              {/* Bottom Row: Full Professional Team Seated Together */}
+              <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border-[5px] border-white aspect-[16/9.5] bg-slate-100 group">
+                <Image
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=1200"
+                  alt="VenturesNodes Dedicated Advisory Team"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+            </div>
+
           </div>
 
-          <div className="mt-4">
-            <Link href="/about" className="btn-primary">
-              Learn More About Our Firm <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
+          {/* Right Column: Content, Key Features & CTAs */}
+          <div className="lg:col-span-6 flex flex-col justify-center">
+            
+            {/* Top Badge */}
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-primary font-heading font-extrabold uppercase tracking-[0.18em] text-xs sm:text-[13px]">
+                {subtitle}
+              </span>
+            </div>
+
+            {/* Headline */}
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0E173C] font-heading tracking-tight leading-[1.18] mb-5">
+              {title}
+            </h2>
+
+            {/* Paragraph */}
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-body mb-6">
+              {description}
+            </p>
+
+            {/* 3 Checkmark Feature Points */}
+            <div className="space-y-3.5 mb-7">
+              {features.map((feature, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <div className="w-5 h-5 rounded-full bg-[#0E173C] text-white border border-[#0E173C] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                  </div>
+                  <p className="text-[#0E173C] font-semibold text-xs sm:text-[14px] leading-snug">
+                    {feature}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Direct Inquiry Contact Row */}
+            <div className="mb-8 flex items-center gap-2 text-slate-700 text-sm sm:text-base font-medium">
+              <span>Call to ask any question</span>
+              <a 
+                href={`tel:${phone.replace(/[^0-9+]/g, '')}`}
+                className="text-[#0E173C] font-bold hover:underline tracking-wide font-heading"
+              >
+                {phone}
+              </a>
+            </div>
+
+            {/* Two Action Buttons */}
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                onClick={() => openServiceApplyModal({ serviceTitle: "Advisory Strategy Consultation", category: "Integrity Review" })}
+                className="btn-primary py-3.5 px-8 rounded-xl font-bold text-sm sm:text-base shadow-lg cursor-pointer hover:scale-105 active:scale-95 transition-all text-center"
+              >
+                {ctaText}
+              </button>
+
+              <Link
+                href="/services"
+                className="py-3.5 px-8 rounded-xl font-bold text-sm sm:text-base border border-[#0E173C]/20 text-[#0E173C] hover:bg-[#0E173C]/5 hover:border-[#0E173C]/40 transition-all text-center"
+              >
+                {secondaryCtaText}
+              </Link>
+            </div>
+
           </div>
-        </motion.div>
+
+        </div>
+
       </div>
     </section>
   );

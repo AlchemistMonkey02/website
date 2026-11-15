@@ -196,12 +196,12 @@ export const EligibilityChecker = () => {
                   onClick={() => handleSelect('sector', sector === 'General/Other' || sector === 'Healthcare' || sector === 'E-commerce' ? 'All' : sector)}
                   className={`p-5 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                     answers.sector === (sector === 'General/Other' || sector === 'Healthcare' || sector === 'E-commerce' ? 'All' : sector) 
-                      ? 'border-primary bg-sky-50/70 shadow-md ring-2 ring-primary/20' 
-                      : 'border-slate-100 hover:border-primary/40 bg-slate-50/50'
+                      ? 'border-[#0E173C] bg-[#0E173C]/5 shadow-md ring-2 ring-[#0E173C]/20' 
+                      : 'border-slate-100 hover:border-[#0E173C]/40 bg-slate-50/50'
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
-                    <Building className={`w-5 h-5 ${answers.sector === sector ? 'text-primary' : 'text-slate-400'}`} />
+                    <Building className={`w-5 h-5 ${answers.sector === sector ? 'text-[#0E173C]' : 'text-slate-400'}`} />
                     <span className="font-bold text-secondary text-base">{sector}</span>
                   </div>
                 </button>
@@ -223,12 +223,12 @@ export const EligibilityChecker = () => {
                   onClick={() => handleSelect('stage', stage)}
                   className={`p-5 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                     answers.stage === stage 
-                      ? 'border-primary bg-sky-50/70 shadow-md ring-2 ring-primary/20' 
-                      : 'border-slate-100 hover:border-primary/40 bg-slate-50/50'
+                      ? 'border-[#0E173C] bg-[#0E173C]/5 shadow-md ring-2 ring-[#0E173C]/20' 
+                      : 'border-slate-100 hover:border-[#0E173C]/40 bg-slate-50/50'
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
-                    <Rocket className={`w-5 h-5 ${answers.stage === stage ? 'text-primary' : 'text-slate-400'}`} />
+                    <Rocket className={`w-5 h-5 ${answers.stage === stage ? 'text-[#0E173C]' : 'text-slate-400'}`} />
                     <span className="font-bold text-secondary text-base">{stage}</span>
                   </div>
                   <p className="text-xs text-slate-500 mt-2 font-body">
@@ -256,11 +256,11 @@ export const EligibilityChecker = () => {
                   onClick={() => handleSelect('revenue', rev)}
                   className={`p-6 rounded-2xl border-2 text-center transition-all cursor-pointer ${
                     answers.revenue === rev 
-                      ? 'border-primary bg-sky-50/70 shadow-md ring-2 ring-primary/20' 
-                      : 'border-slate-100 hover:border-primary/40 bg-slate-50/50'
+                      ? 'border-[#0E173C] bg-[#0E173C]/5 shadow-md ring-2 ring-[#0E173C]/20' 
+                      : 'border-slate-100 hover:border-[#0E173C]/40 bg-slate-50/50'
                   }`}
                 >
-                  <IndianRupee className={`w-7 h-7 mx-auto mb-3 ${answers.revenue === rev ? 'text-primary' : 'text-slate-400'}`} />
+                  <IndianRupee className={`w-7 h-7 mx-auto mb-3 ${answers.revenue === rev ? 'text-[#0E173C]' : 'text-slate-400'}`} />
                   <span className="font-bold text-secondary text-base block">{rev}</span>
                 </button>
               ))}
@@ -272,7 +272,7 @@ export const EligibilityChecker = () => {
         {step === 4 && (
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
             <div className="text-center max-w-lg mx-auto mb-6">
-              <div className="w-14 h-14 bg-sky-100 text-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 bg-[#0E173C] text-white rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-7 h-7" />
               </div>
               <h3 className="text-2xl font-extrabold font-heading text-secondary leading-snug">
@@ -383,14 +383,14 @@ export const EligibilityChecker = () => {
         {step === 5 && (
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
             <div className="text-center mb-8">
-              <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-[#0E173C] text-white rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-secondary">
+              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-[#0E173C]">
                 Scheme Analysis Complete!
               </h3>
               <p className="text-slate-600 text-sm max-w-lg mx-auto mt-2 font-body">
-                Based on your profile, our system identified <strong className="text-primary">{results.length} high-probability schemes</strong> for your venture.
+                Based on your profile, our system identified <strong className="text-[#0E173C]">{results.length} high-probability schemes</strong> for your venture.
               </p>
             </div>
 
@@ -399,13 +399,13 @@ export const EligibilityChecker = () => {
               {results.map((scheme) => (
                 <div 
                   key={scheme.id} 
-                  className="p-5 sm:p-6 bg-slate-50 border border-slate-200/80 rounded-2xl flex flex-col md:flex-row gap-5 items-start md:items-center justify-between hover:shadow-md hover:border-primary/40 transition-all"
+                  className="p-5 sm:p-6 bg-slate-50 border border-slate-200/80 rounded-2xl flex flex-col md:flex-row gap-5 items-start md:items-center justify-between hover:shadow-md hover:border-[#0E173C]/40 transition-all"
                 >
                   <div className="flex-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block mb-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0E173C] bg-[#0E173C]/5 px-2 py-0.5 rounded border border-[#0E173C]/15 inline-block mb-1.5">
                       High Probability Match
                     </span>
-                    <h4 className="text-lg font-bold text-secondary font-heading">
+                    <h4 className="text-lg font-bold text-[#0E173C] font-heading">
                       {scheme.title}
                     </h4>
                     <p className="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
@@ -418,13 +418,13 @@ export const EligibilityChecker = () => {
                         serviceTitle: scheme.title,
                         category: "Scheme Advisory"
                       })}
-                      className="btn-primary py-2.5 px-4 text-xs font-bold whitespace-nowrap !rounded-xl cursor-pointer"
+                      className="py-2.5 px-4 text-xs font-bold whitespace-nowrap rounded-xl cursor-pointer bg-[#0E173C] text-white hover:bg-[#0E173C]/90 shadow-md"
                     >
                       Apply with Advisor
                     </button>
                     <Link 
                       href={scheme.url} 
-                      className="px-4 py-2.5 bg-white hover:bg-slate-100 border border-slate-200 text-secondary text-xs font-bold rounded-xl transition-colors whitespace-nowrap"
+                      className="px-4 py-2.5 bg-white hover:bg-slate-100 border border-slate-200 text-[#0E173C] text-xs font-bold rounded-xl transition-colors whitespace-nowrap"
                     >
                       Know More
                     </Link>
@@ -434,14 +434,14 @@ export const EligibilityChecker = () => {
             </div>
 
             {/* Bottom Value Bonus Card */}
-            <div className="mt-8 p-6 rounded-2xl bg-[linear-gradient(90deg,rgba(4,147,177,0.85)_0%,#0E173C_45%,#252122_100%)] text-white flex flex-col sm:flex-row items-center justify-between gap-5 border border-[#0493B1]/30">
+            <div className="mt-8 p-6 rounded-2xl bg-[#0E173C] text-white flex flex-col sm:flex-row items-center justify-between gap-5 border border-white/15">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-white/10 text-white border border-white/20 flex items-center justify-center shrink-0">
                   <FileCheck className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-blue-300">Free Bonus Guide</div>
-                  <div className="text-sm font-bold text-white">2026 Startup India Seed Fund & Grant Roadmap</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-white/80">Free Bonus Guide</div>
+                  <div className="text-sm font-bold text-white">2026 Startup India Seed Fund &amp; Grant Roadmap</div>
                 </div>
               </div>
               <a
@@ -449,7 +449,7 @@ export const EligibilityChecker = () => {
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary py-3 px-5 text-xs font-bold !rounded-xl inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                className="py-3 px-5 text-xs font-bold rounded-xl inline-flex items-center gap-2 whitespace-nowrap shrink-0 bg-white text-[#0E173C] hover:bg-white/90 shadow-md"
               >
                 <Download className="w-4 h-4" /> Download PDF Brochure
               </a>

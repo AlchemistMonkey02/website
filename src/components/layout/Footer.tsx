@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Phone, MapPin, ArrowRight, ShieldCheck, Download, ExternalLink } from "lucide-react";
-import { openServiceApplyModal } from "@/components/sections/ServiceApplyModal";
+import Image from "next/image";
+import { Mail, Phone, MapPin, ArrowRight, ShieldCheck, Download } from "lucide-react";
 
 interface FooterProps {
   settings?: {
@@ -74,11 +74,7 @@ export const Footer = ({ settings }: FooterProps) => {
 
   return (
     <footer 
-      className="text-white pt-20 pb-8 overflow-hidden relative border-t border-[#0493B1]/40"
-      style={{
-        background: "#0493B1",
-        backgroundImage: "linear-gradient(90deg, rgba(4, 147, 177, 1) 0%, rgba(14, 23, 60, 1) 40%, rgba(37, 33, 34, 1) 100%)"
-      }}
+      className="bg-[#0E173C] text-white pt-20 pb-8 overflow-hidden relative border-t border-white/15"
     >
       <div className="container-custom relative z-10">
         
@@ -89,29 +85,35 @@ export const Footer = ({ settings }: FooterProps) => {
           <div className="lg:col-span-4 flex flex-col gap-5">
             <Link href="/" className="flex items-center gap-2">
               {logoImage && (
-                <img src={logoImage} alt="VenturesNodes Logo" className="h-10 w-auto object-contain brightness-0 invert" />
+                <Image 
+                  src={logoImage} 
+                  alt="VenturesNodes Logo" 
+                  width={140}
+                  height={40}
+                  className="h-10 w-auto object-contain brightness-0 invert" 
+                />
               )}
               <span className="font-heading font-bold text-2xl tracking-tight text-white">
-                {logoText}<span className="text-[#38D2F0]">{logoHighlight}</span>
+                {logoText}<span className="text-white underline decoration-white/30 decoration-2 underline-offset-4">{logoHighlight}</span>
               </span>
             </Link>
 
-            <p className="text-white/85 text-sm leading-relaxed font-body pr-4">
+            <p className="text-white/80 text-sm leading-relaxed font-body pr-4">
               {description}
             </p>
 
             {/* Direct Contact Points */}
             <div className="space-y-3 pt-2 text-xs sm:text-sm text-white/90 font-body">
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#38D2F0] shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-white shrink-0 mt-1" />
                 <span className="leading-snug text-white/90">{address}</span>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#38D2F0] shrink-0" />
+                <Phone className="w-4 h-4 text-white shrink-0" />
                 <a href={`tel:${phone}`} className="hover:text-white transition text-white/90">{phone}</a>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#38D2F0] shrink-0" />
+                <Mail className="w-4 h-4 text-white shrink-0" />
                 <a href={`mailto:${email}`} className="hover:text-white transition text-white/90">{email}</a>
               </div>
             </div>
@@ -223,10 +225,10 @@ export const Footer = ({ settings }: FooterProps) => {
               <li className="pt-1">
                 <Link 
                   href="/services" 
-                  className="font-bold text-[#38D2F0] hover:text-white inline-flex items-center gap-1 transition-colors font-heading text-sm"
+                  className="font-bold text-white hover:underline inline-flex items-center gap-1 transition-colors font-heading text-sm"
                 >
                   <span>View All Schemes</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-white" />
                 </Link>
               </li>
             </ul>
@@ -252,7 +254,7 @@ export const Footer = ({ settings }: FooterProps) => {
                   rel="noopener noreferrer"
                   className="text-white/90 hover:text-white transition-colors inline-flex items-center gap-1.5 text-xs font-semibold"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#38D2F0]" />
+                  <Download className="w-3.5 h-3.5 text-white" />
                   <span>Company Profile (PDF)</span>
                 </a>
               </li>
@@ -264,7 +266,7 @@ export const Footer = ({ settings }: FooterProps) => {
         {/* Disclaimer & Transparency Notice */}
         <div className="pb-8 border-b border-white/15 text-[11px] leading-relaxed text-white/75 font-body">
           <div className="flex items-start gap-2 max-w-5xl">
-            <ShieldCheck className="w-4 h-4 text-[#38D2F0] shrink-0 mt-0.5" />
+            <ShieldCheck className="w-4 h-4 text-white shrink-0 mt-0.5" />
             <span>{disclaimer}</span>
           </div>
         </div>

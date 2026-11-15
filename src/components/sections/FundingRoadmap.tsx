@@ -96,17 +96,17 @@ export const FundingRoadmap = ({ data }: FundingRoadmapProps) => {
   const phases = (data?.phases && data.phases.length > 0) ? data.phases : DEFAULT_PHASES;
 
   return (
-    <section className="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden">
+    <section className="py-20 md:py-28 bg-[#0E173C] text-white relative overflow-hidden">
       {/* Background Ambience */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/30 via-slate-900 to-slate-950 pointer-events-none" />
-      <div className="absolute top-1/3 -left-32 w-80 h-80 bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute inset-0 bg-transparent pointer-events-none" />
+      <div className="absolute top-1/3 -left-32 w-80 h-80 bg-white/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container-custom relative z-10">
         
         {/* Header Block */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
+            <Sparkles className="w-3.5 h-3.5 text-white" />
             <span>{badge}</span>
           </div>
 
@@ -114,7 +114,7 @@ export const FundingRoadmap = ({ data }: FundingRoadmapProps) => {
             {title}
           </h2>
 
-          <p className="text-slate-300 text-base md:text-lg leading-relaxed font-body">
+          <p className="text-white/70 text-base md:text-lg leading-relaxed font-body">
             {subtitle}
           </p>
         </div>
@@ -129,18 +129,18 @@ export const FundingRoadmap = ({ data }: FundingRoadmapProps) => {
                 onClick={() => setActivePhaseIndex(idx)}
                 className={`p-6 sm:p-7 rounded-2xl border transition-all cursor-pointer relative flex flex-col justify-between ${
                   isSelected
-                    ? "bg-slate-800/90 border-primary shadow-xl shadow-primary/20 scale-[1.02]"
-                    : "bg-slate-800/40 border-slate-700/60 hover:bg-slate-800/60 hover:border-slate-600"
+                    ? "bg-white/10 border-white shadow-xl shadow-white/5 scale-[1.02]"
+                    : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20"
                 }`}
               >
                 {/* Phase & Timeline Pill */}
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-xs font-bold uppercase tracking-wider text-primary font-heading px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20">
+                    <span className="text-xs font-bold uppercase tracking-wider text-white font-heading px-2.5 py-1 rounded-md bg-white/10 border border-white/20">
                       {item.phase}
                     </span>
-                    <span className="text-xs text-slate-400 font-medium flex items-center gap-1 font-body">
-                      <Clock className="w-3 h-3 text-slate-400" />
+                    <span className="text-xs text-white/70 font-medium flex items-center gap-1 font-body">
+                      <Clock className="w-3 h-3 text-white/70" />
                       <span>{item.timeline}</span>
                     </span>
                   </div>
@@ -149,19 +149,19 @@ export const FundingRoadmap = ({ data }: FundingRoadmapProps) => {
                     {item.title}
                   </h3>
 
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-body mb-5">
+                  <p className="text-white/70 text-xs sm:text-sm leading-relaxed font-body mb-5">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Deliverables Checklist */}
-                <div className="border-t border-slate-700/70 pt-4 space-y-2">
-                  <div className="text-[11px] font-bold text-blue-300 uppercase tracking-wider font-heading mb-2">
+                <div className="border-t border-white/10 pt-4 space-y-2">
+                  <div className="text-[11px] font-bold text-white/80 uppercase tracking-wider font-heading mb-2">
                     Key Deliverables:
                   </div>
                   {item.deliverables.map((del, dIdx) => (
-                    <div key={dIdx} className="flex items-start gap-2 text-xs text-slate-300 font-body">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                    <div key={dIdx} className="flex items-start gap-2 text-xs text-white/80 font-body">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
                       <span>{del}</span>
                     </div>
                   ))}
@@ -169,7 +169,7 @@ export const FundingRoadmap = ({ data }: FundingRoadmapProps) => {
 
                 {/* Step Connector Indicator */}
                 {isSelected && (
-                  <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-5 h-5 bg-primary rotate-45 rounded-xs" />
+                  <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-5 h-5 bg-white rotate-45 rounded-xs" />
                 )}
               </div>
             );
@@ -177,20 +177,20 @@ export const FundingRoadmap = ({ data }: FundingRoadmapProps) => {
         </div>
 
         {/* Detailed Active Phase Callout Banner */}
-        <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-slate-900 border border-blue-800/40 rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-primary font-heading bg-primary/10 px-3 py-1 rounded-md border border-primary/20">
+              <span className="text-xs font-bold uppercase tracking-wider text-white font-heading bg-white/10 px-3 py-1 rounded-md border border-white/20">
                 Milestone Focus
               </span>
-              <span className="text-sm font-semibold text-blue-200">
+              <span className="text-sm font-semibold text-white/80">
                 {phases[activePhaseIndex].phase}: {phases[activePhaseIndex].title} ({phases[activePhaseIndex].timeline})
               </span>
             </div>
             <h3 className="text-xl sm:text-2xl font-bold font-heading text-white mb-2">
               Ready to execute this phase for your venture?
             </h3>
-            <p className="text-slate-300 text-sm leading-relaxed font-body">
+            <p className="text-white/70 text-sm leading-relaxed font-body">
               Our consultants walk through your statutory standing, draft all project documents, and guide your team through each milestone.
             </p>
           </div>
@@ -201,7 +201,7 @@ export const FundingRoadmap = ({ data }: FundingRoadmapProps) => {
                 serviceTitle: `${phases[activePhaseIndex].title} Execution`, 
                 category: "Roadmap Consultation" 
               })}
-              className="btn-primary py-3.5 px-8 text-sm font-bold text-center !rounded-xl shadow-lg shadow-primary/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="py-3.5 px-8 text-sm font-bold text-center rounded-xl shadow-lg flex items-center justify-center gap-2 cursor-pointer bg-white text-[#0E173C] hover:bg-white/90"
             >
               <span>Initiate This Phase</span>
               <ArrowRight className="w-4 h-4" />

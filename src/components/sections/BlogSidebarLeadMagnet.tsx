@@ -58,23 +58,23 @@ export const BlogSidebarLeadMagnet = ({ category, articleTitle }: BlogSidebarLea
   };
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-[linear-gradient(135deg,rgba(4,147,177,0.7)_0%,#0E173C_45%,#252122_100%)] text-white border border-[#0493B1]/30 shadow-xl">
-      <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-2">
-        <TrendingUp className="w-4 h-4 text-primary" /> Free Founder Resource
+    <div className="p-5 sm:p-6 rounded-2xl bg-[#0E173C] text-white border border-white/15 shadow-xl">
+      <div className="flex items-center gap-2 text-white/80 font-bold text-xs uppercase tracking-wider mb-2">
+        <TrendingUp className="w-4 h-4 text-white" /> Free Founder Resource
       </div>
 
       <h4 className="font-heading font-bold text-base text-white mb-2 leading-snug">
-        2026 Startup Grant & Compliance Blueprint
+        2026 Startup Grant &amp; Compliance Blueprint
       </h4>
 
-      <p className="text-slate-300 text-xs leading-relaxed mb-4 font-body">
-        Get the exact statutory checklist, ISMC pitch slides, and qualification matrix aligned with official central & state guidelines.
+      <p className="text-white/70 text-xs leading-relaxed mb-4 font-body">
+        Get the exact statutory checklist, ISMC pitch slides, and qualification matrix aligned with official central &amp; state guidelines.
       </p>
 
       {submitted ? (
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="space-y-3 pt-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-bold text-white">
+            <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
             <span>Kit Unlocked! Check your download below:</span>
           </div>
 
@@ -83,7 +83,7 @@ export const BlogSidebarLeadMagnet = ({ category, articleTitle }: BlogSidebarLea
             download
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary w-full py-3 text-xs font-bold !rounded-xl inline-flex items-center justify-center gap-2 cursor-pointer shadow-md"
+            className="w-full py-3 text-xs font-bold rounded-xl inline-flex items-center justify-center gap-2 cursor-pointer shadow-md bg-white text-[#0E173C] hover:bg-white/90 transition-all"
           >
             <Download className="w-4 h-4" /> Download PDF Kit (Free)
           </a>
@@ -95,7 +95,7 @@ export const BlogSidebarLeadMagnet = ({ category, articleTitle }: BlogSidebarLea
       ) : (
         <form onSubmit={handleSubmit} className="space-y-2.5">
           {error && (
-            <div className="p-2 rounded bg-red-500/20 text-red-300 text-[11px]">
+            <div className="p-2 rounded bg-white/10 border border-white/20 text-white text-[11px] font-body">
               {error}
             </div>
           )}
@@ -133,7 +133,7 @@ export const BlogSidebarLeadMagnet = ({ category, articleTitle }: BlogSidebarLea
           <button
             type="submit"
             disabled={isSubmitting}
-            className="btn-primary w-full py-3 text-xs font-bold !rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-70"
+            className="w-full py-3 text-xs font-bold rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-70 bg-white text-[#0E173C] hover:bg-white/90 transition-all"
           >
             {isSubmitting ? (
               <>

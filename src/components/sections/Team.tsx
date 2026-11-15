@@ -56,7 +56,7 @@ export const Team = ({ data }: TeamProps) => {
   if (displayTeam.length === 0) return null;
 
   return (
-    <section id="team" className="bg-[#f8fafc] relative overflow-hidden py-20 md:py-28">
+    <section id="team" className="bg-white relative overflow-hidden py-20 md:py-28">
       <div className="container-custom">
         <SectionHeading
           subtitle="Our Expert Team"
@@ -75,7 +75,7 @@ export const Team = ({ data }: TeamProps) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
-                className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-black/5 hover:shadow-xl hover:border-primary/20 transition-all duration-500 flex flex-col"
+                className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-[#0E173C]/20 transition-all duration-500 flex flex-col"
               >
                 <div className="relative overflow-hidden aspect-[4/5] w-full">
                   <div className="block w-full h-full">
@@ -88,7 +88,7 @@ export const Team = ({ data }: TeamProps) => {
                 </div>
                 
                 <div className="p-6 md:p-8 text-center bg-white flex flex-col justify-center flex-grow">
-                  <h3 className="text-[18px] font-bold text-[#0B1221] group-hover:text-primary transition-colors uppercase tracking-wide">
+                  <h3 className="text-[18px] font-bold text-[#0E173C] group-hover:text-[#0E173C] transition-colors uppercase tracking-wide">
                     <span>
                       {member.name}
                     </span>

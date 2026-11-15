@@ -2,29 +2,28 @@
 @import "tailwindcss" source(none);
 @source "..";
 
-
 :root {
-  --background: #FFFFFF;
-  --foreground: #0E173C; /* Logo Midnight Navy */
+  --background: #FFFFFF; /* Pure White */
+  --foreground: #0E173C; /* Deep Navy Blue */
   
-  /* VenturesNodes Official Logo Theme Palette */
-  --primary: #0493B1; /* Logo Vibrant Cyan/Teal (rgba(4, 147, 177, 1)) */
-  --primary-hover: #037A93; /* Rich Deep Teal */
-  --primary-foreground: #FFFFFF;
+  /* VenturesNodes 2-Color Theme Palette: Deep Navy Blue & Pure White */
+  --primary: #0E173C; /* Deep Navy Blue (RGB: 14, 23, 60) */
+  --primary-hover: #0E173C; /* Deep Navy Blue */
+  --primary-foreground: #FFFFFF; /* Pure White */
   
-  --secondary: #0E173C; /* Logo Midnight Navy (rgba(14, 23, 60, 1)) */
-  --secondary-foreground: #FFFFFF;
+  --secondary: #0E173C; /* Deep Navy Blue */
+  --secondary-foreground: #FFFFFF; /* Pure White */
   
-  --brand-black: #252122; /* Logo Charcoal Black (rgba(37, 33, 34, 1)) */
+  --brand-black: #0E173C;
   
-  --accent: #E6F7FA; /* Crisp Ice Cyan Surface */
-  --accent-foreground: #0493B1;
+  --accent: #FFFFFF;
+  --accent-foreground: #0E173C;
   
-  --muted: #F8FAFC; /* Crisp Slate 50 */
-  --muted-foreground: #475569; /* Slate 600 */
+  --muted: #FFFFFF;
+  --muted-foreground: #0E173C;
   
-  --border: rgba(14, 23, 60, 0.08);
-  --border-dark: rgba(255, 255, 255, 0.12);
+  --border: rgba(14, 23, 60, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.15);
   
   --radius: 14px;
   --section-padding: 120px;
@@ -81,29 +80,30 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading font-bold;
     letter-spacing: -0.025em;
+    color: #0E173C;
   }
 
   p {
     @apply font-body text-slate-600 leading-relaxed;
   }
 
-  /* Ensure text inside dark containers is always high-contrast and fully visible */
+  /* Ensure text inside dark containers is always pure white */
   .bg-secondary h1, .bg-secondary h2, .bg-secondary h3, .bg-secondary h4, .bg-secondary h5, .bg-secondary h6 {
     color: #FFFFFF;
   }
 
   .bg-secondary p {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.88);
   }
 
-  /* Custom Selection Color */
+  /* Custom Selection Color: Deep Navy Background & White Text */
   ::selection {
-    background-color: #0493B1;
+    background-color: #0E173C;
     color: #FFFFFF;
   }
 
   ::-moz-selection {
-    background-color: #0493B1;
+    background-color: #0E173C;
     color: #FFFFFF;
   }
 }
@@ -124,12 +124,12 @@
     @apply py-20 md:py-32;
   }
   
-  /* Modern Executive Glassmorphic Panels */
+  /* Executive Glassmorphic Panels */
   .glass-panel {
-    @apply bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-[0_10px_35px_rgba(4,147,177,0.08)];
+    @apply bg-white/90 backdrop-blur-xl border border-slate-200/80 shadow-[0_10px_35px_rgba(14,23,60,0.06)];
   }
   .glass-panel-dark {
-    @apply bg-secondary/85 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.35)];
+    @apply bg-[#0E173C]/95 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.4)];
   }
   
   /* Gradients */
@@ -137,23 +137,20 @@
     background: radial-gradient(circle at center, var(--tw-gradient-stops));
   }
   
-  /* Official Logo Theme Signature Gradients */
   .bg-brand-gradient {
-    background: #0493B1;
-    background: linear-gradient(90deg, rgba(4, 147, 177, 1) 0%, rgba(14, 23, 60, 1) 40%, rgba(37, 33, 34, 1) 100%);
+    background: #0E173C;
   }
 
   .bg-brand-gradient-diagonal {
-    background: #0493B1;
-    background: linear-gradient(135deg, rgba(4, 147, 177, 1) 0%, rgba(14, 23, 60, 1) 40%, rgba(37, 33, 34, 1) 100%);
+    background: #0E173C;
   }
   
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#0493B1] via-[#0E173C] to-[#252122];
+    color: #0E173C;
   }
 
   .text-gradient-cyan {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#0493B1] via-[#38D2F0] to-[#FFFFFF];
+    color: #FFFFFF;
   }
   
   .premium-shadow {
@@ -161,14 +158,14 @@
   }
 
   .premium-card {
-    @apply bg-white rounded-2xl border border-slate-200/80 transition-all duration-300 hover:border-[#0493B1]/40 hover:shadow-[0_16px_36px_rgba(4,147,177,0.12)] hover:-translate-y-1;
+    @apply bg-white rounded-2xl border border-slate-200/80 transition-all duration-300 hover:border-[#0E173C]/40 hover:shadow-[0_16px_36px_rgba(14,23,60,0.12)] hover:-translate-y-1;
   }
 }
 
 @layer components {
-  /* Executive Consulting CTA Buttons with Logo Gradient & Black Touch */
+  /* Executive Consulting CTA Buttons - Deep Navy & Pure White Only */
   .btn-primary {
-    @apply relative overflow-hidden inline-flex items-center justify-center text-center bg-gradient-to-r from-[#0493B1] via-[#0E173C] to-[#252122] bg-[length:200%_auto] text-white font-heading font-semibold text-[15px] tracking-tight px-8 py-3.5 rounded-full transition-all duration-300 shadow-[0_4px_18px_rgba(4,147,177,0.35)] hover:shadow-[0_8px_28px_rgba(4,147,177,0.5)] hover:bg-[position:right_center] hover:-translate-y-0.5 active:translate-y-0;
+    @apply relative overflow-hidden inline-flex items-center justify-center text-center bg-[#0E173C] text-white font-heading font-semibold text-[15px] tracking-tight px-8 py-3.5 rounded-full transition-all duration-300 shadow-[0_4px_16px_rgba(14,23,60,0.25)] hover:bg-[#162456] hover:shadow-[0_8px_24px_rgba(14,23,60,0.35)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
   }
   
   .btn-primary::after {
@@ -180,15 +177,15 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center text-center bg-[#0E173C] hover:bg-[#252122] text-white font-heading font-semibold text-[15px] tracking-tight px-8 py-3.5 rounded-full transition-all duration-300 shadow-[0_4px_16px_rgba(14,23,60,0.25)] hover:shadow-[0_8px_24px_rgba(37,33,34,0.35)] hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center justify-center text-center bg-white text-[#0E173C] border-2 border-[#0E173C] font-heading font-semibold text-[15px] tracking-tight px-8 py-3.5 rounded-full transition-all duration-300 shadow-sm hover:bg-[#0E173C] hover:text-white hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center px-8 py-3.5 font-heading text-[15px] font-semibold tracking-tight transition-all duration-300 rounded-full bg-[#E6F7FA] text-[#0493B1] border border-[#B4ECF5] hover:bg-primary hover:text-white hover:border-primary hover:shadow-[0_8px_20px_rgba(4,147,177,0.25)] hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center justify-center px-8 py-3.5 font-heading text-[15px] font-semibold tracking-tight transition-all duration-300 rounded-full bg-[#0E173C] text-white hover:bg-[#162456] hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-8 py-3.5 font-heading text-[15px] font-semibold tracking-tight transition-all duration-300 rounded-full border border-slate-200 text-slate-800 hover:border-primary hover:text-primary hover:bg-[#E6F7FA]/60 hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center justify-center px-8 py-3.5 font-heading text-[15px] font-semibold tracking-tight transition-all duration-300 rounded-full border-2 border-[#0E173C] text-[#0E173C] hover:bg-[#0E173C] hover:text-white hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
   }
 
   /* Section Variants */
@@ -197,7 +194,7 @@
   }
 
   .section-dark {
-    @apply bg-secondary text-white py-20 md:py-28 relative overflow-hidden;
+    @apply bg-[#0E173C] text-white py-20 md:py-28 relative overflow-hidden;
   }
 
   .section-muted {

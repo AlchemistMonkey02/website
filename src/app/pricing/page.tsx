@@ -101,22 +101,22 @@ export default async function PricingPage() {
           </div>
 
           {/* Enterprise Lead Magnet Consultation Banner */}
-          <div className="mt-20 p-8 sm:p-12 bg-gradient-to-r from-secondary via-[#081224] to-secondary rounded-3xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-white/10 text-white shadow-xl">
+          <div className="mt-20 p-8 sm:p-12 bg-[#0E173C] rounded-3xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-white/15 text-white shadow-xl">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-300 mb-2 block font-heading">
+              <span className="text-xs font-bold uppercase tracking-wider text-white/80 mb-2 block font-heading">
                 Tailored Advisory Mandates
               </span>
               <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white mb-3">
                 Need a Custom Scheme Retainer or DPR Architecture?
               </h3>
-              <p className="text-slate-300 text-sm leading-relaxed font-body">
+              <p className="text-white/70 text-sm leading-relaxed font-body">
                 For growing ventures, manufacturing units, and Section 8 non-profits, our advisors prepare tailored Detailed Project Reports (DPRs) and guide you through state subsidy applications.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a 
                 href="/contact" 
-                className="btn-primary py-3.5 px-6 text-xs sm:text-sm font-bold !rounded-xl shadow-lg shadow-primary/25 whitespace-nowrap"
+                className="py-3.5 px-6 text-xs sm:text-sm font-bold rounded-xl bg-white text-[#0E173C] hover:bg-white/90 shadow-lg whitespace-nowrap"
               >
                 Request Custom Proposal &rarr;
               </a>
@@ -124,9 +124,9 @@ export default async function PricingPage() {
                 href="https://api.whatsapp.com/send?phone=917023149122&text=Hi%20VenturesNodes%2C%20I%20need%20a%20custom%20advisory%20proposal%20for%20my%20business."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold transition-all whitespace-nowrap shadow-md shadow-emerald-500/20"
+                className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
               >
-                💬 Chat on WhatsApp
+                Chat on WhatsApp
               </a>
             </div>
           </div>

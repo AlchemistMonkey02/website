@@ -88,12 +88,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   };
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-slate-800 antialiased selection:bg-primary/20 selection:text-primary">
+    <main className="min-h-screen bg-white text-slate-800 antialiased selection:bg-[#0E173C]/20 selection:text-[#0E173C]">
       <JsonLd data={articleSchema} />
 
       {/* Top Breadcrumb & Article Header Section */}
-      <section className="relative pt-52 sm:pt-56 lg:pt-60 pb-14 md:pb-16 bg-gradient-to-b from-secondary via-[#09102A] to-[#050A1C] text-white overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/15 via-transparent to-transparent pointer-events-none"></div>
+      <section className="relative pt-36 sm:pt-40 lg:pt-44 pb-14 md:pb-16 bg-[#0E173C] text-white overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none"></div>
         <div className="container-custom relative z-10 max-w-5xl">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs md:text-sm font-medium text-slate-400 mb-8 overflow-x-auto whitespace-nowrap">
@@ -106,16 +106,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* Category Pill & Read Time */}
           <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/20 text-blue-300 border border-primary/30 shadow-sm">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20 shadow-sm">
               <Sparkles className="w-3.5 h-3.5" />
               {article.category || "Government Schemes"}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
-              <Clock className="w-3.5 h-3.5 text-primary" />
+            <span className="inline-flex items-center gap-1.5 text-xs text-white/80 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
+              <Clock className="w-3.5 h-3.5 text-white" />
               {article.read_time || "6 min read"}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
-              <Calendar className="w-3.5 h-3.5 text-primary" />
+            <span className="inline-flex items-center gap-1.5 text-xs text-white/80 font-medium bg-white/5 px-3 py-1 rounded-full border border-white/10">
+              <Calendar className="w-3.5 h-3.5 text-white" />
               {article.published_date || "2026-07-15"}
             </span>
           </div>
@@ -126,36 +126,36 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </h1>
 
           {/* Article Excerpt */}
-          <p className="text-lg md:text-xl text-slate-300 font-body leading-relaxed max-w-4xl mb-8">
+          <p className="text-lg md:text-xl text-white/80 font-body leading-relaxed max-w-4xl mb-8">
             {article.excerpt}
           </p>
 
           {/* Author Strip */}
           <div className="flex flex-wrap items-center justify-between gap-6 pt-6 border-t border-white/10">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-blue-400 p-[2px] shadow-lg shrink-0">
-                <div className="w-full h-full rounded-full bg-secondary flex items-center justify-center text-white font-bold text-base">
+              <div className="w-12 h-12 rounded-full border-2 border-white/20 p-[2px] shadow-lg shrink-0">
+                <div className="w-full h-full rounded-full bg-[#0E173C] flex items-center justify-center text-white font-bold text-base">
                   VN
                 </div>
               </div>
               <div>
                 <div className="flex items-center gap-1.5 text-white font-bold text-sm md:text-base">
                   <span>{article.author_name || "VenturesNodes Advisory Council"}</span>
-                  <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-white shrink-0" />
                 </div>
-                <div className="text-xs text-slate-400 font-medium">
+                <div className="text-xs text-white/70 font-medium">
                   {article.author_role || "DPIIT Certified Startup & Grant Specialists"}
                 </div>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-2 hidden sm:inline-block">Share:</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-white/70 mr-2 hidden sm:inline-block">Share:</span>
               <a 
                 href={`https://api.whatsapp.com/send?text=${encodeURIComponent(article.title + ' - ' + `https://venturesnodes.com/blog/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-400 border border-white/10 flex items-center justify-center transition-all"
+                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/20 text-white/80 hover:text-white border border-white/10 flex items-center justify-center transition-all"
                 title="Share on WhatsApp"
               >
                 <Share2 className="w-4 h-4" />
@@ -164,14 +164,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://venturesnodes.com/blog/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-blue-500/20 text-slate-300 hover:text-blue-400 border border-white/10 flex items-center justify-center transition-all"
+                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/20 text-white/80 hover:text-white border border-white/10 flex items-center justify-center transition-all"
                 title="Share on LinkedIn"
               >
                 <span className="font-bold text-xs">in</span>
               </a>
               <Link 
                 href="/contact"
-                className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-bold transition-all shadow-md shadow-primary/25"
+                className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-white/90 text-[#0E173C] text-xs font-bold transition-all shadow-md"
               >
                 <PhoneCall className="w-3.5 h-3.5" /> Book Consultation
               </Link>
@@ -206,24 +206,24 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   .article-body .lead-text {
                     font-size: 1.2rem;
                     line-height: 1.8;
-                    color: #1E293B;
+                    color: #0E173C;
                     font-weight: 500;
                     margin-bottom: 2rem;
                     padding-bottom: 1.5rem;
-                    border-bottom: 1px solid #E2E8F0;
+                    border-bottom: 1px solid rgba(14, 23, 60, 0.1);
                   }
                   .article-body .key-takeaways {
-                    background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
-                    border-left: 5px solid #05A5C7;
+                    background: #0E173C;
+                    border-left: 5px solid #FFFFFF;
                     border-radius: 16px;
                     padding: 24px 28px;
                     margin: 28px 0 36px 0;
-                    box-shadow: 0 4px 15px rgba(5, 165, 199, 0.08);
+                    box-shadow: 0 10px 30px rgba(14, 23, 60, 0.15);
                   }
                   .article-body .key-takeaways h4 {
                     font-size: 1.15rem;
                     font-weight: 800;
-                    color: #0369A1;
+                    color: #FFFFFF;
                     margin-bottom: 14px;
                     text-transform: uppercase;
                     letter-spacing: 0.5px;
@@ -240,38 +240,38 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     position: relative;
                     padding-left: 26px;
                     font-size: 0.95rem;
-                    color: #334155;
+                    color: rgba(255, 255, 255, 0.9);
                     line-height: 1.6;
                   }
                   .article-body .key-takeaways li::before {
                     content: '✓';
                     position: absolute;
                     left: 0;
-                    color: #05A5C7;
+                    color: #FFFFFF;
                     font-weight: 900;
                   }
                   .article-body h2 {
                     font-size: 1.75rem;
                     font-weight: 800;
-                    color: #0F172A;
+                    color: #0E173C;
                     margin-top: 40px;
                     margin-bottom: 18px;
                     line-height: 1.3;
                     letter-spacing: -0.02em;
                     padding-bottom: 8px;
-                    border-bottom: 2px solid #F1F5F9;
+                    border-bottom: 2px solid rgba(14, 23, 60, 0.08);
                   }
                   .article-body h3 {
                     font-size: 1.35rem;
                     font-weight: 700;
-                    color: #1E293B;
+                    color: #0E173C;
                     margin-top: 28px;
                     margin-bottom: 14px;
                   }
                   .article-body p {
                     font-size: 1.05rem;
                     line-height: 1.85;
-                    color: #475569;
+                    color: rgba(14, 23, 60, 0.8);
                     margin-bottom: 20px;
                   }
                   .article-body .table-responsive {
@@ -279,7 +279,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     overflow-x: auto;
                     margin: 28px 0;
                     border-radius: 12px;
-                    border: 1px solid #E2E8F0;
+                    border: 1px solid rgba(14, 23, 60, 0.12);
                   }
                   .article-body table.funding-table {
                     width: 100%;
@@ -288,7 +288,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     font-size: 0.95rem;
                   }
                   .article-body table.funding-table th {
-                    background: #0F172A;
+                    background: #0E173C;
                     color: #FFFFFF;
                     padding: 14px 18px;
                     font-weight: 700;
@@ -298,22 +298,22 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   }
                   .article-body table.funding-table td {
                     padding: 14px 18px;
-                    border-bottom: 1px solid #E2E8F0;
-                    color: #334155;
+                    border-bottom: 1px solid rgba(14, 23, 60, 0.08);
+                    color: rgba(14, 23, 60, 0.8);
                   }
                   .article-body table.funding-table tr:last-child td {
                     border-bottom: none;
                   }
                   .article-body table.funding-table tr:hover td {
-                    background: #F8FAFC;
+                    background: rgba(14, 23, 60, 0.03);
                   }
                   .article-body .badge-amount {
                     display: inline-block;
                     padding: 4px 10px;
                     border-radius: 6px;
                     font-weight: 800;
-                    background: #DCFCE7;
-                    color: #166534;
+                    background: #0E173C;
+                    color: #FFFFFF;
                     font-size: 0.9rem;
                   }
                   .article-body .styled-list {
@@ -326,7 +326,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   .article-body .styled-list li {
                     font-size: 1.02rem;
                     line-height: 1.7;
-                    color: #334155;
+                    color: rgba(14, 23, 60, 0.8);
                   }
                   .article-body .styled-numbered-list {
                     padding-left: 24px;
@@ -338,7 +338,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   .article-body .styled-numbered-list li {
                     font-size: 1.02rem;
                     line-height: 1.7;
-                    color: #334155;
+                    color: rgba(14, 23, 60, 0.8);
                   }
                   .article-body .callout {
                     border-radius: 14px;
@@ -348,22 +348,22 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     line-height: 1.7;
                   }
                   .article-body .callout-tip {
-                    background: #F0FDF4;
-                    border: 1px solid #BBF7D0;
-                    border-left: 5px solid #22C55E;
-                    color: #166534;
+                    background: rgba(14, 23, 60, 0.04);
+                    border: 1px solid rgba(14, 23, 60, 0.15);
+                    border-left: 5px solid #0E173C;
+                    color: #0E173C;
                   }
                   .article-body .callout-warning {
-                    background: #FEF2F2;
-                    border: 1px solid #FECACA;
-                    border-left: 5px solid #EF4444;
-                    color: #991B1B;
+                    background: rgba(14, 23, 60, 0.04);
+                    border: 1px solid rgba(14, 23, 60, 0.15);
+                    border-left: 5px solid #0E173C;
+                    color: #0E173C;
                   }
                   .article-body .step-card {
                     display: flex;
                     gap: 18px;
-                    background: #F8FAFC;
-                    border: 1px solid #E2E8F0;
+                    background: #FFFFFF;
+                    border: 1px solid rgba(14, 23, 60, 0.12);
                     border-radius: 16px;
                     padding: 20px;
                     margin-bottom: 16px;
@@ -371,14 +371,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   }
                   .article-body .step-card:hover {
                     transform: translateY(-2px);
-                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-                    border-color: #05A5C7;
+                    box-shadow: 0 8px 24px rgba(14, 23, 60, 0.08);
+                    border-color: #0E173C;
                   }
                   .article-body .step-num {
                     width: 44px;
                     height: 44px;
                     border-radius: 12px;
-                    background: #05A5C7;
+                    background: #0E173C;
                     color: #FFFFFF;
                     font-weight: 800;
                     font-size: 1.1rem;
@@ -390,18 +390,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   .article-body .step-body h4 {
                     font-size: 1.1rem;
                     font-weight: 800;
-                    color: #0F172A;
+                    color: #0E173C;
                     margin-bottom: 6px;
                   }
                   .article-body .step-body p {
                     margin-bottom: 0;
                     font-size: 0.95rem;
-                    color: #64748B;
+                    color: rgba(14, 23, 60, 0.7);
                     line-height: 1.6;
                   }
                   .article-body .faq-item {
-                    background: #F8FAFC;
-                    border: 1px solid #E2E8F0;
+                    background: #FFFFFF;
+                    border: 1px solid rgba(14, 23, 60, 0.12);
                     border-radius: 14px;
                     padding: 18px 22px;
                     margin-bottom: 14px;
@@ -409,25 +409,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   .article-body .faq-item h5 {
                     font-size: 1.05rem;
                     font-weight: 700;
-                    color: #0F172A;
+                    color: #0E173C;
                     margin-bottom: 8px;
                   }
                   .article-body .faq-item p {
                     margin-bottom: 0;
                     font-size: 0.95rem;
-                    color: #475569;
+                    color: rgba(14, 23, 60, 0.75);
                   }
                 `}} />
 
                 <div dangerouslySetInnerHTML={{ __html: article.content }} />
 
                 {/* Founder Endnote Box */}
-                <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900 via-secondary to-[#0C1B2E] text-white shadow-xl relative overflow-hidden">
+                <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-[#0E173C] text-white shadow-xl relative overflow-hidden border border-white/10">
                   <div className="relative z-10">
-                    <span className="text-xs font-bold uppercase tracking-wider text-primary mb-2 block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-white/80 mb-2 block font-heading">
                       Consultant's Advisory Note
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading mb-3">
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading mb-3 text-white">
                       Need End-to-End Support for Startup India Seed Fund?
                     </h3>
                     <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
@@ -451,23 +451,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
 
                 {/* Author Bio Card */}
-                <div className="mt-12 p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center sm:items-start gap-5">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-primary to-sky-400 p-[2px] shadow-md shrink-0">
-                    <div className="w-full h-full rounded-full bg-secondary flex items-center justify-center text-white font-extrabold text-lg">
+                <div className="mt-12 p-6 rounded-2xl bg-white border border-[#0E173C]/15 flex flex-col sm:flex-row items-center sm:items-start gap-5 shadow-sm">
+                  <div className="w-16 h-16 rounded-full bg-[#0E173C] p-[2px] shadow-md shrink-0">
+                    <div className="w-full h-full rounded-full bg-[#0E173C] flex items-center justify-center text-white font-extrabold text-lg border-2 border-white">
                       VN
                     </div>
                   </div>
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <h4 className="font-heading font-bold text-slate-900 text-base sm:text-lg">
+                      <h4 className="font-heading font-bold text-[#0E173C] text-base sm:text-lg">
                         {article.author_name || "VenturesNodes Advisory Council"}
                       </h4>
-                      <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">Verified</span>
+                      <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#0E173C]/10 text-[#0E173C]">Verified</span>
                     </div>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-3">
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-3 font-body">
                       The VenturesNodes Advisory Council brings together legal advisors, scheme consultants, and financial strategists providing dedicated guidance to early-stage founders navigating DPIIT registration, SISFS tranches, MSME subsidies, and seed capital throughout India with complete transparency.
                     </p>
-                    <div className="flex items-center gap-4 text-xs font-semibold text-primary">
+                    <div className="flex items-center gap-4 text-xs font-semibold text-[#0E173C]">
                       <Link href="/about" className="hover:underline">Meet the Team &rarr;</Link>
                       <Link href="/services" className="hover:underline">Explore 55+ Services &rarr;</Link>
                     </div>

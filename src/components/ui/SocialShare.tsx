@@ -60,7 +60,7 @@ export const SocialShare = ({ title, urlPath }: SocialShareProps) => {
         </svg>
       ),
       href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
-      color: "bg-black hover:bg-neutral-800",
+      color: "bg-[#0E173C] hover:bg-[#0E173C]/85",
     },
     {
       name: "LinkedIn",
@@ -70,7 +70,7 @@ export const SocialShare = ({ title, urlPath }: SocialShareProps) => {
         </svg>
       ),
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-      color: "bg-[#0077b5] hover:bg-[#005582]",
+      color: "bg-[#0E173C] hover:bg-[#0E173C]/85",
     },
     {
       name: "Facebook",
@@ -80,7 +80,7 @@ export const SocialShare = ({ title, urlPath }: SocialShareProps) => {
         </svg>
       ),
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-      color: "bg-[#1877f2] hover:bg-[#0c5bc6]",
+      color: "bg-[#0E173C] hover:bg-[#0E173C]/85",
     },
     {
       name: "WhatsApp",
@@ -90,17 +90,17 @@ export const SocialShare = ({ title, urlPath }: SocialShareProps) => {
         </svg>
       ),
       href: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
-      color: "bg-[#25d366] hover:bg-[#1db854]",
+      color: "bg-[#0E173C] hover:bg-[#0E173C]/85",
     },
   ];
 
   return (
-    <div className="flex flex-col gap-4 p-8 bg-white border border-gray-100 rounded-xl shadow-md my-8">
-      <div className="flex items-center justify-between border-b border-gray-100 pb-4">
-        <h4 className="font-heading font-bold text-secondary uppercase tracking-wider text-sm">
+    <div className="flex flex-col gap-4 p-8 bg-white border border-[#0E173C]/15 rounded-xl shadow-md my-8">
+      <div className="flex items-center justify-between border-b border-[#0E173C]/10 pb-4">
+        <h4 className="font-heading font-bold text-[#0E173C] uppercase tracking-wider text-sm">
           Spread the Word
         </h4>
-        <span className="text-[10px] bg-primary/10 text-primary font-bold px-2 py-1 rounded uppercase tracking-wider">
+        <span className="text-[10px] bg-[#0E173C]/10 text-[#0E173C] font-bold px-2 py-1 rounded uppercase tracking-wider">
           Share
         </span>
       </div>
@@ -122,7 +122,7 @@ export const SocialShare = ({ title, urlPath }: SocialShareProps) => {
 
         <button
           onClick={handleCopy}
-          className="relative w-10 h-10 bg-secondary hover:bg-secondary/90 text-white rounded-full flex items-center justify-center transition-all shadow-md hover:scale-105 duration-300"
+          className="relative w-10 h-10 bg-[#0E173C] hover:bg-[#0E173C]/85 text-white rounded-full flex items-center justify-center transition-all shadow-md hover:scale-105 duration-300 cursor-pointer"
           title="Copy Page URL"
         >
           <AnimatePresence mode="wait">

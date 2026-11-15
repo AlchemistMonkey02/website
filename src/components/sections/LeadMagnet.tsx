@@ -90,77 +90,75 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
   return (
     <section className="py-16 md:py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden" id="lead-diagnostic">
       <div className="container-custom relative z-10 max-w-7xl">
-        <div className="bg-gradient-to-br from-[#0B1528] via-[#0E1E38] to-[#08101E] text-white rounded-[32px] md:rounded-[40px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-[0_30px_70px_rgba(8,16,36,0.3)] border border-white/10">
+        <div className="bg-[#0E173C] text-white rounded-[32px] md:rounded-[40px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-[0_30px_70px_rgba(8,16,36,0.3)] border border-white/15">
           
           {/* Ambient Lighting */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-sky-500/15 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
             
             {/* Left Column: High-Value Authority Proposition */}
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15">
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs font-heading font-semibold text-sky-300 uppercase tracking-wider">
+                <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                <span className="text-xs font-heading font-semibold text-white/80 uppercase tracking-wider">
                   2026 Founder Advisory Intake
                 </span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-white leading-[1.15] tracking-tight">
                 Claim Your Free <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-white">
-                  Startup Grant & Valuation
-                </span> Roadmap
+                Startup Grant &amp; Valuation Roadmap
               </h2>
 
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed font-body">
+              <p className="text-white/70 text-base sm:text-lg leading-relaxed font-body">
                 Discover which central and state funding lines your venture qualifies for. Receive a free scheme feasibility review and connect directly with a dedicated startup advisor.
               </p>
 
               {/* Value Deliverables List */}
               <div className="space-y-3.5 pt-2">
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-500/30">
+                  <div className="w-6 h-6 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0 mt-0.5 border border-white/20">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-white">Full Scheme Qualification Matrix</h4>
-                    <p className="text-xs text-slate-400">Pre-screened against SISFS, BIRAC BIG, PMEGP, RKVY & Samridh schemes.</p>
+                    <p className="text-xs text-white/60">Pre-screened against SISFS, BIRAC BIG, PMEGP, RKVY &amp; Samridh schemes.</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0 mt-0.5 border border-blue-500/30">
+                  <div className="w-6 h-6 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0 mt-0.5 border border-white/20">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-white">Official 2026 Grant Application Blueprint (PDF)</h4>
-                    <p className="text-xs text-slate-400">Statutory document checklist, fund disbursement stages, and ISMC pitch tips.</p>
+                    <p className="text-xs text-white/60">Statutory document checklist, fund disbursement stages, and ISMC pitch tips.</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0 mt-0.5 border border-primary/30">
+                  <div className="w-6 h-6 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0 mt-0.5 border border-white/20">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-white">1-on-1 Confidential Strategy Screening</h4>
-                    <p className="text-xs text-slate-400">Direct 30-minute feasibility consultation with a dedicated senior advisor.</p>
+                    <p className="text-xs text-white/60">Direct 30-minute feasibility consultation with a dedicated senior advisor.</p>
                   </div>
                 </div>
               </div>
 
               {/* Trust Footnote */}
-              <div className="pt-4 flex items-center gap-6 text-xs text-slate-400 border-t border-white/10">
+              <div className="pt-4 flex items-center gap-6 text-xs text-white/70 border-t border-white/10">
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" /> 100% Confidential
+                  <ShieldCheck className="w-4 h-4 text-white" /> 100% Confidential
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Building2 className="w-4 h-4 text-primary" /> Transparent Pricing
+                  <Building2 className="w-4 h-4 text-white" /> Transparent Pricing
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-blue-300" /> Genuine Feasibility
+                  <CheckCircle2 className="w-4 h-4 text-white" /> Genuine Feasibility
                 </span>
               </div>
             </div>
@@ -175,28 +173,28 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center py-6 space-y-5"
                   >
-                    <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
+                    <div className="w-16 h-16 rounded-full bg-[#0E173C] text-white flex items-center justify-center mx-auto shadow-inner">
                       <CheckCircle2 className="w-9 h-9" />
                     </div>
 
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-extrabold font-heading text-secondary">
+                      <h3 className="text-2xl font-extrabold font-heading text-[#0E173C]">
                         Diagnostic Request Received!
                       </h3>
                       <p className="text-sm text-slate-600 leading-relaxed font-body">
-                        Thank you, <strong className="text-secondary">{formData.name}</strong>. Your venture profile has been queued for institutional review. A senior consultant will reach out via WhatsApp/Call within 24 hours.
+                        Thank you, <strong className="text-[#0E173C]">{formData.name}</strong>. Your venture profile has been queued for institutional review. A senior consultant will reach out via WhatsApp/Call within 24 hours.
                       </p>
                     </div>
 
                     {/* Immediate Value Delivery: Download Scheme Blueprint */}
-                    <div className="p-5 rounded-2xl bg-blue-50 border border-blue-200 text-left space-y-3">
+                    <div className="p-5 rounded-2xl bg-[#0E173C]/5 border border-[#0E173C]/15 text-left space-y-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#0E173C] text-white flex items-center justify-center shrink-0">
                           <FileCheck className="w-5 h-5" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold uppercase tracking-wider text-primary">Instant Download Ready</div>
-                          <div className="text-sm font-bold text-secondary">2026 Startup Grant & Valuation Blueprint</div>
+                          <div className="text-xs font-bold uppercase tracking-wider text-[#0E173C]">Instant Download Ready</div>
+                          <div className="text-sm font-bold text-[#0E173C]">2026 Startup Grant &amp; Valuation Blueprint</div>
                         </div>
                       </div>
                       <a
@@ -215,7 +213,7 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                         href={`https://api.whatsapp.com/send?phone=917023149122&text=${encodeURIComponent(`Hi VenturesNodes, I just submitted the Grant Diagnostic for ${formData.name}. Would love to fast-track my consultation.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center justify-center gap-1.5"
+                        className="text-xs font-bold text-[#0E173C] hover:opacity-80 flex items-center justify-center gap-1.5"
                       >
                         <span>Need urgent review? Chat with Senior Partner on WhatsApp &rarr;</span>
                       </a>
@@ -233,7 +231,7 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                     </div>
 
                     {error && (
-                      <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                      <div className="p-3 rounded-xl bg-[#0E173C]/5 border border-[#0E173C]/20 text-[#0E173C] text-xs font-medium font-body">
                         {error}
                       </div>
                     )}
@@ -248,7 +246,7 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                           value={formData.name}
                           onChange={handleChange}
                           placeholder="e.g. Vikram Sharma"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-sky-100 outline-none transition-all"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-[#0E173C] focus:ring-2 focus:ring-[#0E173C]/10 outline-none transition-all"
                         />
                       </div>
                       <div className="space-y-1">
@@ -260,7 +258,7 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                           value={formData.phone}
                           onChange={handleChange}
                           placeholder="+91 98765 43210"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-sky-100 outline-none transition-all"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-[#0E173C] focus:ring-2 focus:ring-[#0E173C]/10 outline-none transition-all"
                         />
                       </div>
                     </div>
@@ -275,7 +273,7 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="founder@company.com"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-sky-100 outline-none transition-all"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-[#0E173C] focus:ring-2 focus:ring-[#0E173C]/10 outline-none transition-all"
                         />
                       </div>
                       <div className="space-y-1">
@@ -286,7 +284,7 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                           value={formData.cityState}
                           onChange={handleChange}
                           placeholder="e.g. Jaipur, Rajasthan"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-sky-100 outline-none transition-all"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-[#0E173C] focus:ring-2 focus:ring-[#0E173C]/10 outline-none transition-all"
                         />
                       </div>
                     </div>
@@ -298,7 +296,7 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                           name="entityType"
                           value={formData.entityType}
                           onChange={handleChange}
-                          className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-sky-100 outline-none transition-all"
+                          className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-[#0E173C] focus:ring-2 focus:ring-[#0E173C]/10 outline-none transition-all"
                         >
                           <option value="Pvt Ltd Company">Private Limited Company</option>
                           <option value="LLP">Limited Liability Partnership (LLP)</option>
@@ -313,7 +311,7 @@ export const LeadMagnet = ({ data }: LeadMagnetProps) => {
                           name="fundingRequired"
                           value={formData.fundingRequired}
                           onChange={handleChange}
-                          className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-sky-100 outline-none transition-all"
+                          className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs sm:text-sm focus:bg-white focus:border-[#0E173C] focus:ring-2 focus:ring-[#0E173C]/10 outline-none transition-all"
                         >
                           <option value="₹10L - ₹20L (Seed Stage)">₹10L - ₹20L (Early Seed)</option>
                           <option value="₹20L - ₹50L (SISFS / RKVY)">₹20L - ₹50L (Govt Grant)</option>

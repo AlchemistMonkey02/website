@@ -22,20 +22,20 @@ export default function BlogPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-slate-800 antialiased">
+    <main className="min-h-screen bg-white text-slate-800 antialiased">
       <JsonLd data={schema} />
 
       {/* Hero Header */}
-      <section className="relative pt-52 sm:pt-56 lg:pt-60 pb-20 bg-[linear-gradient(135deg,rgba(4,147,177,0.75)_0%,#0E173C_40%,#252122_100%)] text-white overflow-hidden border-b border-[#0493B1]/30">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/15 via-transparent to-transparent pointer-events-none"></div>
+      <section className="relative pt-36 sm:pt-40 lg:pt-44 pb-16 md:pb-20 bg-[#0E173C] text-white overflow-hidden border-b border-white/15">
+        <div className="absolute inset-0 bg-radial-gradient from-white/5 via-transparent to-transparent pointer-events-none"></div>
         <div className="container-custom relative z-10 max-w-5xl text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/20 text-blue-300 border border-primary/30 mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20 mb-6 font-heading">
             <BookOpen className="w-3.5 h-3.5" /> Founder Knowledge Base
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold font-heading text-white tracking-tight leading-[1.15] mb-6">
-            Startup Guides, Govt Schemes & <span className="text-primary">Funding Insights</span>
+            Startup Guides, Govt Schemes &amp; <span className="underline decoration-white/30 decoration-2 underline-offset-8">Funding Insights</span>
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-slate-300 font-body max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-white/80 font-body max-w-3xl mx-auto leading-relaxed">
             Actionable, publication-grade intelligence for Indian founders navigating DPIIT recognition, incubator grants, MSME subsidies, and seed capital.
           </p>
         </div>
@@ -160,31 +160,31 @@ export default function BlogPage() {
           </div>
 
           {/* Bottom Founder Assistance Banner */}
-          <div className="mt-20 p-8 md:p-14 rounded-3xl bg-[linear-gradient(135deg,#0493B1_0%,#0E173C_45%,#252122_100%)] text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-[#0493B1]/30">
+          <div className="mt-20 p-8 md:p-14 rounded-3xl bg-[#0E173C] text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-white/15">
             <div className="max-w-2xl text-center lg:text-left">
-              <span className="text-xs font-bold uppercase tracking-widest text-primary mb-2 block">
+              <span className="text-xs font-bold uppercase tracking-widest text-white/80 mb-2 block">
                 Free Startup Consultation
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-3">
                 Need Help Applying for Government Grants or MSME Subsidies?
               </h3>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-white/70 text-sm sm:text-base leading-relaxed">
                 Connect with our senior funding consultants to structure your pitch deck, ensure 100% compliance, and unlock institutional grants.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link href="/contact" className="btn-primary px-7 py-3.5 text-sm font-bold shadow-lg shadow-primary/25 !rounded-xl">
+              <Link href="/contact" className="px-7 py-3.5 text-sm font-bold bg-white text-[#0E173C] hover:bg-white/90 transition-all rounded-xl shadow-lg">
                 Book Consultation &rarr;
               </Link>
               <a 
                 href="https://api.whatsapp.com/send?phone=917023149122&text=Hi%20VenturesNodes%2C%20I%20read%20your%20blog%20and%20need%20expert%20guidance%20on%20startup%20grants."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-emerald-500 hover:bg-emerald-600 transition-all shadow-md shadow-emerald-500/20"
+                className="px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/25 transition-all"
               >
-                💬 Chat on WhatsApp
+                Chat on WhatsApp
               </a>
-              <Link href="/eligibility" className="px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all">
+              <Link href="/eligibility" className="px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-white/5 hover:bg-white/15 border border-white/20 transition-all">
                 Check Eligibility
               </Link>
             </div>

@@ -60,14 +60,14 @@ export const ContactForm = () => {
         animate={{ opacity: 1, scale: 1 }}
         className="bg-white p-12 rounded-3xl shadow-xl text-center border border-slate-100"
       >
-        <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-5 text-emerald-600 border border-emerald-100">
+        <div className="w-16 h-16 bg-[#0E173C] rounded-full flex items-center justify-center mx-auto mb-5 text-white border border-[#0E173C]">
           <ArrowRight className="w-8 h-8 rotate-[-45deg]" />
         </div>
-        <h2 className="text-2xl md:text-3xl font-bold text-secondary font-heading mb-2">Inquiry Received</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-[#0E173C] font-heading mb-2">Inquiry Received</h2>
         <p className="text-slate-600 text-sm max-w-sm mx-auto font-body">Thank you for contacting VenturesNodes. A senior advisor will review your requirements and reach out within 24 hours.</p>
         <button
           onClick={() => setSubmitted(false)}
-          className="mt-6 text-primary font-semibold text-xs tracking-wider uppercase hover:underline cursor-pointer"
+          className="mt-6 text-[#0E173C] font-semibold text-xs tracking-wider uppercase hover:underline cursor-pointer"
         >
           Send Another Inquiry
         </button>
@@ -104,7 +104,7 @@ export const ContactForm = () => {
               placeholder="e.g. Rahul Sharma"
               required
               aria-label="Your Name"
-              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800"
+              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-[#0E173C] focus:bg-white focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -116,7 +116,7 @@ export const ContactForm = () => {
               placeholder="name@company.com"
               required
               aria-label="Your Email"
-              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800"
+              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-[#0E173C] focus:bg-white focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800"
             />
           </div>
         </div>
@@ -131,7 +131,7 @@ export const ContactForm = () => {
               placeholder="+91 98765 43210"
               required
               aria-label="Your Phone"
-              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800"
+              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-[#0E173C] focus:bg-white focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -143,7 +143,7 @@ export const ContactForm = () => {
               placeholder="e.g. IT Architecture / Seed Fund"
               required
               aria-label="Subject"
-              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800"
+              className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-[#0E173C] focus:bg-white focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800"
             />
           </div>
         </div>
@@ -157,11 +157,11 @@ export const ContactForm = () => {
             rows={4}
             required
             aria-label="Your Message"
-            className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-primary focus:bg-white focus:ring-4 focus:ring-sky-100 outline-none transition-all font-body text-sm text-slate-800 resize-none"
+            className="w-full px-4 py-3 bg-slate-50/70 border border-slate-200 rounded-xl focus:border-[#0E173C] focus:bg-white focus:ring-4 focus:ring-[#0E173C]/10 outline-none transition-all font-body text-sm text-slate-800 resize-none"
           />
         </div>
 
-        {error && <p className="text-red-500 text-sm font-medium">{error}</p>}
+        {error && <p className="text-[#0E173C] bg-[#0E173C]/5 border border-[#0E173C]/20 p-3 rounded-xl text-sm font-medium">{error}</p>}
 
         <button
           disabled={isSubmitting}
