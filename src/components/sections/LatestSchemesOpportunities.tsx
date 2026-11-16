@@ -141,15 +141,30 @@ const NINE_SCHEMES: SchemeOpportunity[] = [
 export const LatestSchemesOpportunities = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
 
   React.useEffect(() => {
     const video = videoRef.current;
     if (video) {
       video.defaultMuted = true;
       video.muted = true;
-      video.play().catch(() => {});
+      video.load();
+      video.play().then(() => {
+        setIsPlaying(true);
+      }).catch(() => {});
     }
   }, []);
+
+  const toggleVideoPlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => setIsPlaying(true)).catch(() => {});
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
 
   const filteredSchemes = selectedCategory === "all"
     ? NINE_SCHEMES
@@ -256,9 +271,10 @@ export const LatestSchemesOpportunities = () => {
 
             {/* CENTER: Massive 3D Continuous Flow Animation (Stretched Across Center Stage) */}
             <div className="lg:col-span-6 flex flex-col items-center justify-center order-1 lg:order-2">
-              <div className="relative w-full max-w-[620px] sm:max-w-[700px] md:max-w-[760px] lg:max-w-[800px] xl:max-w-[840px] aspect-[896/1200] select-none flex items-center justify-center">
+              <div className="relative w-full max-w-[620px] sm:max-w-[700px] md:max-w-[760px] lg:max-w-[800px] xl:max-w-[840px] aspect-[896/1200] select-none flex items-center justify-center group">
                 <video
                   ref={videoRef}
+                  src="/venturesnodes-funding-journey.mp4?v=20261116_random_orientations"
                   autoPlay
                   loop
                   muted
@@ -277,8 +293,21 @@ export const LatestSchemesOpportunities = () => {
                   className="w-full h-full object-contain pointer-events-none select-none"
                   poster="/schemes-cascade-3d.png"
                 >
-                  <source src="/venturesnodes-funding-journey.mp4" type="video/mp4" />
+                  <source src="/venturesnodes-funding-journey.mp4?v=20261116_random_orientations" type="video/mp4" />
                 </video>
+
+                {/* Subtle Interactive Status Pill */}
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#0E173C]/20 shadow-md text-[#0E173C] text-[11px] font-mono font-bold transition-all duration-300 pointer-events-auto">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Sovereign Grant Flow</span>
+                  <button
+                    onClick={toggleVideoPlayback}
+                    className="ml-1 p-1 hover:bg-[#0E173C]/10 rounded-md transition-colors"
+                    title={isPlaying ? "Pause Flow" : "Play Flow"}
+                  >
+                    {isPlaying ? <RotateCcw className="w-3 h-3 text-[#0E173C]" /> : <Play className="w-3 h-3 text-[#0E173C]" />}
+                  </button>
+                </div>
               </div>
             </div>
 

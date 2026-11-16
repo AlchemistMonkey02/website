@@ -2,7 +2,6 @@ import { Hero } from "@/components/sections/Hero";
 import { TrustedBy } from "@/components/sections/TrustedBy";
 import { Incubation } from "@/components/sections/Incubation";
 import { ServicePaths } from "@/components/sections/ServicePaths";
-import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { IndustriesWeServe } from "@/components/sections/IndustriesWeServe";
 import { LatestSchemesOpportunities } from "@/components/sections/LatestSchemesOpportunities";
 import { OurApproach } from "@/components/sections/OurApproach";
@@ -155,9 +154,6 @@ export default async function Home() {
 
       {/* 05. Our Services: Business consultancy, AI solutions, automation, digital transformation & tech services */}
       <ServicePaths services={data.services} />
-
-      {/* 06. Why Choose VenturesNodes: Expertise, customized solutions, innovation, execution & measurable outcomes */}
-      <WhyChooseUs data={cmsData.whyChooseUs} />
 
       {/* 07. Industries We Serve: Manufacturing, retail, healthcare, education, startups, SMEs */}
       <IndustriesWeServe />

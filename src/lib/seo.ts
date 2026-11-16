@@ -15,6 +15,11 @@ export async function getPageMetadata(slug: string): Promise<Metadata> {
   let description = "VenturesNodes is India's premier MSME and startup business consulting firm, providing company registration, PMEGP subsidies, SISFS grants, DPIIT 80-IAC tax holidays, and bank-grade DPR preparation.";
   let keywords = "MSME business consulting in India, startup consulting India, PMEGP subsidy, Startup India Seed Fund, CGTMSE loans, DPIIT 80-IAC, DPR preparation, MSME Udyam, ZED certification";
 
+  if (slug === "why-choose-us") {
+    title = "Why Choose Us | VenturesNodes - Institutional Startup & Scheme Advisory";
+    description = "Discover why Indian founders choose VenturesNodes over traditional brokers: bank-grade DPR structuring, zero promoter equity dilution, 190+ incubator alignment, and 100% NDA.";
+  }
+
   if (slug === "home") {
     try {
       const filePath = path.join(process.cwd(), "content", "pages", "home.json");

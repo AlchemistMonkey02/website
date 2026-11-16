@@ -53,9 +53,9 @@ interface WhyChooseUsProps {
 }
 
 export const WhyChooseUs = ({ data }: WhyChooseUsProps) => {
-  const badge = data?.badge || "06 • Expertise & Measurable Outcomes";
-  const title = data?.title || "Why Choose VenturesNodes";
-  const subtitle = data?.subtitle || "Expertise, customized solutions, innovation, execution, and measurable business outcomes.";
+  const badge = data?.badge || "THE INTEGRITY DIFFERENCE";
+  const title = data?.title || "Why Indian Founders Choose VenturesNodes Over Traditional Brokers";
+  const subtitle = data?.subtitle || "The government grant and MSME advisory landscape is crowded with middlemen and generic agents. Here is how our institutional advisory methodology protects your business and maximizes sanction probability.";
 
   return (
     <section id="why-choose-us" className="py-20 md:py-28 bg-white relative overflow-hidden border-t border-slate-100">

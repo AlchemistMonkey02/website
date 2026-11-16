@@ -38,9 +38,12 @@ export const Navbar = ({ settings }: NavbarProps) => {
       submenu: [
         { name: "About VenturesNodes", href: "/about" },
         { name: "Mission & Vision", href: "/about#mission-vision" },
-        { name: "Why Choose Us", href: "/#why-choose-us" },
         { name: "Founder FAQ", href: "/faq" },
       ]
+    },
+    { 
+      name: "Why Choose Us", 
+      href: "/why-choose-us",
     },
     { 
       name: "Services", 

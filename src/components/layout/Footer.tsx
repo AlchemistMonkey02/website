@@ -46,6 +46,7 @@ const POPULAR_SCHEMES_LINKS = [
 
 const COMPANY_LINKS = [
   { name: "About", href: "/about" },
+  { name: "Why Choose Us", href: "/why-choose-us" },
   { name: "Success Stories", href: "/projects" },
   { name: "VenturesNodes Insights", href: "/blog" },
   { name: "Blogs", href: "/blog" },
