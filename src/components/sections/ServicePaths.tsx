@@ -128,7 +128,7 @@ interface ServicePathsProps {
 
 export const ServicePaths = ({}: ServicePathsProps) => {
   return (
-    <section id="services" className="py-20 md:py-28 bg-white relative overflow-hidden border-t border-slate-100">
+    <section id="services" className="py-20 md:py-28 bg-white relative overflow-hidden border-t border-slate-100 scroll-mt-28">
       
       {/* Background Soft Glows */}
       <div className="absolute top-0 right-1/4 w-[700px] h-[400px] bg-[#0E173C]/3 blur-[140px] pointer-events-none rounded-full" />

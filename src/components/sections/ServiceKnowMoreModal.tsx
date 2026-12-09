@@ -146,20 +146,36 @@ export const ServiceKnowMoreModal = () => {
               {/* Key Specs Pills */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div className="p-3 bg-[#0E173C]/5 rounded-xl border border-[#0E173C]/10 text-center">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Grant / Value</span>
-                  <span className="font-bold text-[#0E173C] text-xs sm:text-sm">{data.pricing || data.subtitle || "Up to ₹25 Lakhs"}</span>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                    {data.category?.toLowerCase().includes("registration") ? "Category" : "Grant / Value"}
+                  </span>
+                  <span className="font-bold text-[#0E173C] text-xs sm:text-sm">
+                    {data.category?.toLowerCase().includes("registration")
+                      ? data.category
+                      : data.pricing || data.subtitle || "Up to ₹25 Lakhs"}
+                  </span>
                 </div>
                 <div className="p-3 bg-[#0E173C]/5 rounded-xl border border-[#0E173C]/10 text-center">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Timeline</span>
-                  <span className="font-bold text-[#0E173C] text-xs sm:text-sm">15 - 45 Days</span>
+                  <span className="font-bold text-[#0E173C] text-xs sm:text-sm">
+                    {data.category?.toLowerCase().includes("registration") && data.subtitle
+                      ? data.subtitle
+                      : "15 - 45 Days"}
+                  </span>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center col-span-2 sm:col-span-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Eligibility</span>
-                  <span className="font-bold text-[#0E173C] text-xs sm:text-sm">Pvt Ltd, LLP, MSME</span>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                    {data.category?.toLowerCase().includes("registration") ? "Execution" : "Eligibility"}
+                  </span>
+                  <span className="font-bold text-[#0E173C] text-xs sm:text-sm">
+                    {data.category?.toLowerCase().includes("registration")
+                      ? "100% End-to-End"
+                      : "Pvt Ltd, LLP, MSME"}
+                  </span>
                 </div>
               </div>
 
-              {/* PDF Document Download Card (Clean, Unhighlighted, Text-Style Clickable Button) */}
+              {/* PDF Document Download Card */}
               <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
                   <div className="flex items-start gap-3.5">
@@ -168,28 +184,33 @@ export const ServiceKnowMoreModal = () => {
                     </div>
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Official Scheme Document
+                        {data.category?.toLowerCase().includes("registration")
+                          ? "Official Service Guide"
+                          : "Official Scheme Document"}
                       </span>
                       <h4 className="font-heading font-bold text-[#0E173C] text-sm sm:text-base leading-snug">
-                        {pdfTitle}
+                        {data.category?.toLowerCase().includes("registration")
+                          ? `${data.title} Official Service Brochure`
+                          : pdfTitle}
                       </h4>
                       <p className="text-slate-500 text-xs mt-1 leading-relaxed">
-                        Contains complete eligibility checklist, allocation rules, application roadmap, and statutory compliance steps.
+                        {data.category?.toLowerCase().includes("registration")
+                          ? "Contains complete document checklist, incorporation steps, timelines, and post-setup compliance."
+                          : "Contains complete eligibility checklist, allocation rules, application roadmap, and statutory compliance steps."}
                       </p>
                     </div>
                   </div>
 
-                  {/* UNHIGHLIGHTED TEXT-STYLE CLICK BUTTON */}
                   <a
                     href={pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     download
                     onClick={() => setDownloadTriggered(true)}
-                    className="group/dl inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0E173C] hover:text-[#0E173C] py-2.5 px-3.5 rounded-xl hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all duration-200 cursor-pointer shrink-0"
+                    className="group/dl inline-flex items-center gap-2 text-xs sm:text-sm font-bold bg-[#0E173C] hover:bg-[#162254] text-white py-3 px-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer shrink-0"
                   >
-                    <Download className="w-4 h-4 text-[#0E173C]" />
-                    <span className="underline underline-offset-4 decoration-[#0E173C]/40 group-hover/dl:decoration-[#0E173C]">Download PDF Brochure</span>
+                    <Download className="w-4 h-4 text-white" />
+                    <span>Download PDF</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/dl:translate-x-1" />
                   </a>
                 </div>
@@ -206,24 +227,38 @@ export const ServiceKnowMoreModal = () => {
               <div>
                 <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5 text-[#0E173C]" />
-                  What is Covered in this Scheme Guide
+                  {data.category?.toLowerCase().includes("registration")
+                    ? "What is Covered in this Service Guide"
+                    : "What is Covered in this Scheme Guide"}
                 </h5>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
                   <li className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200/60">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0E173C] shrink-0" />
-                    <span>Detailed Eligibility & Qualification Rules</span>
+                    <span>
+                      {data.category?.toLowerCase().includes("registration")
+                        ? "Entity Structuring & Name Approval"
+                        : "Detailed Eligibility & Qualification Rules"}
+                    </span>
                   </li>
                   <li className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200/60">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0E173C] shrink-0" />
-                    <span>Mandatory KYC & Incorporate Documents</span>
+                    <span>Mandatory KYC &amp; Incorporation Documents</span>
                   </li>
                   <li className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200/60">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0E173C] shrink-0" />
-                    <span>Fund Disbursement & Milestone Phases</span>
+                    <span>
+                      {data.category?.toLowerCase().includes("registration")
+                        ? "Govt. Portal & MCA / DPIIT Filing"
+                        : "Fund Disbursement & Milestone Phases"}
+                    </span>
                   </li>
                   <li className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200/60">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0E173C] shrink-0" />
-                    <span>Committee Presentation & Mock Drills</span>
+                    <span>
+                      {data.category?.toLowerCase().includes("registration")
+                        ? "Post-Setup Compliance Briefing"
+                        : "Committee Presentation & Mock Drills"}
+                    </span>
                   </li>
                 </ul>
               </div>

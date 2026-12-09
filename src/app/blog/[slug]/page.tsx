@@ -427,16 +427,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <span className="text-xs font-bold uppercase tracking-wider text-white/80 mb-2 block font-heading">
                       Consultant's Advisory Note
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading mb-3 text-white">
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading mb-3 !text-white">
                       Need End-to-End Support for Startup India Seed Fund?
                     </h3>
-                    <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+                    <p className="!text-white/85 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
                       VenturesNodes consultants assist in drafting investor-grade pitch decks, preparing 3-year milestone models, and training founders for Incubator Seed Management Committee (ISMC) interviews.
                     </p>
                     <div className="flex flex-wrap items-center gap-4">
                       <Link 
                         href="/contact" 
-                        className="btn-primary inline-flex items-center gap-2 text-sm font-bold px-6 py-3"
+                        className="inline-flex items-center gap-2 bg-white !text-[#0E173C] hover:bg-slate-100 text-sm font-bold px-6 py-3 rounded-xl shadow-md transition-all"
                       >
                         Apply with VenturesNodes <ArrowRight className="w-4 h-4" />
                       </Link>

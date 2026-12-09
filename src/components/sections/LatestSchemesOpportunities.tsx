@@ -274,7 +274,7 @@ export const LatestSchemesOpportunities = () => {
               <div className="relative w-full max-w-[620px] sm:max-w-[700px] md:max-w-[760px] lg:max-w-[800px] xl:max-w-[840px] aspect-[896/1200] select-none flex items-center justify-center group">
                 <video
                   ref={videoRef}
-                  src="/venturesnodes-funding-journey.mp4?v=20261116_random_orientations"
+                  src="/venturesnodes-funding-journey.mp4?v=20261117_perfect_finish"
                   autoPlay
                   loop
                   muted
@@ -293,7 +293,7 @@ export const LatestSchemesOpportunities = () => {
                   className="w-full h-full object-contain pointer-events-none select-none"
                   poster="/schemes-cascade-3d.png"
                 >
-                  <source src="/venturesnodes-funding-journey.mp4?v=20261116_random_orientations" type="video/mp4" />
+                  <source src="/venturesnodes-funding-journey.mp4?v=20261117_perfect_finish" type="video/mp4" />
                 </video>
 
                 {/* Subtle Interactive Status Pill */}

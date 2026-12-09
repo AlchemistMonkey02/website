@@ -31,8 +31,8 @@ export default async function AboutPage() {
     description: cmsAbout.story?.description || "At Advisor Consulting Company, we are a trusted business consulting firm dedicated to helping businesses thrive and reach their full potential. Our team of experienced consultants brings diverse industry knowledge and expertise in various business disciplines. We prioritize understanding",
     descriptionSecond: cmsAbout.story?.descriptionSecond || "your unique challenges and goals to deliver customized solutions tailored to your specific needs. We are committed to providing exceptional service, innovative strategies, and tangible results for our clients.",
     buttonText: cmsAbout.story?.buttonText || "About Us",
-    mission: cmsAbout.story?.mission || "To democratize access to central and state startup schemes, ensuring high-potential founders across India secure sovereign funding without surrendering promoter equity.",
-    vision: cmsAbout.story?.vision || "To be India's most trusted executive startup advisory firm, recognized for research-driven DPR structuring, ethical transparency, and pan-India incubator alignment.",
+    mission: cmsAbout.story?.mission || "To empower startups and enterprises with strategic guidance, expert solutions, and the right resources to turn business opportunities into measurable progress.",
+    vision: cmsAbout.story?.vision || "To become a trusted business advisory partner, helping entrepreneurs and enterprises build, grow, and scale sustainable businesses through innovation and strategic excellence.",
     headquarters: "312, 3rd Floor, Mansarovar Plaza, Madhyam Marg, Mansarovar, Jaipur, Rajasthan 302020",
     features: cmsAbout.story?.features || [
       "55+ Central and State Government Scheme Frameworks Navigated",

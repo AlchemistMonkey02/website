@@ -7,9 +7,23 @@ export async function generateMetadata() {
   return await getPageMetadata("services");
 }
 
-export default async function ServicesPage() {
-  const cmsServices = getAllServices();
-  const cmsCategories = getAllServiceCategories();
+interface ServicesPageProps {
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+export default async function ServicesPage({ searchParams }: ServicesPageProps) {
+  const resolvedParams = searchParams ? await searchParams : {};
+  const initialCategory = typeof resolvedParams.category === "string" ? resolvedParams.category : undefined;
+
+  const allCmsServices = getAllServices();
+  const cmsServices = allCmsServices.filter(
+    (s: any) =>
+      (s.category === "schemes" || (typeof s.id === "number" && s.id <= 13)) &&
+      !String(s.title || "").toLowerCase().includes("registration")
+  );
+  const cmsCategories = getAllServiceCategories().filter(
+    (c: any) => c.slug === "schemes"
+  );
   const pageContent = getPageContent("services", {
     hero: {
       badge: "Comprehensive Scheme & Advisory Catalog",
@@ -45,10 +59,11 @@ export default async function ServicesPage() {
   return (
     <main className="flex min-h-screen flex-col bg-white">
       <JsonLd data={servicesSchema} />
-      <Services 
-        data={cmsServices.length > 0 ? cmsServices : null} 
+      <Services
+        data={cmsServices.length > 0 ? cmsServices : null}
         categories={cmsCategories}
         pageContent={pageContent}
+        initialCategory={initialCategory}
       />
     </main>
   );

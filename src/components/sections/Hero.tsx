@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -48,6 +48,51 @@ export const Hero = ({ data }: HeroProps) => {
   const defaultVideoId = "t29Hp22H7B0";
   const embedUrl = `https://www.youtube-nocookie.com/embed/${defaultVideoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
 
+  // Typewriter dynamic headline rotation matching VenturesNodes core offerings
+  const typewriterWords = [
+    "Startup Advisory",
+    "Sovereign Grants",
+    "Non-Dilutive Capital",
+    "Corporate Advisory",
+    "Bank-Grade DPR Hub",
+    "ROC & Tax Compliances",
+    "AI & Digital Solutions",
+  ];
+
+  const [wordIndex, setWordIndex] = useState(0);
+  const [displayText, setDisplayText] = useState(typewriterWords[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = typewriterWords[wordIndex];
+    let timer: NodeJS.Timeout;
+
+    if (!isDeleting) {
+      if (displayText.length < currentWord.length) {
+        timer = setTimeout(() => {
+          setDisplayText(currentWord.slice(0, displayText.length + 1));
+        }, 75);
+      } else {
+        // Word is finished typing, pause for 2.2 seconds
+        timer = setTimeout(() => {
+          setIsDeleting(true);
+        }, 2200);
+      }
+    } else {
+      if (displayText.length > 0) {
+        timer = setTimeout(() => {
+          setDisplayText(currentWord.slice(0, displayText.length - 1));
+        }, 40);
+      } else {
+        // Word is completely deleted, advance to next word
+        setIsDeleting(false);
+        setWordIndex((prev) => (prev + 1) % typewriterWords.length);
+      }
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, wordIndex]);
+
   return (
     <>
       {/* 
@@ -79,19 +124,24 @@ export const Hero = ({ data }: HeroProps) => {
                 We Are <span className="underline decoration-white/40 decoration-4 underline-offset-8">Institutional</span>
               </h1>
 
-              {/* Line 2: Establish 2020 + Startup Advisory */}
+              {/* Line 2: Establish 2026 + Dynamic Typewriter Bold Heading */}
               <div className="flex items-baseline gap-3 sm:gap-5 mt-1.5 sm:mt-2.5">
                 <div className="flex flex-col text-left shrink-0">
                   <span className="text-[10px] sm:text-xs text-white/70 font-mono tracking-widest uppercase font-semibold">
                     Establish
                   </span>
                   <span className="text-base sm:text-xl lg:text-2xl font-black text-white font-heading tracking-tight leading-tight">
-                    2020
+                    2026
                   </span>
                 </div>
 
-                <span className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[66px] font-black font-heading tracking-tight text-white leading-none whitespace-normal sm:whitespace-nowrap">
-                  Startup Advisory
+                <span className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[66px] font-black font-heading tracking-tight text-white leading-none whitespace-normal sm:whitespace-nowrap inline-flex items-baseline min-h-[1.15em]">
+                  <span>{displayText}</span>
+                  <motion.span
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                    className="inline-block w-[3px] sm:w-[4px] lg:w-[5px] h-[0.75em] bg-white ml-1.5 sm:ml-2 align-baseline rounded-full shadow-[0_0_12px_rgba(255,255,255,0.85)] shrink-0"
+                  />
                 </span>
               </div>
             </motion.div>

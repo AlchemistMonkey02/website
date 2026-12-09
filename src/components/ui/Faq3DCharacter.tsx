@@ -12,7 +12,6 @@ export const Faq3DCharacter = ({
   className = "",
   maxWidth = "w-full max-w-[440px]"
 }: Faq3DCharacterProps) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
   // Interactive 3D Perspective Tilt on Mouse Move
@@ -23,9 +22,9 @@ export const Faq3DCharacter = ({
   const smoothMouseX = useSpring(mouseX, springConfig);
   const smoothMouseY = useSpring(mouseY, springConfig);
 
-  // Subtle realistic 3D perspective rotation (max +/- 6 degrees)
-  const rotateX = useTransform(smoothMouseY, [-0.5, 0.5], [6, -6]);
-  const rotateY = useTransform(smoothMouseX, [-0.5, 0.5], [-8, 8]);
+  // Subtle realistic 3D perspective rotation (max +/- 5 degrees)
+  const rotateX = useTransform(smoothMouseY, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(smoothMouseX, [-0.5, 0.5], [-6, 6]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -54,32 +53,16 @@ export const Faq3DCharacter = ({
       }}
       className={`relative w-full flex flex-col items-center justify-center select-none ${className}`}
     >
-      {/* 3D Animated Character Video (Man in green sweater with glasses thinking, head tilting, chin tapping, breathing, specular sheen) */}
-      <div className={`relative w-full ${maxWidth} aspect-square mx-auto flex items-center justify-center overflow-hidden rounded-2xl bg-white shadow-xl shadow-[#0E173C]/10 border border-[#0E173C]/10`}>
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          disableRemotePlayback
-          controls={false}
-          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-          onEnded={() => {
-            if (videoRef.current) {
-              videoRef.current.currentTime = 0;
-              videoRef.current.play().catch(() => {});
-            }
-          }}
-          poster="/faq-man-question.png"
-          className="w-full h-full object-cover pointer-events-none"
-        >
-          <source src="/faq-man-question.mp4" type="video/mp4" />
-        </video>
+      {/* Modern FAQ Illustration Card */}
+      <div className={`relative w-full ${maxWidth} aspect-[4/3] sm:aspect-square mx-auto flex items-center justify-center overflow-hidden rounded-3xl bg-white shadow-xl shadow-[#0E173C]/10 border border-[#0E173C]/10 p-6 sm:p-8 group hover:shadow-2xl hover:border-[#0E173C]/20 transition-all duration-300`}>
+        <img
+          src="/faq-illustration.png?v=20261117_faq"
+          alt="Frequently Asked Questions - VenturesNodes"
+          className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-500 group-hover:scale-105"
+        />
       </div>
     </motion.div>
   );
 };
+
 

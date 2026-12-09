@@ -42,6 +42,7 @@ interface ServiceItem {
 }
 
 interface ServicesProps {
+  initialCategory?: string;
   data?: Array<{
     title: string;
     description?: string;
@@ -113,7 +114,7 @@ export const STARTUP_TYPE_OPTIONS = [
   { value: "ngo", label: "Section 8 / NGO / Trust" }
 ];
 
-export const Services = ({ data, categories: customCategories, pageContent }: ServicesProps) => {
+export const Services = ({ data, categories: customCategories, pageContent, initialCategory = "all" }: ServicesProps) => {
   const defaultServices: ServiceItem[] = [
     // Flagship Central Grant Schemes
     {
@@ -575,6 +576,7 @@ export const Services = ({ data, categories: customCategories, pageContent }: Se
 
   // Dynamic filter state
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory || "all");
   const [selectedIndustry, setSelectedIndustry] = useState("all");
   const [selectedState, setSelectedState] = useState("all");
   const [selectedStage, setSelectedStage] = useState("all");
@@ -583,6 +585,13 @@ export const Services = ({ data, categories: customCategories, pageContent }: Se
   // Comprehensive multi-facet filtering logic
   const filteredServices = useMemo(() => {
     return displayServices.filter((service) => {
+      // 0. Category Filter (e.g. schemes, ai, it, marketing, legal)
+      if (selectedCategory && selectedCategory !== "all") {
+        if (service.category && service.category.toLowerCase() !== selectedCategory.toLowerCase()) {
+          return false;
+        }
+      }
+
       // 1. Search Query (Title, Description, Subtitle, Pricing, Category)
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
@@ -625,10 +634,11 @@ export const Services = ({ data, categories: customCategories, pageContent }: Se
 
       return true;
     });
-  }, [displayServices, searchQuery, selectedIndustry, selectedState, selectedStage, selectedStartupType]);
+  }, [displayServices, searchQuery, selectedCategory, selectedIndustry, selectedState, selectedStage, selectedStartupType]);
 
   const hasActiveFilters = Boolean(
     searchQuery.trim() || 
+    (selectedCategory && selectedCategory !== "all") ||
     selectedIndustry !== "all" || 
     selectedState !== "all" || 
     selectedStage !== "all" || 
@@ -637,6 +647,7 @@ export const Services = ({ data, categories: customCategories, pageContent }: Se
 
   const handleResetFilters = () => {
     setSearchQuery("");
+    setSelectedCategory("all");
     setSelectedIndustry("all");
     setSelectedState("all");
     setSelectedStage("all");
@@ -684,10 +695,10 @@ export const Services = ({ data, categories: customCategories, pageContent }: Se
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E173C]/5 border border-[#0E173C]/10 text-[#0E173C] text-xs font-bold uppercase tracking-wider font-heading mb-1.5">
                   <Filter className="w-3.5 h-3.5 text-[#0E173C]" />
-                  <span>Targeted Scheme &amp; Advisory Navigator</span>
+                  <span>Government Scheme Navigator</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#0E173C] tracking-tight">
-                  Find the Best Matching Program for Your Business
+                  Find the Best Matching Government Scheme
                 </h3>
               </div>
 
@@ -707,7 +718,7 @@ export const Services = ({ data, categories: customCategories, pageContent }: Se
               <Search className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-[#0E173C] w-5 h-5 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Search by scheme name, subsidy, service (e.g. Seed Fund, PMEGP, 35% subsidy, GST, AI Voice Bot)..."
+                placeholder="Search by scheme name, grant, or subsidy (e.g. Seed Fund, PMEGP, RKVY, CGTMSE, 35% subsidy)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-12 sm:pl-13 pr-12 py-3.5 sm:py-4 rounded-2xl border border-slate-200 bg-white shadow-xs focus:outline-none focus:border-[#0E173C] focus:ring-4 focus:ring-[#0E173C]/10 text-sm sm:text-base font-body text-[#0E173C] transition-all placeholder:text-slate-400"
@@ -924,7 +935,7 @@ export const Services = ({ data, categories: customCategories, pageContent }: Se
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredServices.map((service, index) => {
               const IconComponent = (LucideIcons as any)[service.icon || "Award"] || LucideIcons.Zap;
-              const serviceHref = service.slug ? `/services/${service.slug}` : "/services";
+              const serviceHref = service.slug ? `/funding/${service.slug}` : "/funding";
 
               return (
                 <motion.div

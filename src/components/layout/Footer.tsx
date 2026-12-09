@@ -24,33 +24,33 @@ interface FooterProps {
 }
 
 const SERVICES_LINKS = [
-  { name: "Registration", href: "/services?category=legal" },
-  { name: "Finance & Funding", href: "/services?category=schemes" },
-  { name: "Certifications", href: "/services/zed-certification" },
-  { name: "Branding", href: "/services?category=marketing" },
-  { name: "Operations", href: "/services?category=it" },
-  { name: "Legal & CA", href: "/services?category=legal" },
-  { name: "MSME Benefits", href: "/services/udyam-registration" },
-  { name: "IPO & Valuation", href: "/services/valuation" }
+  { name: "Registration", href: "/startup-registration" },
+  { name: "Finance & Funding", href: "/funding" },
+  { name: "Certifications", href: "/knowledge-base/business-certifications" },
+  { name: "Branding", href: "/ecommerce-marketplaces/brand-registry-trademark-filing" },
+  { name: "Operations", href: "/it-ai-solutions/erp-crm-software-solutions" },
+  { name: "Legal & CA", href: "/direct-taxation" },
+  { name: "MSME Benefits", href: "/knowledge-base/msme-benefits" },
+  { name: "IPO & Valuation", href: "/knowledge-base/angel-tax-valuation-advisory" }
 ];
 
 const POPULAR_SCHEMES_LINKS = [
-  { name: "PMEGP", href: "/services/pmegp-scheme" },
-  { name: "Mudra Loan", href: "/services/pmmy-scheme" },
-  { name: "CGTMSE", href: "/services/cgtmse-scheme" },
-  { name: "Startup India", href: "/services/startup-india" },
-  { name: "Stand-Up India", href: "/services?category=schemes" },
-  { name: "CLCSS / ZED", href: "/services/zed-certification" },
-  { name: "NIDHI Schemes", href: "/services/seed-fund" }
+  { name: "PMEGP", href: "/funding/pmegp-scheme" },
+  { name: "Mudra Loan", href: "/funding/pmmy-scheme" },
+  { name: "CGTMSE", href: "/funding/cgtmse-scheme" },
+  { name: "Startup India", href: "/startup-registration/startup-india-registration" },
+  { name: "Stand-Up India", href: "/funding" },
+  { name: "CLCSS / ZED", href: "/funding/zed-certification" },
+  { name: "NIDHI Schemes", href: "/funding/seed-fund" }
 ];
 
 const COMPANY_LINKS = [
   { name: "About", href: "/about" },
   { name: "Why Choose Us", href: "/why-choose-us" },
   { name: "Success Stories", href: "/projects" },
-  { name: "VenturesNodes Insights", href: "/blog" },
+  { name: "VenturesNodes Insights", href: "/knowledge-base" },
   { name: "Blogs", href: "/blog" },
-  { name: "Business Suchna", href: "/services" },
+  { name: "Business Suchna", href: "/knowledge-base" },
   { name: "Careers", href: "/contact" },
   { name: "Contact", href: "/contact" },
   { name: "Case Studies", href: "/projects" }
