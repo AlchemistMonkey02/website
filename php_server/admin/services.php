@@ -92,81 +92,119 @@ $services = $stmt->fetchAll();
     </form>
 </div>
 
-<!-- Services Table -->
-<div class="card" style="padding: 0; overflow: hidden;">
-    <div class="table-responsive">
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th style="width: 50px;">Image</th>
-                    <th>Service Title</th>
-                    <th>Slug / Route</th>
-                    <th>Category</th>
-                    <th>Badge / Subtitle</th>
-                    <th>Status</th>
-                    <th style="text-align: right;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (empty($services)): ?>
-                    <tr>
-                        <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
-                            No services found matching your criteria.
-                        </td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($services as $srv): ?>
-                        <tr>
-                            <td>
-                                <?php if (!empty($srv['image'])): ?>
-                                    <img src="<?php echo htmlspecialchars($srv['image']); ?>" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;" alt="">
-                                <?php else: ?>
-                                    <div style="width: 40px; height: 40px; border-radius: 8px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 16px;">💼</div>
-                                <?php endif; ?>
-                            </td>
-                            <td>
-                                <strong style="color: var(--secondary); font-size: 14px;"><?php echo htmlspecialchars($srv['title']); ?></strong>
-                                <?php if (!empty($srv['description'])): ?>
-                                    <div style="font-size: 12px; color: var(--text-muted); max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                        <?php echo htmlspecialchars($srv['description']); ?>
-                                    </div>
-                                <?php endif; ?>
-                            </td>
-                            <td>
-                                <a href="../services/<?php echo urlencode($srv['slug']); ?>/" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 12.5px; font-weight: 600;">
-                                    /services/<?php echo htmlspecialchars($srv['slug']); ?>/ ↗
-                                </a>
-                            </td>
-                            <td>
-                                <span class="badge badge-gray"><?php echo htmlspecialchars($category_map[$srv['category']] ?? ucfirst($srv['category'])); ?></span>
-                            </td>
-                            <td>
-                                <?php if (!empty($srv['subtitle'])): ?>
-                                    <span class="badge badge-blue"><?php echo htmlspecialchars($srv['subtitle']); ?></span>
-                                <?php else: ?>
-                                    <span style="color: var(--text-muted); font-size: 12px;">—</span>
-                                <?php endif; ?>
-                            </td>
-                            <td>
-                                <a href="services.php?toggle=<?php echo $srv['id']; ?>" style="text-decoration: none;">
-                                    <?php if ($srv['is_active'] == 1): ?>
-                                        <span class="badge badge-green">Active</span>
-                                    <?php else: ?>
-                                        <span class="badge badge-gray">Draft</span>
-                                    <?php endif; ?>
-                                </a>
-                            </td>
-                            <td style="text-align: right; white-space: nowrap;">
-                                <a href="service-edit.php?id=<?php echo $srv['id']; ?>" class="btn btn-sm btn-secondary" style="margin-right: 6px;">Edit</a>
-                                <a href="services.php?delete=<?php echo $srv['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this service?');">Delete</a>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
+<!-- Services Hierarchy by Main Category -->
+<?php
+$grouped_services = [];
+foreach ($services as $srv) {
+    $cslug = $srv['category'] ?: 'uncategorized';
+    $grouped_services[$cslug][] = $srv;
+}
+$cat_by_slug = [];
+$ordered_slugs = [];
+foreach ($all_categories as $c) {
+    $cat_by_slug[$c['slug']] = $c;
+    if (empty($category) || $category === $c['slug']) {
+        $ordered_slugs[] = $c['slug'];
+    }
+}
+foreach (array_keys($grouped_services) as $gs) {
+    if (!in_array($gs, $ordered_slugs, true)) {
+        $ordered_slugs[] = $gs;
+    }
+}
+?>
+
+<?php if (empty($ordered_slugs)): ?>
+    <div class="card" style="text-align: center; padding: 40px; color: var(--text-muted);">
+        No services found matching your criteria.
     </div>
-</div>
+<?php else: ?>
+    <?php foreach ($ordered_slugs as $cslug):
+        $cat_services = $grouped_services[$cslug] ?? [];
+        $cat_info = $cat_by_slug[$cslug] ?? null;
+        $cat_title = $cat_info ? $cat_info['name'] : ucfirst(str_replace('-', ' ', $cslug));
+    ?>
+        <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 24px;">
+            <div style="padding: 16px 22px; background: #f8fafc; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <div style="font-weight: 800; font-size: 16px; color: #0E173C; display: flex; align-items: center; gap: 10px;">
+                        <span><?php echo htmlspecialchars($cat_title); ?></span>
+                        <span class="badge badge-blue"><?php echo count($cat_services); ?> services</span>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                        Category slug: <code><?php echo htmlspecialchars($cslug); ?></code>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <?php if ($cat_info): ?>
+                        <a href="categories.php?edit=<?php echo $cat_info['id']; ?>" class="btn btn-sm btn-secondary">Edit Category</a>
+                    <?php endif; ?>
+                    <a href="service-edit.php?cat=<?php echo urlencode($cslug); ?>" class="btn btn-sm btn-primary">+ Add Service</a>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">Image</th>
+                            <th>Service Title</th>
+                            <th>Slug / Route</th>
+                            <th>Badge / Subtitle</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($cat_services as $srv): ?>
+                            <tr>
+                                <td>
+                                    <?php if (!empty($srv['image'])): ?>
+                                        <img src="<?php echo htmlspecialchars($srv['image']); ?>" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;" alt="">
+                                    <?php else: ?>
+                                        <div style="width: 40px; height: 40px; border-radius: 8px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 16px;">💼</div>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <strong style="color: var(--secondary); font-size: 14px;"><?php echo htmlspecialchars($srv['title']); ?></strong>
+                                    <?php if (!empty($srv['description'])): ?>
+                                        <div style="font-size: 12px; color: var(--text-muted); max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                            <?php echo htmlspecialchars($srv['description']); ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <a href="../services/<?php echo urlencode($srv['slug']); ?>/" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 12.5px; font-weight: 600;">
+                                        /services/<?php echo htmlspecialchars($srv['slug']); ?>/ ↗
+                                    </a>
+                                </td>
+                                <td>
+                                    <?php if (!empty($srv['subtitle'])): ?>
+                                        <span class="badge badge-blue"><?php echo htmlspecialchars($srv['subtitle']); ?></span>
+                                    <?php else: ?>
+                                        <span style="color: var(--text-muted); font-size: 12px;">—</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <a href="services.php?toggle=<?php echo $srv['id']; ?>" style="text-decoration: none;">
+                                        <?php if ($srv['is_active'] == 1): ?>
+                                            <span class="badge badge-green">Active</span>
+                                        <?php else: ?>
+                                            <span class="badge badge-gray">Draft</span>
+                                        <?php endif; ?>
+                                    </a>
+                                </td>
+                                <td style="text-align: right; white-space: nowrap;">
+                                    <a href="service-edit.php?id=<?php echo $srv['id']; ?>" class="btn btn-sm btn-secondary" style="margin-right: 6px;">Edit</a>
+                                    <a href="services.php?delete=<?php echo $srv['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this service?');">Delete</a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    <?php endforeach; ?>
+<?php endif; ?>
 
 <?php require_once __DIR__ . '/footer.php'; ?>
 

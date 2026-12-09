@@ -23,6 +23,9 @@ interface AboutExecutiveStoryProps {
     headquarters?: string;
     mainImage?: string;
     buttonText?: string;
+    pillarsBadge?: string;
+    pillarsTitle?: string;
+    pillars?: Array<{ title: string; description: string }>;
     features?: string[];
   };
 }
@@ -134,63 +137,54 @@ export const AboutExecutiveStory = ({ data }: AboutExecutiveStoryProps) => {
         <div className="pt-12 border-t border-slate-200/80">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-[#0E173C] font-heading">
-              Our Advisory Architecture
+              {data?.pillarsBadge || "Our Advisory Architecture"}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0E173C] font-heading mt-2">
-              The 4 Pillars of VenturesNodes Advisory Excellence
+              {data?.pillarsTitle || "The 4 Pillars of VenturesNodes Advisory Excellence"}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#0E173C]/40 hover:shadow-md transition">
-              <div className="w-12 h-12 rounded-xl bg-[#0E173C] flex items-center justify-center text-white mb-4">
-                <FileCheck2 className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="font-bold text-[#0E173C] font-heading text-lg mb-2">
-                1. DPR Financial Modeling
-              </h3>
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-body">
-                We engineer bank-grade Detailed Project Reports with unit economics, sensitivity models, and milestone budgeting aligned to ministry scoring rubrics.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#0E173C]/40 hover:shadow-md transition">
-              <div className="w-12 h-12 rounded-xl bg-[#0E173C] flex items-center justify-center text-white mb-4">
-                <ShieldCheck className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="font-bold text-[#0E173C] font-heading text-lg mb-2">
-                2. Statutory Governance
-              </h3>
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-body">
-                From DPIIT recognition and Section 80-IAC tax holiday certification to MSME Udyam and trademark rebates, we insulate your business from compliance risks.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#0E173C]/40 hover:shadow-md transition">
-              <div className="w-12 h-12 rounded-xl bg-[#0E173C] flex items-center justify-center text-white mb-4">
-                <Building2 className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="font-bold text-[#0E173C] font-heading text-lg mb-2">
-                3. Incubator Network Routing
-              </h3>
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-body">
-                We strategically route applications to active central/state incubation centers with disbursed capital pools, bypassing dormant queues.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#0E173C]/40 hover:shadow-md transition">
-              <div className="w-12 h-12 rounded-xl bg-[#0E173C] flex items-center justify-center text-white mb-4">
-                <TrendingUp className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="font-bold text-[#0E173C] font-heading text-lg mb-2">
-                4. Post-Sanction Compliance
-              </h3>
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-body">
-                We stay with you post-sanction, assisting with CA-certified Utilization Certificates (UC), milestone dockets, and subsequent tranche disbursements.
-              </p>
-            </div>
-
+            {(Array.isArray(data?.pillars) && data.pillars.length > 0
+              ? data.pillars
+              : [
+                  {
+                    title: "1. DPR Financial Modeling",
+                    description:
+                      "We engineer bank-grade Detailed Project Reports with unit economics, sensitivity models, and milestone budgeting aligned to ministry scoring rubrics.",
+                  },
+                  {
+                    title: "2. Statutory Governance",
+                    description:
+                      "From DPIIT recognition and Section 80-IAC tax holiday certification to MSME Udyam and trademark rebates, we insulate your business from compliance risks.",
+                  },
+                  {
+                    title: "3. Incubator Network Routing",
+                    description:
+                      "We strategically route applications to active central/state incubation centers with disbursed capital pools, bypassing dormant queues.",
+                  },
+                  {
+                    title: "4. Post-Sanction Compliance",
+                    description:
+                      "We stay with you post-sanction, assisting with CA-certified Utilization Certificates (UC), milestone dockets, and subsequent tranche disbursements.",
+                  },
+                ]
+            ).map((pillar: { title: string; description: string }, idx: number) => {
+              const IconComp = [FileCheck2, ShieldCheck, Building2, TrendingUp][idx % 4];
+              return (
+                <div key={idx} className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#0E173C]/40 hover:shadow-md transition">
+                  <div className="w-12 h-12 rounded-xl bg-[#0E173C] flex items-center justify-center text-white mb-4">
+                    <IconComp className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="font-bold text-[#0E173C] font-heading text-lg mb-2">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-body">
+                    {pillar.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 

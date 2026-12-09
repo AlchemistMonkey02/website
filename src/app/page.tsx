@@ -147,25 +147,25 @@ export default async function Home() {
       <Hero data={cmsData} />
 
       {/* 03. Trusted By / Client Logos: Client logos, partnerships, certifications & credibility indicators */}
-      <TrustedBy />
+      <TrustedBy data={cmsData?.trustedBy} />
 
       {/* 04. About VenturesNodes: Who we are, what we do, our mission and business approach */}
       <Incubation data={data.about} />
 
       {/* 05. Our Services: Business consultancy, AI solutions, automation, digital transformation & tech services */}
-      <ServicePaths services={data.services} />
+      <ServicePaths services={data.services} data={cmsData?.servicePaths} />
 
       {/* 07. Industries We Serve: Manufacturing, retail, healthcare, education, startups, SMEs */}
-      <IndustriesWeServe />
+      <IndustriesWeServe data={cmsData?.industries} />
 
       {/* Latest Schemes & Opportunities: 3D Animated Cascade & Sovereign Grant Pipeline */}
-      <LatestSchemesOpportunities />
+      <LatestSchemesOpportunities data={cmsData?.latestSchemes} />
 
       {/* 08. Our Approach / How We Work: Discover → Strategize → Develop → Implement → Optimize */}
-      <OurApproach />
+      <OurApproach data={cmsData?.ourApproach} />
 
       {/* 11. Testimonials: Client feedback, reviews and success stories */}
-      <GoogleReviews />
+      <GoogleReviews data={cmsData?.testimonials} />
 
       {/* 12. Latest Insights / Blogs: Business guides, AI trends, technology insights and industry updates */}
       <Blog data={data.blogs} />

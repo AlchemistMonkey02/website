@@ -29,6 +29,21 @@ interface NavbarProps {
     slug?: string;
     name?: string;
   }> | null;
+  navbarConfig?: {
+    topBar?: { enabled?: boolean; ctaText?: string };
+    navItems?: Array<{
+      id?: string;
+      name: string;
+      href: string;
+      type?: string;
+      hasDropdown?: boolean;
+      enabled?: boolean;
+      customItems?: Array<{ name: string; href: string }>;
+    }>;
+    knowledgeBaseDropdownItems?: Array<{ name: string; href: string }>;
+    servicesMegaMenu?: typeof servicesMegaMenu;
+    licensesMegaMenu?: typeof licensesMegaMenu;
+  } | null;
 }
 
 // -------------------------------------------------------------
@@ -218,7 +233,7 @@ const knowledgeBaseDropdownItems = [
   { name: "Founder Insights & Articles", href: "/knowledge-base/founder-insights-articles" },
 ];
 
-export const Navbar = ({ settings }: NavbarProps) => {
+export const Navbar = ({ settings, navbarConfig }: NavbarProps) => {
   const address = settings?.address || "312, 3rd Floor, Mansarovar Plaza, Madhyam Marg, Mansarovar, Jaipur, Rajasthan, 302020";
   const phone = settings?.phone || "+91 70231 49122";
   const email = settings?.email || "Contact@venturesnodes.com";
@@ -264,52 +279,63 @@ export const Navbar = ({ settings }: NavbarProps) => {
     });
   };
 
-  // Nav items: RERA, REGULATORY, UTILITIES, and CAREER are fully removed per request
-  const navItems = [
-    { name: "HOME", href: "/", type: "link" },
-    { name: "ABOUT US", href: "/about", type: "link" },
-    { name: "SERVICES", href: "/funding", type: "mega-services", hasDropdown: true },
-    { name: "STARTUP REGISTRATION", href: "/startup-registration", type: "link" },
-    { name: "FUNDING", href: "/funding", type: "link" },
-    { name: "LICENSES", href: "/licenses", type: "mega-licenses", hasDropdown: true },
-    { name: "KNOWLEDGE BASE", href: "/knowledge-base", type: "dropdown-knowledge", hasDropdown: true },
-    { name: "BLOGS", href: "/blog", type: "link" },
-    { name: "CONTACT US", href: "/contact", type: "link" },
+  const defaultNavItems = [
+    { name: "HOME", href: "/", type: "link", enabled: true },
+    { name: "ABOUT US", href: "/about", type: "link", enabled: true },
+    { name: "FAQS", href: "/faq", type: "link", enabled: true },
+    { name: "SERVICES", href: "/funding", type: "mega-services", hasDropdown: true, enabled: true },
+    { name: "STARTUP REGISTRATION", href: "/startup-registration", type: "link", enabled: true },
+    { name: "FUNDING", href: "/funding", type: "link", enabled: true },
+    { name: "LICENSES", href: "/licenses", type: "mega-licenses", hasDropdown: true, enabled: true },
+    { name: "KNOWLEDGE BASE", href: "/knowledge-base", type: "dropdown-knowledge", hasDropdown: true, enabled: true },
+    { name: "BLOGS", href: "/blog", type: "link", enabled: true },
+    { name: "CONTACT US", href: "/contact", type: "link", enabled: true },
   ];
+
+  const navItems = (navbarConfig?.navItems || defaultNavItems).filter(
+    (item) => item.enabled !== false
+  );
+  const kbItems = navbarConfig?.knowledgeBaseDropdownItems || knowledgeBaseDropdownItems;
+  const activeServicesMenu = navbarConfig?.servicesMegaMenu || servicesMegaMenu;
+  const activeLicensesMenu = navbarConfig?.licensesMegaMenu || licensesMegaMenu;
+  const showTopBar = navbarConfig?.topBar?.enabled !== false;
+  const topBarCtaText = navbarConfig?.topBar?.ctaText || "Consult an Expert";
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full font-heading">
       {/* Top Utility Bar (VenturesNodes Navy Theme) */}
-      <div className={cn(
-        "hidden lg:block bg-[#0E173C] text-white transition-all duration-300 border-b border-white/10",
-        isScrolled ? "h-0 py-0 opacity-0 overflow-hidden" : "py-2.5 opacity-100"
-      )}>
-        <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 xl:px-8 flex items-center justify-between text-[11.5px] font-medium tracking-wide">
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-1.5 text-white/80">
-              <MapPin className="w-3.5 h-3.5 text-white/90 shrink-0" />
-              <span>{address}</span>
+      {showTopBar && (
+        <div className={cn(
+          "hidden lg:block bg-[#0E173C] text-white transition-all duration-300 border-b border-white/10",
+          isScrolled ? "h-0 py-0 opacity-0 overflow-hidden" : "py-2.5 opacity-100"
+        )}>
+          <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 xl:px-8 flex items-center justify-between text-[11.5px] font-medium tracking-wide">
+            <div className="flex items-center gap-6">
+              <div className="flex items-center gap-1.5 text-white/80">
+                <MapPin className="w-3.5 h-3.5 text-white/90 shrink-0" />
+                <span>{address}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-7">
+              <a href={`tel:${phone}`} className="flex items-center gap-1.5 text-white/80 hover:text-white transition-colors">
+                <Phone className="w-3.5 h-3.5 text-white/90 shrink-0" />
+                <span>{phone}</span>
+              </a>
+              <a href={`mailto:${email}`} className="flex items-center gap-1.5 text-white/80 hover:text-white transition-colors border-l border-white/15 pl-6">
+                <Mail className="w-3.5 h-3.5 text-white/90 shrink-0" />
+                <span>{email}</span>
+              </a>
+              <button
+                onClick={() => openServiceApplyModal({ serviceTitle: "Executive Consultation", category: "Advisory Consultation" })}
+                className="ml-2 inline-flex items-center gap-1.5 bg-white text-[#0E173C] hover:bg-slate-100 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded shadow-sm transition-all cursor-pointer"
+              >
+                <span>{topBarCtaText}</span>
+                <ArrowRight className="w-3 h-3 text-[#0E173C]" />
+              </button>
             </div>
           </div>
-          <div className="flex items-center gap-7">
-            <a href={`tel:${phone}`} className="flex items-center gap-1.5 text-white/80 hover:text-white transition-colors">
-              <Phone className="w-3.5 h-3.5 text-white/90 shrink-0" />
-              <span>{phone}</span>
-            </a>
-            <a href={`mailto:${email}`} className="flex items-center gap-1.5 text-white/80 hover:text-white transition-colors border-l border-white/15 pl-6">
-              <Mail className="w-3.5 h-3.5 text-white/90 shrink-0" />
-              <span>{email}</span>
-            </a>
-            <button
-              onClick={() => openServiceApplyModal({ serviceTitle: "Executive Consultation", category: "Advisory Consultation" })}
-              className="ml-2 inline-flex items-center gap-1.5 bg-white text-[#0E173C] hover:bg-slate-100 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded shadow-sm transition-all cursor-pointer"
-            >
-              <span>Consult an Expert</span>
-              <ArrowRight className="w-3 h-3 text-[#0E173C]" />
-            </button>
-          </div>
         </div>
-      </div>
+      )}
 
       {/* Main Navigation Bar (Navy & Pure White Theme) */}
       <div className={cn(
@@ -390,11 +416,11 @@ export const Navbar = ({ settings }: NavbarProps) => {
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-[12.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C] hover:underline block"
                               >
-                                {servicesMegaMenu.col1.title}
+                                {activeServicesMenu.col1.title}
                               </Link>
                             </div>
                             <ul className="flex flex-col space-y-1.5">
-                              {servicesMegaMenu.col1.items.map((subItem) => {
+                              {activeServicesMenu.col1.items.map((subItem) => {
                                 const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                                 return (
                                   <li key={subItem}>
@@ -420,11 +446,11 @@ export const Navbar = ({ settings }: NavbarProps) => {
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-[12.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C] hover:underline block"
                               >
-                                {servicesMegaMenu.col2.group1.title}
+                                {activeServicesMenu.col2.group1.title}
                               </Link>
                             </div>
                             <ul className="flex flex-col space-y-1.5 mb-6">
-                              {servicesMegaMenu.col2.group1.items.map((subItem) => {
+                              {activeServicesMenu.col2.group1.items.map((subItem) => {
                                 const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                                 return (
                                   <li key={subItem}>
@@ -447,11 +473,11 @@ export const Navbar = ({ settings }: NavbarProps) => {
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-[12.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C] hover:underline block"
                               >
-                                {servicesMegaMenu.col2.group2.title}
+                                {activeServicesMenu.col2.group2.title}
                               </Link>
                             </div>
                             <ul className="flex flex-col space-y-1.5">
-                              {servicesMegaMenu.col2.group2.items.map((subItem) => {
+                              {activeServicesMenu.col2.group2.items.map((subItem) => {
                                 const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                                 return (
                                   <li key={subItem}>
@@ -477,11 +503,11 @@ export const Navbar = ({ settings }: NavbarProps) => {
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-[12.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C] hover:underline block"
                               >
-                                {servicesMegaMenu.col3.group1.title}
+                                {activeServicesMenu.col3.group1.title}
                               </Link>
                             </div>
                             <ul className="flex flex-col space-y-1.5 mb-6">
-                              {servicesMegaMenu.col3.group1.items.map((subItem) => {
+                              {activeServicesMenu.col3.group1.items.map((subItem) => {
                                 const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                                 return (
                                   <li key={subItem}>
@@ -504,11 +530,11 @@ export const Navbar = ({ settings }: NavbarProps) => {
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-[12.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C] hover:underline block"
                               >
-                                {servicesMegaMenu.col3.group2.title}
+                                {activeServicesMenu.col3.group2.title}
                               </Link>
                             </div>
                             <ul className="flex flex-col space-y-1.5">
-                              {servicesMegaMenu.col3.group2.items.map((subItem) => {
+                              {activeServicesMenu.col3.group2.items.map((subItem) => {
                                 const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                                 return (
                                   <li key={subItem}>
@@ -534,11 +560,11 @@ export const Navbar = ({ settings }: NavbarProps) => {
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-[12.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C] hover:underline block"
                               >
-                                {servicesMegaMenu.col4.group1.title}
+                                {activeServicesMenu.col4.group1.title}
                               </Link>
                             </div>
                             <ul className="flex flex-col space-y-1.5 mb-6">
-                              {servicesMegaMenu.col4.group1.items.map((subItem) => {
+                              {activeServicesMenu.col4.group1.items.map((subItem) => {
                                 const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                                 return (
                                   <li key={subItem}>
@@ -561,11 +587,11 @@ export const Navbar = ({ settings }: NavbarProps) => {
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-[12.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C] hover:underline block"
                               >
-                                {servicesMegaMenu.col4.group2.title}
+                                {activeServicesMenu.col4.group2.title}
                               </Link>
                             </div>
                             <ul className="flex flex-col space-y-1.5 mb-6">
-                              {servicesMegaMenu.col4.group2.items.map((subItem) => {
+                              {activeServicesMenu.col4.group2.items.map((subItem) => {
                                 const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                                 return (
                                   <li key={subItem}>
@@ -584,11 +610,11 @@ export const Navbar = ({ settings }: NavbarProps) => {
                             {/* Govt. Schemes & Grants */}
                             <div className="border-b-2 border-[#0E173C]/20 pb-2 mb-3">
                               <h3 className="text-[12.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C]">
-                                {servicesMegaMenu.col4.group3.title}
+                                {activeServicesMenu.col4.group3.title}
                               </h3>
                             </div>
                             <ul className="flex flex-col space-y-1.5">
-                              {servicesMegaMenu.col4.group3.items.map((subItem) => (
+                              {activeServicesMenu.col4.group3.items.map((subItem) => (
                                 <li key={subItem}>
                                   <button
                                     onClick={() => handleServiceClick(subItem, "Govt. Schemes & Grants")}
@@ -632,7 +658,7 @@ export const Navbar = ({ settings }: NavbarProps) => {
                           
                           {/* Column 1 */}
                           <ul className="flex flex-col space-y-2">
-                            {licensesMegaMenu.col1.map((license) => {
+                            {activeLicensesMenu.col1.map((license) => {
                               const slug = license.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                               return (
                                 <li key={license}>
@@ -650,7 +676,7 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                           {/* Column 2 */}
                           <ul className="flex flex-col space-y-2">
-                            {licensesMegaMenu.col2.map((license) => {
+                            {activeLicensesMenu.col2.map((license) => {
                               const slug = license.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                               return (
                                 <li key={license}>
@@ -668,7 +694,7 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                           {/* Column 3 */}
                           <ul className="flex flex-col space-y-2">
-                            {licensesMegaMenu.col3.map((license) => {
+                            {activeLicensesMenu.col3.map((license) => {
                               const slug = license.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                               return (
                                 <li key={license}>
@@ -845,10 +871,10 @@ export const Navbar = ({ settings }: NavbarProps) => {
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="font-bold text-[#0E173C] uppercase mb-1.5 block hover:underline"
                               >
-                                {servicesMegaMenu.col1.title}
+                                {activeServicesMenu.col1.title}
                               </Link>
                               <div className="space-y-1 pl-2">
-                                {servicesMegaMenu.col1.items.map((sub) => {
+                                {activeServicesMenu.col1.items.map((sub) => {
                                   const slug = sub.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
                                   return (
                                     <Link
@@ -866,9 +892,9 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                             {/* Direct Taxation */}
                             <div>
-                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{servicesMegaMenu.col2.group1.title}</p>
+                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{activeServicesMenu.col2.group1.title}</p>
                               <div className="space-y-1 pl-2">
-                                {servicesMegaMenu.col2.group1.items.map((sub) => (
+                                {activeServicesMenu.col2.group1.items.map((sub) => (
                                   <button
                                     key={sub}
                                     onClick={() => handleServiceClick(sub, "Direct Taxation")}
@@ -882,9 +908,9 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                             {/* Goods & Service Tax */}
                             <div>
-                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{servicesMegaMenu.col2.group2.title}</p>
+                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{activeServicesMenu.col2.group2.title}</p>
                               <div className="space-y-1 pl-2">
-                                {servicesMegaMenu.col2.group2.items.map((sub) => (
+                                {activeServicesMenu.col2.group2.items.map((sub) => (
                                   <button
                                     key={sub}
                                     onClick={() => handleServiceClick(sub, "Goods & Service Tax")}
@@ -898,9 +924,9 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                             {/* ROC Compliances */}
                             <div>
-                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{servicesMegaMenu.col3.group1.title}</p>
+                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{activeServicesMenu.col3.group1.title}</p>
                               <div className="space-y-1 pl-2">
-                                {servicesMegaMenu.col3.group1.items.map((sub) => (
+                                {activeServicesMenu.col3.group1.items.map((sub) => (
                                   <button
                                     key={sub}
                                     onClick={() => handleServiceClick(sub, "ROC Compliances")}
@@ -914,9 +940,9 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                             {/* E-Commerce & Marketplaces */}
                             <div>
-                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{servicesMegaMenu.col3.group2.title}</p>
+                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{activeServicesMenu.col3.group2.title}</p>
                               <div className="space-y-1 pl-2">
-                                {servicesMegaMenu.col3.group2.items.map((sub) => (
+                                {activeServicesMenu.col3.group2.items.map((sub) => (
                                   <button
                                     key={sub}
                                     onClick={() => handleServiceClick(sub, "E-Commerce & Marketplaces")}
@@ -930,9 +956,9 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                             {/* Audit & Assurance */}
                             <div>
-                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{servicesMegaMenu.col4.group1.title}</p>
+                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{activeServicesMenu.col4.group1.title}</p>
                               <div className="space-y-1 pl-2">
-                                {servicesMegaMenu.col4.group1.items.map((sub) => (
+                                {activeServicesMenu.col4.group1.items.map((sub) => (
                                   <button
                                     key={sub}
                                     onClick={() => handleServiceClick(sub, "Audit & Assurance")}
@@ -946,9 +972,9 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                             {/* IT & AI Solutions */}
                             <div>
-                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{servicesMegaMenu.col4.group2.title}</p>
+                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{activeServicesMenu.col4.group2.title}</p>
                               <div className="space-y-1 pl-2">
-                                {servicesMegaMenu.col4.group2.items.map((sub) => (
+                                {activeServicesMenu.col4.group2.items.map((sub) => (
                                   <button
                                     key={sub}
                                     onClick={() => handleServiceClick(sub, "IT & AI Solutions")}
@@ -962,9 +988,9 @@ export const Navbar = ({ settings }: NavbarProps) => {
 
                             {/* Govt. Schemes & Grants */}
                             <div>
-                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{servicesMegaMenu.col4.group3.title}</p>
+                              <p className="font-bold text-[#0E173C] uppercase mb-1.5">{activeServicesMenu.col4.group3.title}</p>
                               <div className="space-y-1 pl-2">
-                                {servicesMegaMenu.col4.group3.items.map((sub) => (
+                                {activeServicesMenu.col4.group3.items.map((sub) => (
                                   <button
                                     key={sub}
                                     onClick={() => handleServiceClick(sub, "Govt. Schemes & Grants")}
@@ -988,7 +1014,7 @@ export const Navbar = ({ settings }: NavbarProps) => {
                         {/* LICENSES MOBILE */}
                         {item.type === "mega-licenses" && (
                           <div className="space-y-1 text-xs pl-1 max-h-60 overflow-y-auto">
-                            {[...licensesMegaMenu.col1, ...licensesMegaMenu.col2, ...licensesMegaMenu.col3].map((license) => (
+                            {[...activeLicensesMenu.col1, ...activeLicensesMenu.col2, ...activeLicensesMenu.col3].map((license) => (
                               <button
                                 key={license}
                                 onClick={() => handleServiceClick(license, "Licenses")}

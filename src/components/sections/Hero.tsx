@@ -8,7 +8,9 @@ import {
   X, 
   ArrowRight, 
   Maximize2,
-  RotateCcw
+  RotateCcw,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 import { openServiceApplyModal } from "@/components/sections/ServiceApplyModal";
 
@@ -16,6 +18,12 @@ interface HeroProps {
   data?: {
     hero?: {
       badge?: string;
+      headlinePrefix?: string;
+      headlineHighlight?: string;
+      establishLabel?: string;
+      establishYear?: string;
+      typewriterWords?: string[];
+      heroStats?: Array<{ value: string; suffix?: string; label: string }>;
       title?: string;
       description?: string;
       primaryBtnText?: string;
@@ -23,7 +31,9 @@ interface HeroProps {
       secondaryBtnText?: string;
       secondaryBtnLink?: string;
       image?: string;
+      carouselImages?: string[];
       videoUrl?: string;
+      videoId?: string;
     };
   };
 }
@@ -44,20 +54,62 @@ export const Hero = ({ data }: HeroProps) => {
     });
   };
 
-  // Official Startup India & Seed Fund Scheme demo video (DPIIT / Govt of India accredited scheme)
-  const defaultVideoId = "t29Hp22H7B0";
+  // Official Startup India & Seed Fund Scheme demo video (supports uploaded MP4/WebM or YouTube)
+  const defaultVideoId = data?.hero?.videoId || "t29Hp22H7B0";
+  const uploadedVideoUrl = data?.hero?.videoUrl?.trim() || "";
+  const isUploadedVideo =
+    uploadedVideoUrl.length > 0 &&
+    (uploadedVideoUrl.startsWith("/") ||
+      /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(uploadedVideoUrl));
   const embedUrl = `https://www.youtube-nocookie.com/embed/${defaultVideoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
 
+  const carouselImages =
+    data?.hero?.carouselImages && data.hero.carouselImages.length > 0
+      ? data.hero.carouselImages
+      : [
+          data?.hero?.image || "/hero-showcase.jpg",
+          "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop",
+        ];
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    if (isPlayingInline || isModalOpen || carouselImages.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [isPlayingInline, isModalOpen, carouselImages.length]);
+
+  const headlinePrefix = data?.hero?.headlinePrefix || "We Are";
+  const headlineHighlight = data?.hero?.headlineHighlight || "Institutional";
+  const establishLabel = data?.hero?.establishLabel || "Establish";
+  const establishYear = data?.hero?.establishYear || "2026";
+  const heroStats = data?.hero?.heroStats && data.hero.heroStats.length > 0
+    ? data.hero.heroStats
+    : [
+        { value: "1-on-1", suffix: "", label: "Dedicated Advisory" },
+        { value: "190", suffix: "+", label: "Incubator Hubs" },
+        { value: "100", suffix: "%", label: "Equity Retained" },
+      ];
+
   // Typewriter dynamic headline rotation matching VenturesNodes core offerings
-  const typewriterWords = [
-    "Startup Advisory",
-    "Sovereign Grants",
-    "Non-Dilutive Capital",
-    "Corporate Advisory",
-    "Bank-Grade DPR Hub",
-    "ROC & Tax Compliances",
-    "AI & Digital Solutions",
-  ];
+  const typewriterWords =
+    data?.hero?.typewriterWords && data.hero.typewriterWords.length > 0
+      ? data.hero.typewriterWords
+      : [
+          "Startup Advisory",
+          "Sovereign Grants",
+          "Non-Dilutive Capital",
+          "Corporate Advisory",
+          "Bank-Grade DPR Hub",
+          "ROC & Tax Compliances",
+          "AI & Digital Solutions",
+        ];
 
   const [wordIndex, setWordIndex] = useState(0);
   const [displayText, setDisplayText] = useState(typewriterWords[0]);
@@ -121,17 +173,17 @@ export const Hero = ({ data }: HeroProps) => {
             >
               {/* Line 1: We Are Institutional */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[66px] font-black font-heading tracking-tight text-white leading-[1.08] whitespace-normal sm:whitespace-nowrap">
-                We Are <span className="underline decoration-white/40 decoration-4 underline-offset-8">Institutional</span>
+                {headlinePrefix} <span className="underline decoration-white/40 decoration-4 underline-offset-8">{headlineHighlight}</span>
               </h1>
 
               {/* Line 2: Establish 2026 + Dynamic Typewriter Bold Heading */}
               <div className="flex items-baseline gap-3 sm:gap-5 mt-1.5 sm:mt-2.5">
                 <div className="flex flex-col text-left shrink-0">
                   <span className="text-[10px] sm:text-xs text-white/70 font-mono tracking-widest uppercase font-semibold">
-                    Establish
+                    {establishLabel}
                   </span>
                   <span className="text-base sm:text-xl lg:text-2xl font-black text-white font-heading tracking-tight leading-tight">
-                    2026
+                    {establishYear}
                   </span>
                 </div>
 
@@ -160,38 +212,22 @@ export const Hero = ({ data }: HeroProps) => {
 
               {/* 3 Horizontal Credibility Indicators */}
               <div className="flex items-center gap-6 sm:gap-8 lg:gap-10 pt-4 border-t border-white/15">
-                <div>
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white font-heading tracking-tight flex items-baseline gap-0.5">
-                    <span>1-on-1</span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-white/70 font-medium mt-1">
-                    Dedicated Advisory
-                  </div>
-                </div>
-
-                <div className="w-px h-10 bg-white/20" />
-
-                <div>
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white font-heading tracking-tight flex items-baseline gap-0.5">
-                    <span>190</span>
-                    <span className="text-white font-bold text-xl sm:text-2xl">+</span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-white/70 font-medium mt-1">
-                    Incubator Hubs
-                  </div>
-                </div>
-
-                <div className="w-px h-10 bg-white/20" />
-
-                <div>
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white font-heading tracking-tight flex items-baseline gap-0.5">
-                    <span>100</span>
-                    <span className="text-white font-bold text-xl sm:text-2xl">%</span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-white/70 font-medium mt-1">
-                    Equity Retained
-                  </div>
-                </div>
+                {heroStats.map((stat, sIdx) => (
+                  <React.Fragment key={stat.label}>
+                    {sIdx > 0 && <div className="w-px h-10 bg-white/20" />}
+                    <div>
+                      <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white font-heading tracking-tight flex items-baseline gap-0.5">
+                        <span>{stat.value}</span>
+                        {stat.suffix && (
+                          <span className="text-white font-bold text-xl sm:text-2xl">{stat.suffix}</span>
+                        )}
+                      </div>
+                      <div className="text-[11px] sm:text-xs text-white/70 font-medium mt-1">
+                        {stat.label}
+                      </div>
+                    </div>
+                  </React.Fragment>
+                ))}
               </div>
             </motion.div>
 
@@ -209,13 +245,23 @@ export const Hero = ({ data }: HeroProps) => {
             {/* State A: Inline Video Player is Active */}
             {isPlayingInline ? (
               <div className="relative w-full h-full bg-black">
-                <iframe
-                  className="w-full h-full"
-                  src={embedUrl}
-                  title="Startup India Official Seed Fund Scheme & Advisory Briefing"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                {isUploadedVideo ? (
+                  <video
+                    src={uploadedVideoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <iframe
+                    className="w-full h-full"
+                    src={embedUrl}
+                    title="Startup India Official Seed Fund Scheme & Advisory Briefing"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                )}
 
                 {/* Floating Top Controls over active video */}
                 <div className="absolute top-4 right-4 z-30 flex items-center gap-2">
@@ -243,15 +289,56 @@ export const Hero = ({ data }: HeroProps) => {
                 className="relative w-full h-full cursor-pointer"
                 onClick={() => setIsPlayingInline(true)}
               >
-                {/* Background High-Resolution Photographic Image */}
-                <Image
-                  src="/hero-showcase.jpg"
+                {/* Background High-Resolution Carousel Images */}
+                <img
+                  src={carouselImages[currentSlide]}
                   alt="VenturesNodes Executive Startup Advisory Team Collaborating"
-                  fill
-                  priority
-                  className="object-cover object-center group-hover:scale-[1.025] transition-transform duration-700 ease-out"
-                  sizes="(max-width: 1440px) 100vw, 1400px"
+                  className="w-full h-full object-cover object-center transition-all duration-700"
                 />
+
+                {/* Carousel Controls (Prev / Next & Dots) */}
+                {carouselImages.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous slide"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
+                      }}
+                      className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-black/40 hover:bg-[#0E173C] text-white flex items-center justify-center backdrop-blur-sm border border-white/20 transition-all cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next slide"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+                      }}
+                      className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-black/40 hover:bg-[#0E173C] text-white flex items-center justify-center backdrop-blur-sm border border-white/20 transition-all cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/15"
+                    >
+                      {carouselImages.map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          aria-label={`Go to slide ${idx + 1}`}
+                          onClick={() => setCurrentSlide(idx)}
+                          className={`h-2 rounded-full transition-all cursor-pointer ${
+                            currentSlide === idx ? "w-6 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
 
                 {/* Cinematic Vignette Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E173C]/80 via-black/25 to-black/30 pointer-events-none group-hover:opacity-90 transition-opacity duration-300" />

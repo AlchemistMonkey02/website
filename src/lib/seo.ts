@@ -20,19 +20,30 @@ export async function getPageMetadata(slug: string): Promise<Metadata> {
     description = "Discover why Indian founders choose VenturesNodes over traditional brokers: bank-grade DPR structuring, zero promoter equity dilution, 190+ incubator alignment, and 100% NDA.";
   }
 
-  if (slug === "home") {
-    try {
-      const filePath = path.join(process.cwd(), "content", "pages", "home.json");
+  let robots = "index, follow";
+  let ogImage = "/logo.png";
+  let geoRegion = "IN-RJ";
+  let geoPlacename = "Jaipur, Rajasthan, India";
+  let geoPosition = "26.8549;75.7652";
+
+  try {
+    const filePath = path.join(process.cwd(), "content", "pages", `${slug}.json`);
+    if (fs.existsSync(filePath)) {
       const fileContents = fs.readFileSync(filePath, "utf8");
       const data = JSON.parse(fileContents);
-      
-      if (data.metaTitle) title = data.metaTitle;
-      if (data.metaDescription) description = data.metaDescription;
-      if (data.keywords) keywords = data.keywords;
-      if (data.canonicalUrl) canonical = data.canonicalUrl;
-    } catch (e) {
-      console.error("Error reading home.json", e);
+
+      if (data.seo?.title || data.metaTitle) title = data.seo?.title || data.metaTitle;
+      if (data.seo?.description || data.metaDescription) description = data.seo?.description || data.metaDescription;
+      if (data.seo?.keywords || data.keywords) keywords = data.seo?.keywords || data.keywords;
+      if (data.seo?.canonicalUrl || data.canonicalUrl) canonical = data.seo?.canonicalUrl || data.canonicalUrl;
+      if (data.seo?.robots) robots = data.seo.robots;
+      if (data.seo?.ogImage) ogImage = data.seo.ogImage;
+      if (data.seo?.geoRegion) geoRegion = data.seo.geoRegion;
+      if (data.seo?.geoPlacename) geoPlacename = data.seo.geoPlacename;
+      if (data.seo?.geoPosition) geoPosition = data.seo.geoPosition;
     }
+  } catch (e) {
+    console.error(`Error reading ${slug}.json for SEO`, e);
   }
 
   return {
@@ -40,7 +51,13 @@ export async function getPageMetadata(slug: string): Promise<Metadata> {
     description,
     keywords,
     alternates: { canonical },
-    robots: "index, follow",
+    robots,
+    other: {
+      "geo.region": geoRegion,
+      "geo.placename": geoPlacename,
+      "geo.position": geoPosition,
+      ICBM: geoPosition.replace(";", ", "),
+    },
     openGraph: {
       title,
       description,

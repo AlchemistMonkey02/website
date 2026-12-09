@@ -77,7 +77,7 @@ $faqs = $db->query("SELECT * FROM faqs ORDER BY display_order ASC, id ASC")->fet
                                 <td><?php echo $f['display_order']; ?></td>
                                 <td>
                                     <strong style="color: var(--secondary); font-size: 13.5px;"><?php echo htmlspecialchars($f['question']); ?></strong>
-                                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;"><?php echo htmlspecialchars(mb_strimwidth($f['answer'], 0, 110, '...')); ?></div>
+                                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;"><?php echo htmlspecialchars(strlen($f['answer']) > 110 ? substr($f['answer'], 0, 107) . '...' : $f['answer']); ?></div>
                                 </td>
                                 <td><span class="badge badge-gray"><?php echo htmlspecialchars($f['category']); ?></span></td>
                                 <td style="text-align: right; white-space: nowrap;">
@@ -110,8 +110,22 @@ $faqs = $db->query("SELECT * FROM faqs ORDER BY display_order ASC, id ASC")->fet
             <?php endif; ?>
 
             <div class="form-group">
-                <label class="form-label">Category</label>
-                <input type="text" name="category" value="<?php echo htmlspecialchars($edit_faq['category'] ?? 'General'); ?>" placeholder="E.g. Government Schemes, Incorporation, Agri-Tech, Compliance">
+                <label class="form-label">Category (from Service Categories)</label>
+                <?php
+                $faq_cat_current = $edit_faq['category'] ?? 'General';
+                $svc_cats = $db->query("SELECT name FROM service_categories ORDER BY display_order ASC, name ASC")->fetchAll(PDO::FETCH_COLUMN);
+                ?>
+                <select name="category">
+                    <option value="General" <?php echo $faq_cat_current === 'General' ? 'selected' : ''; ?>>General</option>
+                    <?php foreach ($svc_cats as $sc_name): ?>
+                        <option value="<?php echo htmlspecialchars($sc_name); ?>" <?php echo $faq_cat_current === $sc_name ? 'selected' : ''; ?>>
+                            <?php echo htmlspecialchars($sc_name); ?>
+                        </option>
+                    <?php endforeach; ?>
+                    <?php if ($faq_cat_current !== 'General' && !in_array($faq_cat_current, $svc_cats, true)): ?>
+                        <option value="<?php echo htmlspecialchars($faq_cat_current); ?>" selected><?php echo htmlspecialchars($faq_cat_current); ?></option>
+                    <?php endif; ?>
+                </select>
             </div>
 
             <div class="form-group">

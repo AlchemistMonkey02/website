@@ -45,7 +45,7 @@ import { StickyContact } from "@/components/ui/StickyContact";
 import { StartupModal } from "@/components/ui/StartupModal";
 import { ServiceApplyModal } from "@/components/sections/ServiceApplyModal";
 import { ServiceKnowMoreModal } from "@/components/sections/ServiceKnowMoreModal";
-import { getSiteSettings, getAllServiceCategories } from "@/lib/cms";
+import { getSiteSettings, getAllServiceCategories, getNavbarConfig, getFooterConfig } from "@/lib/cms";
 
 export default async function RootLayout({
   children,
@@ -54,6 +54,8 @@ export default async function RootLayout({
 }>) {
   const settings = getSiteSettings();
   const categories = getAllServiceCategories();
+  const navbarConfig = getNavbarConfig();
+  const footerConfig = getFooterConfig();
 
   return (
     <html
@@ -64,9 +66,9 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col font-body">
         <CustomCursor />
 
-        <Navbar settings={settings} categories={categories} />
+        <Navbar settings={settings} categories={categories} navbarConfig={navbarConfig} />
         {children}
-        <Footer settings={settings} />
+        <Footer settings={settings} footerConfig={footerConfig} />
         <StickyContact settings={settings} />
         <StartupModal settings={settings} />
         <ServiceApplyModal />

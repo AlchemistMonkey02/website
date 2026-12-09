@@ -63,8 +63,14 @@ $s = get_all_site_settings($db);
                 <input type="text" name="logo_text_highlight" value="<?php echo htmlspecialchars($s['logo_text_highlight'] ?? 'Nodes'); ?>">
                 <div class="form-hint">Shown in accent blue/cyan (e.g. "Nodes")</div>
             </div>
-            <?php echo render_image_picker('logo_image', 'Primary Header Logo Image', $s['logo_image'] ?? '/logo.png', ['hint' => 'Upload brand logo from computer or choose from library', 'aspect' => 'square']); ?>
-            <?php echo render_image_picker('favicon_image', 'Browser Favicon Image', $s['favicon_image'] ?? '/icon.jpg', ['hint' => 'Upload favicon icon from computer or choose from library', 'aspect' => 'square']); ?>
+            <div class="form-group">
+                <label class="form-label">Primary Header Logo Image URL</label>
+                <input type="text" name="logo_image" value="<?php echo htmlspecialchars($s['logo_image'] ?? '/logo.png'); ?>" placeholder="/logo.png">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Browser Favicon Image URL</label>
+                <input type="text" name="favicon_image" value="<?php echo htmlspecialchars($s['favicon_image'] ?? '/icon.jpg'); ?>" placeholder="/icon.jpg">
+            </div>
         </div>
     </div>
 

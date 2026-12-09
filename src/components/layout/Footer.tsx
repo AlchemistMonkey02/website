@@ -21,6 +21,11 @@ interface FooterProps {
     social_facebook?: string;
     social_youtube?: string;
   } | null;
+  footerConfig?: {
+    servicesLinks?: Array<{ name: string; href: string }>;
+    popularSchemesLinks?: Array<{ name: string; href: string }>;
+    companyLinks?: Array<{ name: string; href: string }>;
+  } | null;
 }
 
 const SERVICES_LINKS = [
@@ -56,7 +61,10 @@ const COMPANY_LINKS = [
   { name: "Case Studies", href: "/projects" }
 ];
 
-export const Footer = ({ settings }: FooterProps) => {
+export const Footer = ({ settings, footerConfig }: FooterProps) => {
+  const servicesLinks = footerConfig?.servicesLinks && footerConfig.servicesLinks.length > 0 ? footerConfig.servicesLinks : SERVICES_LINKS;
+  const popularSchemesLinks = footerConfig?.popularSchemesLinks && footerConfig.popularSchemesLinks.length > 0 ? footerConfig.popularSchemesLinks : POPULAR_SCHEMES_LINKS;
+  const companyLinks = footerConfig?.companyLinks && footerConfig.companyLinks.length > 0 ? footerConfig.companyLinks : COMPANY_LINKS;
   const address = settings?.address || "312, 3rd Floor, Mansarovar Plaza, Madhyam Marg, Mansarovar, Jaipur, Rajasthan, 302020";
   const phone = settings?.phone || "+91 70231 49122";
   const email = settings?.email || "Contact@venturesnodes.com";
@@ -200,7 +208,7 @@ export const Footer = ({ settings }: FooterProps) => {
               Our Services
             </h3>
             <ul className="flex flex-col gap-2.5 text-white/80 text-sm font-body">
-              {SERVICES_LINKS.map((link, idx) => (
+              {servicesLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link href={link.href} className="hover:text-white hover:translate-x-0.5 transition-all inline-block">
                     {link.name}
@@ -216,7 +224,7 @@ export const Footer = ({ settings }: FooterProps) => {
               Popular Schemes
             </h3>
             <ul className="flex flex-col gap-2.5 text-white/80 text-sm font-body">
-              {POPULAR_SCHEMES_LINKS.map((link, idx) => (
+              {popularSchemesLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link href={link.href} className="hover:text-white hover:translate-x-0.5 transition-all inline-block">
                     {link.name}
@@ -241,7 +249,7 @@ export const Footer = ({ settings }: FooterProps) => {
               Company
             </h3>
             <ul className="flex flex-col gap-2.5 text-white/80 text-sm font-body">
-              {COMPANY_LINKS.map((link, idx) => (
+              {companyLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link href={link.href} className="hover:text-white hover:translate-x-0.5 transition-all inline-block">
                     {link.name}

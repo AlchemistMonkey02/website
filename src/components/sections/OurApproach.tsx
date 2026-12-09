@@ -13,8 +13,26 @@ import {
 } from "lucide-react";
 import { openServiceApplyModal } from "@/components/sections/ServiceApplyModal";
 
-export const OurApproach = () => {
-  const steps = [
+const APPROACH_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  search: Search,
+  compass: Compass,
+  code: Code2,
+  rocket: Rocket,
+  chart: BarChart3,
+};
+
+export const OurApproach = ({ data }: { data?: any } = {}) => {
+  const sectionBadge = data?.badge || "08 • Systematic 5-Phase Methodology";
+  const sectionTitle = data?.title || "Our Approach / How We Work";
+  const sectionDesc =
+    data?.description ||
+    "Discover → Strategize → Develop → Implement → Optimize. A battle-tested institutional pipeline ensuring zero margin for error.";
+  const ctaEyebrow = data?.ctaEyebrow || "Ready to begin Phase 01?";
+  const ctaTitle =
+    data?.ctaTitle || "Get an instant 36-point diagnostic audit for your venture.";
+  const ctaBtnText = data?.ctaBtnText || "Start With Discovery";
+
+  const defaultSteps = [
     {
       num: "01",
       title: "Discover",
@@ -57,6 +75,18 @@ export const OurApproach = () => {
     }
   ];
 
+  const steps =
+    Array.isArray(data?.steps) && data.steps.length > 0
+      ? data.steps.map((s: any, idx: number) => ({
+          num: s.num || String(idx + 1).padStart(2, "0"),
+          title: s.title || "",
+          tagline: s.tagline || "",
+          icon: APPROACH_ICONS[s.icon] || Search,
+          description: s.description || "",
+          points: Array.isArray(s.points) ? s.points : [],
+        }))
+      : defaultSteps;
+
   return (
     <section id="approach" className="py-20 md:py-28 bg-white relative overflow-hidden border-t border-slate-100">
       
@@ -69,27 +99,27 @@ export const OurApproach = () => {
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E173C]/5 border border-[#0E173C]/15 text-[#0E173C] text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
             <ShieldCheck className="w-4 h-4 text-[#0E173C]" />
-            <span>08 &bull; Systematic 5-Phase Methodology</span>
+            <span>{sectionBadge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-heading leading-[1.18] mb-4 text-[#0E173C]">
-            Our Approach / <span>How We Work</span>
+            {sectionTitle}
           </h2>
 
           <p className="text-slate-600 text-base md:text-lg leading-relaxed font-body max-w-2xl mx-auto">
-            Discover &rarr; Strategize &rarr; Develop &rarr; Implement &rarr; Optimize. A battle-tested institutional pipeline ensuring zero margin for error.
+            {sectionDesc}
           </p>
         </div>
 
         {/* 5-Step Process Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 xl:gap-5 relative">
           
-          {steps.map((step, idx) => {
+          {steps.map((step: any, idx: number) => {
             const IconComp = step.icon;
             return (
               <div 
                 key={idx}
-                className="relative bg-slate-50/80 hover:bg-[#0E173C]/5 p-6 rounded-3xl border border-slate-200/70 hover:border-[#0E173C]/30 transition-all duration-300 hover:shadow-lg flex flex-col justify-between group"
+                className="relative bg-white hover:bg-slate-50/80 p-5 xl:p-6 rounded-2xl border border-slate-200/80 border-t-4 border-t-[#0E173C] shadow-[0_6px_24px_rgba(14,23,60,0.04)] hover:shadow-[0_16px_40px_rgba(14,23,60,0.10)] transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   {/* Step Top Bar: Number + Icon */}
@@ -103,7 +133,7 @@ export const OurApproach = () => {
                   </div>
 
                   {/* Title & Tagline */}
-                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0E173C] mb-1">
+                  <div className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#0E173C]/70 mb-1.5 min-h-[30px] flex items-end">
                     {step.tagline}
                   </div>
                   <h3 className="text-xl font-extrabold font-heading text-[#0E173C] mb-3">
@@ -117,11 +147,11 @@ export const OurApproach = () => {
                 </div>
 
                 {/* Key Points */}
-                <div className="pt-4 border-t border-slate-200/70 space-y-1.5">
-                  {step.points.map((pt, pIdx) => (
-                    <div key={pIdx} className="flex items-center gap-1.5 text-[11.5px] font-medium text-slate-700">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0E173C] shrink-0" />
-                      <span className="truncate">{pt}</span>
+                <div className="pt-4 border-t border-slate-200/70 space-y-2">
+                  {step.points.map((pt: string, pIdx: number) => (
+                    <div key={pIdx} className="flex items-start gap-2 text-[11.5px] font-medium text-slate-700 leading-snug">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0E173C] shrink-0 mt-0.5" />
+                      <span>{pt}</span>
                     </div>
                   ))}
                 </div>
@@ -136,17 +166,17 @@ export const OurApproach = () => {
         <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#0E173C] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl border border-white/10">
           <div>
             <div className="text-xs font-mono uppercase tracking-widest text-white/80 font-bold mb-1">
-              Ready to begin Phase 01?
+              {ctaEyebrow}
             </div>
             <div className="text-lg sm:text-xl font-bold font-heading">
-              Get an instant 36-point diagnostic audit for your venture.
+              {ctaTitle}
             </div>
           </div>
           <button
             onClick={() => openServiceApplyModal({ serviceTitle: "Diagnostic Feasibility Audit", category: "Phase 01 Discovery" })}
             className="py-3 px-6 sm:px-8 rounded-full bg-white text-[#0E173C] font-bold text-xs sm:text-sm shadow-md whitespace-nowrap hover:bg-white/90 transition-all flex items-center gap-2 cursor-pointer shrink-0"
           >
-            <span>Start With Discovery</span>
+            <span>{ctaBtnText}</span>
             <ArrowRight className="w-4 h-4 text-[#0E173C]" />
           </button>
         </div>

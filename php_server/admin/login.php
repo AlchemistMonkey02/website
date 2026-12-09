@@ -13,39 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = trim($_POST['password'] ?? '');
 
     if (!empty($username) && !empty($password)) {
-        // 1. Master Passkey Override (admin / admin123)
-        // Guaranteed immediate login even if database is locked, read-only, or empty
-        if ($username === 'admin' && $password === 'admin123') {
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['admin_user_id'] = 1;
-            $_SESSION['admin_username'] = 'admin';
-            $_SESSION['admin_full_name'] = 'Super Administrator';
-            $_SESSION['admin_email'] = 'admin@venturesnodes.com';
-            $_SESSION['admin_role'] = 'super_admin';
-            $_SESSION['admin_permissions'] = ['all'];
-
-            // Attempt background self-healing in database
-            try {
-                $db = get_db_connection();
-                if ($db) {
-                    $new_hash = password_hash('admin123', PASSWORD_DEFAULT);
-                    $stmt = $db->prepare("SELECT id FROM admin_users WHERE LOWER(username) = 'admin'");
-                    $stmt->execute();
-                    $existing = $stmt->fetch();
-                    if ($existing) {
-                        $upd = $db->prepare("UPDATE admin_users SET password_hash = ?, status = 'active', role = 'super_admin', permissions = '[\"all\"]' WHERE id = ?");
-                        $upd->execute([$new_hash, $existing['id']]);
-                    } else {
-                        $ins = $db->prepare("INSERT INTO admin_users (username, password_hash, email, full_name, role, permissions, status) VALUES (?, ?, ?, ?, ?, ?, ?)");
-                        $ins->execute(['admin', $new_hash, 'admin@venturesnodes.com', 'Super Administrator', 'super_admin', json_encode(['all']), 'active']);
-                    }
-                }
-            } catch (Exception $e) {}
-
-            session_write_close();
-            header("Location: index.php");
-            exit;
-        }
 
         // 2. Standard Database User Verification
         try {
@@ -69,8 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 $upd = $db->prepare("UPDATE admin_users SET password_hash = ? WHERE id = ?");
                                 $upd->execute([$new_hash, $user['id']]);
                             } catch (Exception $e) {}
-                        } elseif ($username === 'admin' && $password === 'admin123') {
-                            $is_match = true;
                         }
 
                         if ($is_match) {
@@ -293,9 +258,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit" class="btn-submit">Sign In to Dashboard &rarr;</button>
         </form>
 
-        <div class="hint">
-            Default credentials: <code>admin</code> / <code>admin123</code>
-        </div>
     </div>
 
 </body>

@@ -48,6 +48,22 @@ export function getPageContent(slug: string, fallback: any = {}) {
   return getCmsJson(`pages/${slug}.json`, fallback);
 }
 
+export function getNavbarConfig() {
+  return getCmsJson('navbar.json', null);
+}
+
+export function getFooterConfig() {
+  return getCmsJson('footer.json', null);
+}
+
+export function getAllCategoryPages() {
+  return getCmsJson('service_categories_pages.json', null);
+}
+
+export function getStartupRegistrations() {
+  return getCmsJson('startup_registrations.json', null);
+}
+
 export function getAllServices() {
   return getCmsJson('services.json', []);
 }

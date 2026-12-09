@@ -90,7 +90,10 @@ export const ServiceApplyModal = () => {
       message: formData.message,
       serviceTitle: serviceData.serviceTitle,
       serviceSlug: serviceData.serviceSlug || "",
-      servicePricing: serviceData.pricing || ""
+      servicePricing: serviceData.pricing || "",
+      category: serviceData.category || "",
+      sourcePage: typeof window !== "undefined" ? window.location.pathname : "",
+      sourceUrl: typeof window !== "undefined" ? window.location.href : ""
     };
 
     try {

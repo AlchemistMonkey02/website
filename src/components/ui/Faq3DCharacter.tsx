@@ -55,10 +55,14 @@ export const Faq3DCharacter = ({
     >
       {/* Modern FAQ Illustration Card */}
       <div className={`relative w-full ${maxWidth} aspect-[4/3] sm:aspect-square mx-auto flex items-center justify-center overflow-hidden rounded-3xl bg-white shadow-xl shadow-[#0E173C]/10 border border-[#0E173C]/10 p-6 sm:p-8 group hover:shadow-2xl hover:border-[#0E173C]/20 transition-all duration-300`}>
-        <img
-          src="/faq-illustration.png?v=20261117_faq"
-          alt="Frequently Asked Questions - VenturesNodes"
-          className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-500 group-hover:scale-105"
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          src="/faq-man-question.mp4"
+          poster="/faq-3d-question-navy.png"
+          className="w-full h-full object-contain pointer-events-none select-none"
         />
       </div>
     </motion.div>

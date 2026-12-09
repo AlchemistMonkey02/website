@@ -8,6 +8,23 @@
     "secondaryBtnText": "Check Grant Eligibility",
     "secondaryBtnLink": "/eligibility"
   },
+  "trustedBy": {
+    "badge": "03 • Accredited Institutional Ecosystem & Credibility Indicators",
+    "partners": [
+      { "name": "Startup India", "type": "DPIIT Initiative", "icon": "sparkles" },
+      { "name": "DPIIT", "type": "Govt of India", "icon": "landmark" },
+      { "name": "Ministry of MSME", "type": "Enterprise Support", "icon": "building" },
+      { "name": "NITI Aayog", "type": "AIM Mission", "icon": "shield" },
+      { "name": "BIRAC", "type": "Biotech Grants", "icon": "award" },
+      { "name": "SIDBI", "type": "Institutional Credit", "icon": "layers" }
+    ],
+    "indicators": [
+      { "title": "ISO 9001:2015", "desc": "Certified Advisory Quality", "icon": "file" },
+      { "title": "190+ Incubators", "desc": "Pan-India Nodal Network", "icon": "globe" },
+      { "title": "100% Non-Dilutive", "desc": "Zero Equity Surrender", "icon": "check" },
+      { "title": "Bank-Grade DPRs", "desc": "Official Financial Engineering", "icon": "shield" }
+    ]
+  },
   "stats": [
     {
       "value": "1-on-1",

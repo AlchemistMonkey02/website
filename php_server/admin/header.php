@@ -418,23 +418,19 @@ $services_count = $db->query("SELECT COUNT(*) FROM services WHERE is_active = 1"
             </a>
             <?php endif; ?>
 
+            <a href="knowledge-base.php" class="nav-link <?php echo $current_page === 'knowledge-base.php' ? 'active' : ''; ?>">
+                <span>📚</span> Knowledge Base
+            </a>
+
             <?php if (has_permission('faqs')): ?>
             <a href="faqs.php" class="nav-link <?php echo $current_page === 'faqs.php' ? 'active' : ''; ?>">
                 <span>❓</span> FAQs
             </a>
             <?php endif; ?>
 
-            <?php if (has_permission('pricing')): ?>
-            <a href="pricing.php" class="nav-link <?php echo $current_page === 'pricing.php' ? 'active' : ''; ?>">
-                <span>🏷️</span> Pricing Plans
+            <a href="navbar-footer.php" class="nav-link <?php echo $current_page === 'navbar-footer.php' ? 'active' : ''; ?>">
+                <span>🧭</span> Navbar &amp; Footer
             </a>
-            <?php endif; ?>
-
-            <?php if (has_permission('team')): ?>
-            <a href="team.php" class="nav-link <?php echo in_array($current_page, ['team.php', 'team-edit.php']) ? 'active' : ''; ?>">
-                <span>👥</span> Team Directory
-            </a>
-            <?php endif; ?>
 
             <?php if (has_permission('legal')): ?>
             <a href="legal.php" class="nav-link <?php echo $current_page === 'legal.php' ? 'active' : ''; ?>">

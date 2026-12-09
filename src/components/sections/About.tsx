@@ -15,6 +15,8 @@ interface AboutProps {
     phone?: string;
     ctaText?: string;
     secondaryCtaText?: string;
+    secondaryCtaLink?: string;
+    images?: string[];
   } | null;
 }
 
@@ -33,6 +35,14 @@ export const About = ({ data }: AboutProps) => {
   const phone = data?.phone || "+91 98765-43210";
   const ctaText = data?.ctaText || "Make An Appointment";
   const secondaryCtaText = data?.secondaryCtaText || "View Our Services";
+  const images =
+    data?.images && data.images.length >= 3
+      ? data.images
+      : [
+          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800",
+          "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800",
+          "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200",
+        ];
 
   return (
     <section className="py-20 md:py-28 bg-white relative overflow-hidden border-y border-slate-100" id="about">
@@ -62,7 +72,7 @@ export const About = ({ data }: AboutProps) => {
                 {/* Photo 1: Consultant with laptop and coffee */}
                 <div className="col-span-6 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border-[5px] border-white aspect-[4/4.8] relative bg-slate-100 group">
                   <Image
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800"
+                    src={images[0]}
                     alt="Senior Consultant at VenturesNodes"
                     fill
                     sizes="(max-width: 768px) 50vw, 300px"
@@ -73,7 +83,7 @@ export const About = ({ data }: AboutProps) => {
                 {/* Photo 2: Strategic Discussion & Collaboration */}
                 <div className="col-span-6 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border-[5px] border-white aspect-[4/4] relative bg-slate-100 group">
                   <Image
-                    src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800"
+                    src={images[1]}
                     alt="Strategic Advisory Team Collaboration"
                     fill
                     sizes="(max-width: 768px) 50vw, 300px"
@@ -86,7 +96,7 @@ export const About = ({ data }: AboutProps) => {
               {/* Bottom Row: Full Professional Team Seated Together */}
               <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border-[5px] border-white aspect-[16/9.5] bg-slate-100 group">
                 <Image
-                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=1200"
+                  src={images[2]}
                   alt="VenturesNodes Dedicated Advisory Team"
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"

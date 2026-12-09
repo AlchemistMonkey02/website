@@ -107,6 +107,20 @@ $total_services = (int)$db->query("SELECT COUNT(*) FROM services")->fetchColumn(
     </div>
 </div>
 
+<style>
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.stat-card { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 18px 22px; box-shadow: 0 2px 8px rgba(14,23,60,0.04); }
+.stat-number { font-size: 28px; font-weight: 800; color: #0E173C; line-height: 1.1; }
+.stat-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
+.form-grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 1100px) { .form-grid-2 { grid-template-columns: 1fr; } }
+.table-responsive { overflow-x: auto; }
+.table-responsive table { width: 100%; border-collapse: collapse; }
+.table-responsive th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); padding: 12px 14px; border-bottom: 1px solid var(--border-color); background: #f8fafc; text-align: left; white-space: nowrap; }
+.table-responsive td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); vertical-align: middle; font-size: 13px; }
+.table-responsive tr:hover td { background: #f8fafc; }
+</style>
+
 <div class="stats-grid" style="margin-bottom: 24px;">
     <div class="stat-card">
         <div class="stat-number"><?php echo count($categories); ?></div>

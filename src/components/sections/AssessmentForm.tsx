@@ -21,6 +21,9 @@ export const AssessmentForm = () => {
       phone: formData.get("phone"),
       companyStage: formData.get("companyStage"),
       goals: formData.getAll("goals"),
+      formType: "Assessment Form",
+      sourcePage: typeof window !== "undefined" ? window.location.pathname : "/assessment",
+      sourceUrl: typeof window !== "undefined" ? window.location.href : "",
     };
 
     try {

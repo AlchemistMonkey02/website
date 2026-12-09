@@ -3,7 +3,12 @@
 import React from "react";
 import { ShieldCheck, CheckCircle2, XCircle, Scale, Lock, HeartHandshake } from "lucide-react";
 
-export const AboutManifesto = () => {
+export const AboutManifesto = ({ data }: { data?: any } = {}) => {
+  const badge = data?.badge || "The Founder Advisory Manifesto";
+  const title = data?.title || "Our Uncompromising Ethical Standards";
+  const description =
+    data?.description ||
+    "In an industry frequently tainted by aggressive brokers, fake guarantee promises, and predatory cuts, VenturesNodes was founded on total institutional integrity.";
   return (
     <section className="py-20 md:py-28 bg-[#0E173C] text-white relative overflow-hidden">
       {/* Background Ambience */}
@@ -15,15 +20,15 @@ export const AboutManifesto = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
             <Scale className="w-3.5 h-3.5 text-white" />
-            <span>The Founder Advisory Manifesto</span>
+            <span>{badge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-heading leading-[1.15] mb-5">
-            Our Uncompromising Ethical Standards
+            {title}
           </h2>
 
           <p className="text-white/70 text-base md:text-lg leading-relaxed font-body">
-            In an industry frequently tainted by aggressive brokers, fake guarantee promises, and predatory cuts, VenturesNodes was founded on total institutional integrity.
+            {description}
           </p>
         </div>
 
@@ -45,22 +50,20 @@ export const AboutManifesto = () => {
             </div>
 
             <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-sm text-white/80 font-body">
-                <span className="text-white/60 font-bold shrink-0 mt-0.5">✕</span>
-                <span>We never make false &quot;100% Guaranteed Funding&quot; promises to extract advance token fees from ineligible ventures.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white/80 font-body">
-                <span className="text-white/60 font-bold shrink-0 mt-0.5">✕</span>
-                <span>We never copy-paste generic AI or internet templates that get flagged and permanently blacklisted by incubator screening desks.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white/80 font-body">
-                <span className="text-white/60 font-bold shrink-0 mt-0.5">✕</span>
-                <span>We never demand illegal 10%–20% cash cuts on disbursed government grant funds or pressure founders to dilute equity early.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white/80 font-body">
-                <span className="text-white/60 font-bold shrink-0 mt-0.5">✕</span>
-                <span>We never abandon founders after initial portal submission, leaving them stranded during milestone audits and Utilization Certificate filings.</span>
-              </li>
+              {(Array.isArray(data?.refuses) && data.refuses.length > 0
+                ? data.refuses
+                : [
+                    'We never make false "100% Guaranteed Funding" promises to extract advance token fees from ineligible ventures.',
+                    'We never copy-paste generic AI or internet templates that get flagged and permanently blacklisted by incubator screening desks.',
+                    'We never demand illegal 10%–20% cash cuts on disbursed government grant funds or pressure founders to dilute equity early.',
+                    'We never abandon founders after initial portal submission, leaving them stranded during milestone audits and Utilization Certificate filings.',
+                  ]
+              ).map((item: string, idx: number) => (
+                <li key={idx} className="flex items-start gap-3 text-sm text-white/80 font-body">
+                  <span className="text-white/60 font-bold shrink-0 mt-0.5">✕</span>
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -79,22 +82,20 @@ export const AboutManifesto = () => {
             </div>
 
             <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-sm text-white font-body">
-                <span className="text-white font-bold shrink-0 mt-0.5">✓</span>
-                <span>Rigorously honest 36-point pre-screening. If your company is not ready, we provide a concrete roadmap instead of false promises.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white font-body">
-                <span className="text-white font-bold shrink-0 mt-0.5">✓</span>
-                <span>Bespoke bank-grade Detailed Project Reports (DPR) with defensible financial models and unit economics reviewed by Chartered professionals.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white font-body">
-                <span className="text-white font-bold shrink-0 mt-0.5">✓</span>
-                <span>100% transparent, milestone-linked advisory invoicing. We prioritize sovereign non-dilutive capital to preserve your cap table.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white font-body">
-                <span className="text-white font-bold shrink-0 mt-0.5">✓</span>
-                <span>Full-lifecycle support including simulated ISMC mock jury pitches, CA-certified Utilization Certificates, and milestone tranche guidance.</span>
-              </li>
+              {(Array.isArray(data?.delivers) && data.delivers.length > 0
+                ? data.delivers
+                : [
+                    'Rigorously honest 36-point pre-screening. If your company is not ready, we provide a concrete roadmap instead of false promises.',
+                    'Bespoke bank-grade Detailed Project Reports (DPR) with defensible financial models and unit economics reviewed by Chartered professionals.',
+                    '100% transparent, milestone-linked advisory invoicing. We prioritize sovereign non-dilutive capital to preserve your cap table.',
+                    'Full-lifecycle support including simulated ISMC mock jury pitches, CA-certified Utilization Certificates, and milestone tranche guidance.',
+                  ]
+              ).map((item: string, idx: number) => (
+                <li key={idx} className="flex items-start gap-3 text-sm text-white font-body">
+                  <span className="text-white font-bold shrink-0 mt-0.5">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
 

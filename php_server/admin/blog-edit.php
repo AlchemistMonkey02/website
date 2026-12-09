@@ -94,7 +94,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="text" name="published_date" value="<?php echo htmlspecialchars($blog['published_date'] ?? date('Y-m-d')); ?>" placeholder="YYYY-MM-DD">
             </div>
 
-            <?php echo render_image_picker('cover_image', 'Article Cover Image', $blog['cover_image'] ?? 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=1200&auto=format&fit=crop', ['hint' => 'Upload image from computer or choose from media library', 'aspect' => 'video']); ?>
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Article Cover Image URL</label>
+                <input type="text" name="cover_image" value="<?php echo htmlspecialchars($blog['cover_image'] ?? 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=1200&auto=format&fit=crop'); ?>" placeholder="/images/blog-cover.jpg">
+            </div>
 
             <div class="form-group">
                 <label class="form-label">Author Name</label>

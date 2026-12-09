@@ -42,7 +42,10 @@ export default async function AboutPage() {
       "End-to-End Handholding from Pre-Screening to Tranche Disbursement",
       "Specialized Priority Routing for Tier-2, Tier-3 and Rural Innovators"
     ],
-    mainImage: cmsAbout.story?.mainImage || "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=1200"
+    mainImage: cmsAbout.story?.mainImage || "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=1200",
+    pillarsBadge: cmsAbout.story?.pillarsBadge,
+    pillarsTitle: cmsAbout.story?.pillarsTitle,
+    pillars: cmsAbout.story?.pillars
   };
 
   const benefitsData = cmsAbout.benefits || [
@@ -77,13 +80,17 @@ export default async function AboutPage() {
       <MissionVisionTarget 
         mission={aboutStoryData.mission}
         vision={aboutStoryData.vision}
+        values={cmsAbout.story?.values}
+        foundationBadge={cmsAbout.story?.foundationBadge}
+        foundationTitle={cmsAbout.story?.foundationTitle}
+        foundationSubtitle={cmsAbout.story?.foundationSubtitle}
       />
 
       {/* 3. Institutional Manifesto (What We Stand For vs What We Refuse) */}
-      <AboutManifesto />
+      <AboutManifesto data={cmsAbout.manifesto} />
 
       {/* 4. Strategic Institutional Benefits */}
-      <Benefits data={benefitsData} />
+      <Benefits data={benefitsData} header={cmsAbout.benefitsHeader} />
 
       {/* 5. Institutional Founder Briefing Callout Section */}
       <section className="py-16 md:py-24 bg-white border-t border-slate-200">
@@ -94,35 +101,35 @@ export default async function AboutPage() {
               <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full border border-white/15">
                 <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                 <span className="text-xs font-bold uppercase tracking-wider text-white font-heading">
-                  Confidential Founder Briefing &bull; 100% NDA Protected
+                  {cmsAbout.cta?.badge || "Confidential Founder Briefing • 100% NDA Protected"}
                 </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-heading text-white leading-tight">
-                Work With a Dedicated Startup &amp; Scheme Advisory Desk
+                {cmsAbout.cta?.title || "Work With a Dedicated Startup & Scheme Advisory Desk"}
               </h2>
 
               <p className="text-white/80 text-sm sm:text-base leading-relaxed font-body">
-                Whether you are structuring your initial Private Limited incorporation, preparing for an Incubator Seed Management Committee (ISMC) jury defense, or evaluating your grant eligibility across central and state schemes, our senior partners are here to guide you with uncompromising precision.
+                {cmsAbout.cta?.description || "Whether you are structuring your initial Private Limited incorporation, preparing for an Incubator Seed Management Committee (ISMC) jury defense, or evaluating your grant eligibility across central and state schemes, our senior partners are here to guide you with uncompromising precision."}
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link 
-                  href="/contact" 
+                  href={cmsAbout.cta?.primaryBtnLink || "/contact"} 
                   className="bg-white text-[#0E173C] hover:bg-white/90 py-4 px-8 text-xs sm:text-sm font-bold !rounded-xl shadow-lg transition-all inline-flex items-center gap-2 font-heading"
                 >
                   <PhoneCall className="w-4 h-4 text-[#0E173C]" />
-                  <span>Schedule Executive Briefing</span>
+                  <span>{cmsAbout.cta?.primaryBtnText || "Schedule Executive Briefing"}</span>
                   <ArrowRight className="w-4 h-4 text-[#0E173C]" />
                 </Link>
                 <a 
-                  href="https://api.whatsapp.com/send?phone=917023149122&text=Hi%20VenturesNodes%2C%20I%20would%20like%20to%20schedule%20an%20executive%20founder%20briefing%20with%20your%20senior%20advisors."
+                  href={cmsAbout.cta?.whatsappUrl || "https://api.whatsapp.com/send?phone=917023149122&text=Hi%20VenturesNodes%2C%20I%20would%20like%20to%20schedule%20an%20executive%20founder%20briefing%20with%20your%20senior%20advisors."}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold transition-all inline-flex items-center gap-2 font-heading"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Chat on WhatsApp</span>
+                  <span>{cmsAbout.cta?.whatsappText || "Chat on WhatsApp"}</span>
                 </a>
               </div>
             </div>

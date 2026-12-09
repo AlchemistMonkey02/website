@@ -8,6 +8,9 @@ export interface CategoryServiceItem {
   deliverables: string[];
   documentsRequired: string[];
   steps: string[];
+  pdfUrl?: string;
+  pdfName?: string;
+  whatsappMessage?: string;
 }
 
 export interface ServiceCategoryData {

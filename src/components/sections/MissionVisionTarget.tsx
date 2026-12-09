@@ -13,9 +13,12 @@ interface MissionVisionTargetProps {
   mission?: string;
   vision?: string;
   values?: string;
+  foundationBadge?: string;
+  foundationTitle?: string;
+  foundationSubtitle?: string;
 }
 
-export const MissionVisionTarget = ({ mission, vision, values }: MissionVisionTargetProps = {}) => {
+export const MissionVisionTarget = ({ mission, vision, values, foundationBadge, foundationTitle, foundationSubtitle }: MissionVisionTargetProps = {}) => {
   const [isAssembled, setIsAssembled] = useState(true);
   const [activePillar, setActivePillar] = useState<"vision" | "mission" | "values" | null>("mission");
   const [snapEffectKey, setSnapEffectKey] = useState(1);
@@ -114,19 +117,19 @@ export const MissionVisionTarget = ({ mission, vision, values }: MissionVisionTa
           <div className="flex items-center justify-center gap-3 sm:gap-4 mb-4">
             <div className="w-8 sm:w-14 h-px bg-[#0E173C]/20" />
             <span className="px-4 py-1.5 rounded-full bg-[#0E173C]/5 border border-[#0E173C]/15 text-[11px] sm:text-xs font-bold font-heading text-[#0E173C] tracking-widest uppercase shadow-xs">
-              OUR FOUNDATION
+              {foundationBadge || "OUR FOUNDATION"}
             </span>
             <div className="w-8 sm:w-14 h-px bg-[#0E173C]/20" />
           </div>
 
           {/* Main Section Heading */}
           <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-[#0E173C] tracking-tight leading-[1.15] mb-4">
-            What Defines <span className="text-[#0E173C]">VenturesNodes</span>
+            {foundationTitle || "What Defines VenturesNodes"}
           </h2>
 
           {/* Subtitle */}
           <p className="font-body text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Three core principles that guide our thinking, actions, and the value we create for startups, enterprises, and public institutions.
+            {foundationSubtitle || "Three core principles that guide our thinking, actions, and the value we create for startups, enterprises, and public institutions."}
           </p>
         </div>
 

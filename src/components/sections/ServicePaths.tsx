@@ -124,9 +124,45 @@ const SERVICE_PILLARS: ServicePillar[] = [
 
 interface ServicePathsProps {
   services?: Array<{ title: string; slug: string }>;
+  data?: any;
 }
 
-export const ServicePaths = ({}: ServicePathsProps) => {
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  briefcase: Briefcase,
+  bot: Bot,
+  workflow: Workflow,
+  globe: Globe2,
+  code: Code2,
+};
+
+export const ServicePaths = ({ data }: ServicePathsProps) => {
+  const sectionBadge = data?.badge || "05 • Core Service Pillars";
+  const sectionTitle = data?.title || "Our Services";
+  const sectionDesc =
+    data?.description ||
+    "Comprehensive business consultancy, cutting-edge AI solutions, workflow automation, digital transformation, and mission-critical technology engineering.";
+  const ctaEyebrow = data?.ctaEyebrow || "Need a bespoke cross-domain solution?";
+  const ctaTitle =
+    data?.ctaTitle ||
+    "We integrate non-dilutive government funding with customized AI software engineering.";
+  const ctaBtnText = data?.ctaBtnText || "View All 50+ Frameworks";
+  const ctaBtnLink = data?.ctaBtnLink || "/services";
+
+  const pillars: ServicePillar[] =
+    Array.isArray(data?.pillars) && data.pillars.length > 0
+      ? data.pillars.map((p: any, idx: number) => ({
+          id: p.id || `pillar-${idx}`,
+          name: p.name || "",
+          badge: p.badge || "",
+          icon: ICON_MAP[p.icon] || Briefcase,
+          iconBg: "bg-[#0E173C]/5",
+          iconColor: "text-[#0E173C]",
+          accentBorder: "group-hover:border-[#0E173C]/40",
+          description: p.description || "",
+          deliverables: Array.isArray(p.deliverables) ? p.deliverables : [],
+        }))
+      : SERVICE_PILLARS;
+
   return (
     <section id="services" className="py-20 md:py-28 bg-white relative overflow-hidden border-t border-slate-100 scroll-mt-28">
       
@@ -140,15 +176,15 @@ export const ServicePaths = ({}: ServicePathsProps) => {
         <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E173C]/5 border border-[#0E173C]/15 text-[#0E173C] text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading shadow-2xs">
             <Sparkles className="w-4 h-4 text-[#0E173C]" />
-            <span>05 &bull; Core Service Pillars</span>
+            <span>{sectionBadge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0E173C] font-heading mb-4 tracking-tight leading-tight">
-            Our Services
+            {sectionTitle}
           </h2>
 
           <p className="text-slate-600 text-base md:text-lg leading-relaxed font-body max-w-2xl mx-auto">
-            Comprehensive business consultancy, cutting-edge AI solutions, workflow automation, digital transformation, and mission-critical technology engineering.
+            {sectionDesc}
           </p>
         </div>
 
@@ -159,7 +195,7 @@ export const ServicePaths = ({}: ServicePathsProps) => {
           
           {/* Top Row: 3 Pillars (Business Consultancy, AI Solutions, Automation) */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-            {SERVICE_PILLARS.slice(0, 3).map((pillar) => {
+            {pillars.slice(0, 3).map((pillar) => {
               const IconComp = pillar.icon;
               return (
                 <motion.div
@@ -223,7 +259,7 @@ export const ServicePaths = ({}: ServicePathsProps) => {
 
           {/* Bottom Row: 2 Wide Pillars (Digital Transformation & Technology Services) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-            {SERVICE_PILLARS.slice(3, 5).map((pillar) => {
+            {pillars.slice(3).map((pillar) => {
               const IconComp = pillar.icon;
               return (
                 <motion.div
@@ -301,17 +337,17 @@ export const ServicePaths = ({}: ServicePathsProps) => {
         <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <div className="text-xs font-mono uppercase tracking-wider text-primary font-bold mb-1">
-              Need a bespoke cross-domain solution?
+              {ctaEyebrow}
             </div>
             <div className="text-base sm:text-lg font-bold font-heading text-[#0E173C]">
-              We integrate non-dilutive government funding with customized AI software engineering.
+              {ctaTitle}
             </div>
           </div>
           <Link
-            href="/services"
+            href={ctaBtnLink}
             className="btn-primary py-3 px-6 sm:px-8 rounded-full font-bold text-xs sm:text-sm shadow-md whitespace-nowrap hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer shrink-0"
           >
-            <span>View All 50+ Frameworks</span>
+            <span>{ctaBtnText}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

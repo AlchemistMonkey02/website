@@ -9,11 +9,32 @@ import {
   ArrowRight,
   PhoneCall,
 } from "lucide-react";
+import fs from "fs";
+import path from "path";
 import { knowledgeArticles } from "@/data/knowledgeBase";
 import { ServiceApplyTrigger } from "@/components/sections/ServiceApplyTrigger";
 
+function getCmsKnowledgeArticles(): typeof knowledgeArticles {
+  try {
+    const filePath = path.join(process.cwd(), "content", "knowledge-base.json");
+    if (fs.existsSync(filePath)) {
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.map((cmsItem: any) => {
+          const fallback = knowledgeArticles.find((a) => a.slug === cmsItem.slug);
+          return {
+            ...(fallback || { sections: [] }),
+            ...cmsItem,
+          };
+        });
+      }
+    }
+  } catch {}
+  return knowledgeArticles;
+}
+
 export function generateStaticParams() {
-  return knowledgeArticles.map((article) => ({
+  return getCmsKnowledgeArticles().map((article) => ({
     slug: article.slug,
   }));
 }
@@ -24,7 +45,7 @@ export default async function KnowledgeArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = knowledgeArticles.find((a) => a.slug === slug);
+  const article = getCmsKnowledgeArticles().find((a) => a.slug === slug);
 
   if (!article) {
     notFound();

@@ -106,10 +106,37 @@ const INDUSTRIES: IndustryItem[] = [
   }
 ];
 
-export const IndustriesWeServe = () => {
-  const [activeTab, setActiveTab] = useState(INDUSTRIES[0].id);
+const INDUSTRY_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  factory: Factory,
+  cart: ShoppingCart,
+  stethoscope: Stethoscope,
+  graduation: GraduationCap,
+  rocket: Rocket,
+  store: Store,
+};
 
-  const selectedIndustry = INDUSTRIES.find((ind) => ind.id === activeTab) || INDUSTRIES[0];
+export const IndustriesWeServe = ({ data }: { data?: any } = {}) => {
+  const sectionBadge = data?.badge || "07 • Target Market Capabilities";
+  const sectionTitle = data?.title || "Industries We Serve";
+  const sectionDesc =
+    data?.description ||
+    "Delivering bespoke financial engineering, government grant routing, and modern digital architectures across India's primary economic engines.";
+
+  const industries: IndustryItem[] =
+    Array.isArray(data?.items) && data.items.length > 0
+      ? data.items.map((item: any, idx: number) => ({
+          id: item.id || `industry-${idx}`,
+          name: item.name || "",
+          icon: INDUSTRY_ICON_MAP[item.icon] || Factory,
+          tagline: item.tagline || "",
+          description: item.description || "",
+          schemesAndTech: Array.isArray(item.schemesAndTech) ? item.schemesAndTech : [],
+        }))
+      : INDUSTRIES;
+
+  const [activeTab, setActiveTab] = useState(industries[0]?.id || "manufacturing");
+
+  const selectedIndustry = industries.find((ind) => ind.id === activeTab) || industries[0];
   const IconComponent = selectedIndustry.icon;
 
   return (
@@ -125,21 +152,21 @@ export const IndustriesWeServe = () => {
         <div className="text-center max-w-3xl mx-auto mb-14 md:mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E173C]/5 border border-[#0E173C]/15 text-[#0E173C] text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading">
             <Sparkles className="w-4 h-4 text-[#0E173C]" />
-            <span>07 &bull; Target Market Capabilities</span>
+            <span>{sectionBadge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-heading leading-[1.18] mb-4 text-[#0E173C]">
-            Industries <span>We Serve</span>
+            {sectionTitle}
           </h2>
 
           <p className="text-slate-600 text-base md:text-lg leading-relaxed font-body max-w-2xl mx-auto">
-            Delivering bespoke financial engineering, government grant routing, and modern digital architectures across India&apos;s primary economic engines.
+            {sectionDesc}
           </p>
         </div>
 
         {/* Industry Pill Selector Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
-          {INDUSTRIES.map((ind) => {
+          {industries.map((ind) => {
             const IndIcon = ind.icon;
             const isActive = ind.id === activeTab;
             return (

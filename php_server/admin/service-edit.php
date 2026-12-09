@@ -237,7 +237,10 @@ foreach ($available_categories as $ac) {
                 </div>
             </div>
 
-            <?php echo render_image_picker('image', 'Featured Banner Image', $service['image'] ?? 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop', ['hint' => 'Upload image from computer or choose from media library', 'aspect' => 'video']); ?>
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Featured Banner Image URL</label>
+                <input type="text" name="image" value="<?php echo htmlspecialchars($service['image'] ?? 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop'); ?>" placeholder="/images/service-banner.jpg">
+            </div>
 
             <div class="form-group" style="grid-column: 1 / -1;">
                 <label class="form-label">Full Service Description</label>

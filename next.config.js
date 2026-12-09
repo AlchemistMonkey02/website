@@ -2,6 +2,7 @@
 const isDev = process.env.NODE_ENV === 'development';
 
 const nextConfig = {
+  allowedDevOrigins: ['192.168.143.196'],
   ...(isDev ? {} : { output: 'export' }),
   trailingSlash: true,
   images: {

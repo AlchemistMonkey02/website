@@ -38,7 +38,7 @@ def make_perfect_scene():
     # 2. Inpaint the entire chute area from mouth to basket
     mask = np.zeros((h, w), dtype=np.uint8)
     roi_y1, roi_y2 = 240, 764
-    roi_x1, roi_x2 = 410, 715
+    roi_x1, roi_x2 = 410, 682
     
     roi = arr[roi_y1:roi_y2, roi_x1:roi_x2]
     is_feature = (roi[:, :, 0] < 240) | (roi[:, :, 1] < 240) | (roi[:, :, 2] < 240)
@@ -50,8 +50,8 @@ def make_perfect_scene():
     mask_dilated = cv2.dilate(mask, kernel)
     inpainted_rgb = cv2.inpaint(arr[:, :, :3], mask_dilated, 15, cv2.INPAINT_TELEA)
     
-    # Ensure pure white background above basket rim (X: 570 to 715, Y: 700 to 762)
-    inpainted_rgb[700:762, 570:715] = [255, 255, 255]
+    # Ensure pure white background above basket rim (X: 570 to 682, Y: 700 to 762)
+    inpainted_rgb[700:762, 570:682] = [255, 255, 255]
     
     # Elegant basket cavity interior shadow (X: 588 to 680, Y: 762 to 772)
     cavity_x1, cavity_x2 = 588, 680
@@ -127,15 +127,15 @@ def main():
             275.0 + 55.0 * math.cos(i * 1.8 + 1.4)
         ])
         
-        # 3. Control point 2: Mid-air wide scatter & swirl (220px breadth!)
+        # 3. Control point 2: Mid-air scatter & swirl (kept clear of character face)
         p2 = np.array([
-            560.0 + 100.0 * math.sin(i * 3.1 + 2.3),
+            505.0 + 55.0 * math.sin(i * 3.1 + 2.3),
             530.0 + 75.0 * math.cos(i * 2.4 + 0.9)
         ])
         
         # 4. End point: ALL strictly drop into the basket cavity center!
         p3 = np.array([
-            634.0 + 18.0 * math.sin(i * 3.7),
+            620.0 + 14.0 * math.sin(i * 3.7),
             766.0 + 6.0 * math.cos(i * 4.9)
         ])
         

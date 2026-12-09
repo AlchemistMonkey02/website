@@ -102,6 +102,8 @@ export function ServiceCategoryDetail({
                     category: category.categoryTitle,
                     subtitle: service.timeline,
                     description: service.description,
+                    pdfUrl: service.pdfUrl,
+                    pdfName: service.pdfName,
                   }}
                   className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm px-6 py-3.5 rounded-xl transition-all cursor-pointer"
                 >
@@ -262,6 +264,19 @@ export function ServiceCategoryDetail({
                 <span>Apply for {service.title}</span>
                 <ArrowRight className="w-4 h-4" />
               </ServiceApplyTrigger>
+
+              <a
+                href={`https://api.whatsapp.com/send?phone=917023149122&text=${encodeURIComponent(
+                  service.whatsappMessage ||
+                    `Hi VenturesNodes, I would like to apply for ${service.title} (${category.categoryTitle}).`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all mb-3"
+              >
+                <span>Chat on WhatsApp</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
 
               <a
                 href="tel:+917023149122"

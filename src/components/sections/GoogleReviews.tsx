@@ -162,12 +162,42 @@ const REVIEWS_DATA: GoogleReviewItem[] = [
   }
 ];
 
-export const GoogleReviews = () => {
+export const GoogleReviews = ({ data }: { data?: any } = {}) => {
+  const sectionBadge = data?.badge || "Verified Founder Testimonials";
+  const sectionTitle =
+    data?.title || "Trusted by Indian Founders & MSME Leaders";
+  const sectionDesc =
+    data?.description ||
+    "Read unfiltered feedback from founders who secured sovereign grants, MSME subsidies, and corporate tax exemptions with VenturesNodes advisory.";
+  const reviewsList =
+    Array.isArray(data?.items) && data.items.length > 0
+      ? data.items.map((r: any, idx: number) => ({
+          id: r.id || `rev-cms-${idx}`,
+          name: r.name || "",
+          initials:
+            r.initials ||
+            (r.name || "VN")
+              .split(" ")
+              .map((w: string) => w[0])
+              .join("")
+              .slice(0, 2)
+              .toUpperCase(),
+          role: r.role || "",
+          company: r.company || "",
+          location: r.location || "",
+          scheme: r.scheme || "",
+          quantum: r.quantum || "",
+          rating: Number(r.rating) || 5,
+          reviewDate: r.reviewDate || "Verified",
+          reviewText: r.reviewText || "",
+        }))
+      : REVIEWS_DATA;
+
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const totalReviews = REVIEWS_DATA.length;
+  const totalReviews = reviewsList.length;
 
   // Safe navigation
   const handlePrev = useCallback(() => {
@@ -232,15 +262,15 @@ export const GoogleReviews = () => {
           {/* Executive Trust Badge Pill */}
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0E173C]/5 border border-[#0E173C]/15 text-[#0E173C] text-xs md:text-sm font-semibold mb-4 tracking-wide uppercase font-heading shadow-2xs">
             <BadgeCheck className="w-4 h-4 text-[#0E173C]" />
-            <span>Verified Founder Testimonials</span>
+            <span>{sectionBadge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0E173C] tracking-tight font-heading leading-[1.15] mb-4">
-            Trusted by Indian Founders &amp; MSME Leaders
+            {sectionTitle}
           </h2>
 
           <p className="text-slate-600 text-base md:text-lg leading-relaxed font-body">
-            Read unfiltered feedback from founders who secured sovereign grants, MSME subsidies, and corporate tax exemptions with VenturesNodes advisory.
+            {sectionDesc}
           </p>
         </div>
 
@@ -277,7 +307,7 @@ export const GoogleReviews = () => {
             className="relative h-[430px] sm:h-[400px] md:h-[370px] flex items-center justify-center overflow-visible"
             style={{ perspective: 1200 }}
           >
-            {REVIEWS_DATA.map((rev, index) => {
+            {reviewsList.map((rev: GoogleReviewItem, index: number) => {
               const diff = getDiff(index);
               const isActive = diff === 0;
               const isPrev = diff === -1;
@@ -481,7 +511,7 @@ export const GoogleReviews = () => {
 
           {/* Minimal Story Pagination Bullets */}
           <div className="flex items-center justify-center gap-2 mt-8">
-            {REVIEWS_DATA.map((_, idx) => {
+            {reviewsList.map((_: GoogleReviewItem, idx: number) => {
               const isDotActive = currentIndex === idx;
               return (
                 <button

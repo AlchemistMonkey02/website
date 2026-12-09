@@ -1,0 +1,27 @@
+{
+  "topBar": {
+    "enabled": true,
+    "ctaText": "Consult an Expert"
+  },
+  "navItems": [
+    { "id": "home", "name": "HOME", "href": "/", "type": "link", "enabled": true },
+    { "id": "about", "name": "ABOUT US", "href": "/about", "type": "link", "enabled": true },
+    { "id": "faqs", "name": "FAQS", "href": "/faq", "type": "link", "enabled": true },
+    { "id": "services", "name": "SERVICES", "href": "/funding", "type": "mega-services", "hasDropdown": true, "enabled": true },
+    { "id": "startup-registration", "name": "STARTUP REGISTRATION", "href": "/startup-registration", "type": "link", "enabled": true },
+    { "id": "funding", "name": "FUNDING", "href": "/funding", "type": "link", "enabled": true },
+    { "id": "licenses", "name": "LICENSES", "href": "/licenses", "type": "mega-licenses", "hasDropdown": true, "enabled": true },
+    { "id": "knowledge-base", "name": "KNOWLEDGE BASE", "href": "/knowledge-base", "type": "dropdown-knowledge", "hasDropdown": true, "enabled": true },
+    { "id": "blogs", "name": "BLOGS", "href": "/blog", "type": "link", "enabled": true },
+    { "id": "contact", "name": "CONTACT US", "href": "/contact", "type": "link", "enabled": true }
+  ],
+  "knowledgeBaseDropdownItems": [
+    { "name": "Government Scheme & Grant Guides", "href": "/knowledge-base/government-scheme-grant-guides" },
+    { "name": "DPR (Detailed Project Report) Templates", "href": "/knowledge-base/dpr-detailed-project-report-templates" },
+    { "name": "Startup India Tax Exemptions (80-IAC)", "href": "/knowledge-base/startup-india-tax-exemptions-80-iac" },
+    { "name": "Angel Tax & Valuation Advisory", "href": "/knowledge-base/angel-tax-valuation-advisory" },
+    { "name": "Due Diligence Checklists", "href": "/knowledge-base/due-diligence-checklists" },
+    { "name": "Corporate Compliance Calendar 2025-26", "href": "/knowledge-base/corporate-compliance-calendar-2025-26" },
+    { "name": "Founder Insights & Articles", "href": "/knowledge-base/founder-insights-articles" }
+  ]
+}

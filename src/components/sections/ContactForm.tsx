@@ -22,6 +22,9 @@ export const ContactForm = () => {
       phone: formData.get("phone"),
       subject: formData.get("subject"),
       message: formData.get("message"),
+      formType: "Contact Form",
+      sourcePage: typeof window !== "undefined" ? window.location.pathname : "/contact",
+      sourceUrl: typeof window !== "undefined" ? window.location.href : "",
     };
 
     try {

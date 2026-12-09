@@ -229,7 +229,7 @@ function loadMediaLibraryImages() {
     const grid = document.getElementById('modal_image_grid');
     const countEl = document.getElementById('modal_image_count');
 
-    fetch('../api/media-images.php')
+    fetch('../api/media-images.php', { credentials: 'same-origin' })
         .then(res => res.json())
         .then(data => {
             if (data.success && data.images) {
