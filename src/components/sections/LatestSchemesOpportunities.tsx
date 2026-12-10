@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Sparkles,
@@ -219,6 +220,7 @@ export const LatestSchemesOpportunities = ({ data }: { data?: any } = {}) => {
   const stat2Sub =
     data?.stat2Sub || "Direct alignment with national IIT, IIM, and DST incubators";
   const ctaBtnText = data?.ctaBtnText || "Check Your Grant Eligibility";
+  const ctaBtnLink = data?.ctaBtnLink || "";
   const bottomCtaTitle =
     data?.bottomCtaTitle ||
     `Not Sure Which of These ${schemesList.length} Schemes Fits You Best?`;
@@ -226,6 +228,7 @@ export const LatestSchemesOpportunities = ({ data }: { data?: any } = {}) => {
     data?.bottomCtaDesc ||
     "Our grant advisors review your entity age, sector, and project costs to identify the schemes you may qualify for.";
   const bottomCtaBtn = data?.bottomCtaBtn || "Book Free Grant Audit Call →";
+  const bottomCtaLink = data?.bottomCtaLink || "";
   const [selectedCategory, setSelectedCategory] = useState<"all" | SchemeCategory>("all");
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -290,7 +293,7 @@ export const LatestSchemesOpportunities = ({ data }: { data?: any } = {}) => {
             <div className="lg:col-span-3 flex flex-col gap-3.5 order-2 lg:order-1">
               <div className="flex items-center gap-3 bg-white border border-[#0E173C]/15 shadow-sm rounded-2xl p-4">
                 <Image
-                  src="/logo.png"
+                  src="/logo.webp"
                   alt="VenturesNodes emblem"
                   width={32}
                   height={32}
@@ -346,7 +349,7 @@ export const LatestSchemesOpportunities = ({ data }: { data?: any } = {}) => {
                   controls={false}
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
-                  poster="/schemes-cascade-3d.png"
+                  poster="/schemes-cascade-3d.webp"
                   aria-label="Animated walkthrough of the sovereign grant funding journey"
                   className="w-full h-full object-contain pointer-events-none select-none"
                 >
@@ -408,19 +411,29 @@ export const LatestSchemesOpportunities = ({ data }: { data?: any } = {}) => {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  openServiceApplyModal({
-                    serviceTitle: "Sovereign Scheme Eligibility Audit",
-                    category: "Latest Schemes & Opportunities",
-                  })
-                }
-                className="w-full bg-[#0E173C] hover:bg-[#1a2b6d] text-white text-xs sm:text-sm font-bold py-3.5 px-5 rounded-xl transition-all duration-200 font-heading cursor-pointer shadow-md flex items-center justify-center gap-2 group"
-              >
-                <span>{ctaBtnText}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden />
-              </button>
+              {ctaBtnLink && ctaBtnLink !== "#modal" ? (
+                <Link
+                  href={ctaBtnLink}
+                  className="w-full bg-[#0E173C] hover:bg-[#1a2b6d] text-white text-xs sm:text-sm font-bold py-3.5 px-5 rounded-xl transition-all duration-200 font-heading cursor-pointer shadow-md flex items-center justify-center gap-2 group"
+                >
+                  <span>{ctaBtnText}</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    openServiceApplyModal({
+                      serviceTitle: "Sovereign Scheme Eligibility Audit",
+                      category: "Latest Schemes & Opportunities",
+                    })
+                  }
+                  className="w-full bg-[#0E173C] hover:bg-[#1a2b6d] text-white text-xs sm:text-sm font-bold py-3.5 px-5 rounded-xl transition-all duration-200 font-heading cursor-pointer shadow-md flex items-center justify-center gap-2 group"
+                >
+                  <span>{ctaBtnText}</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden />
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -541,18 +554,27 @@ export const LatestSchemesOpportunities = ({ data }: { data?: any } = {}) => {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                openServiceApplyModal({
-                  serviceTitle: `Complete ${schemesList.length}-Scheme Audit`,
-                  category: "Latest Schemes",
-                })
-              }
-              className="bg-white text-[#0E173C] hover:bg-white/90 text-xs sm:text-sm font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shrink-0 font-heading cursor-pointer shadow-lg whitespace-nowrap"
-            >
-              {bottomCtaBtn}
-            </button>
+            {bottomCtaLink && bottomCtaLink !== "#modal" ? (
+              <Link
+                href={bottomCtaLink}
+                className="bg-white text-[#0E173C] hover:bg-white/90 text-xs sm:text-sm font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shrink-0 font-heading cursor-pointer shadow-lg whitespace-nowrap"
+              >
+                {bottomCtaBtn}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() =>
+                  openServiceApplyModal({
+                    serviceTitle: `Complete ${schemesList.length}-Scheme Audit`,
+                    category: "Latest Schemes",
+                  })
+                }
+                className="bg-white text-[#0E173C] hover:bg-white/90 text-xs sm:text-sm font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shrink-0 font-heading cursor-pointer shadow-lg whitespace-nowrap"
+              >
+                {bottomCtaBtn}
+              </button>
+            )}
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 <?php
+ob_start();
 require_once __DIR__ . '/auth_check.php';
 require_admin_login();
 require_once dirname(__DIR__) . '/db.php';

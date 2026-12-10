@@ -1,38 +1,58 @@
 [
-  {
-    "slug": "kaushal",
-    "name": "Kaushal",
-    "role": "CEO & Managing Director",
-    "bio": "Passionate about the Indian startup ecosystem, dedicated to assisting early-stage entrepreneurs with incorporation, regulatory compliance, and seed grant roadmaps.",
-    "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400",
-    "linkedin_url": "https://linkedin.com",
-    "email": "kaushal@venturesnodes.com"
-  },
-  {
-    "slug": "ravi",
-    "name": "Ravi",
-    "role": "Head of Business Development & Growth",
-    "bio": "Specializes in MSME expansion, channel partnerships, and strategic fundraising for manufacturing and tech businesses.",
-    "image": "https://images.unsplash.com/photo-1624561172888-ac93c696e10c?auto=format&fit=crop&q=80&w=400",
-    "linkedin_url": "https://linkedin.com",
-    "email": "ravi@venturesnodes.com"
-  },
-  {
-    "slug": "vinod",
-    "name": "Vinod",
-    "role": "CTO & Technology Lead",
-    "bio": "Leads IT development, AI automation workflows, and digital infrastructure for portfolio startups.",
-    "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400",
-    "linkedin_url": "https://linkedin.com",
-    "email": "vinod@venturesnodes.com"
-  },
-  {
-    "slug": "priya",
-    "name": "Priya",
-    "role": "Head of Government Schemes & Compliance",
-    "bio": "Expert on central and state subsidy schemes, DPIIT recognitions, and Ministry grant documentations.",
-    "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
-    "linkedin_url": "https://linkedin.com",
-    "email": "priya@venturesnodes.com"
-  }
+    {
+        "id": 45,
+        "slug": "kaushal",
+        "name": "Kaushal",
+        "role": "CEO & Managing Director",
+        "bio": "Passionate about the Indian startup ecosystem, dedicated to assisting early-stage entrepreneurs with incorporation, regulatory compliance, and seed grant roadmaps.",
+        "image": "https:\/\/images.unsplash.com\/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400",
+        "linkedin_url": "https:\/\/linkedin.com",
+        "email": "",
+        "phone": "",
+        "display_order": 0,
+        "is_active": 1,
+        "updated_at": "2026-11-07 11:10:11"
+    },
+    {
+        "id": 46,
+        "slug": "ravi",
+        "name": "Ravi",
+        "role": "Head of Business Development & Growth",
+        "bio": "Specializes in MSME expansion, channel partnerships, and strategic fundraising for manufacturing and tech businesses.",
+        "image": "https:\/\/images.unsplash.com\/photo-1624561172888-ac93c696e10c?auto=format&fit=crop&q=80&w=400",
+        "linkedin_url": "https:\/\/linkedin.com",
+        "email": "",
+        "phone": "",
+        "display_order": 1,
+        "is_active": 1,
+        "updated_at": "2026-11-07 11:10:11"
+    },
+    {
+        "id": 47,
+        "slug": "vinod",
+        "name": "Vinod",
+        "role": "CTO & Technology Lead",
+        "bio": "Leads IT development, AI automation workflows, and digital infrastructure for portfolio startups.",
+        "image": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400",
+        "linkedin_url": "https:\/\/linkedin.com",
+        "email": "",
+        "phone": "",
+        "display_order": 2,
+        "is_active": 1,
+        "updated_at": "2026-11-07 11:10:11"
+    },
+    {
+        "id": 48,
+        "slug": "priya",
+        "name": "Priya",
+        "role": "Head of Government Schemes & Compliance",
+        "bio": "Expert on central and state subsidy schemes, DPIIT recognitions, and Ministry grant documentations.",
+        "image": "https:\/\/images.unsplash.com\/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
+        "linkedin_url": "https:\/\/linkedin.com",
+        "email": "",
+        "phone": "",
+        "display_order": 3,
+        "is_active": 1,
+        "updated_at": "2026-11-07 11:10:11"
+    }
 ]

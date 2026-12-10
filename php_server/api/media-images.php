@@ -119,6 +119,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dest = $upload_dir . '/' . $filename;
 
     if (move_uploaded_file($file['tmp_name'], $dest)) {
+        $conv = convert_upload_to_webp($dest, $ext);
+        $dest = $conv['path'];
+        $filename = $conv['filename'];
+        $ext = $conv['ext'];
         $file_path = '/uploads/' . $filename;
         $doc_title = trim($_POST['title'] ?? '') ?: $raw_name;
 

@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
-import { allServiceCategories } from "@/data/allServiceCategories";
+import { getCmsServiceCategory } from "@/lib/cms";
 import { ServiceCategoryGrid } from "@/components/sections/ServiceCategoryGrid";
 
 export default function CategoryPage() {
-  const category = allServiceCategories.find((c) => c.categorySlug === "audit-assurance");
+  const category = getCmsServiceCategory("audit-assurance");
   if (!category) notFound();
   return <ServiceCategoryGrid category={category} />;
 }

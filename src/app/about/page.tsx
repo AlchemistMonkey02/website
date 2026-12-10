@@ -115,11 +115,11 @@ export default async function AboutPage() {
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link 
-                  href={cmsAbout.cta?.primaryBtnLink || "/contact"} 
+                  href={cmsAbout.cta?.btnLink || cmsAbout.cta?.primaryBtnLink || "/contact"} 
                   className="bg-white text-[#0E173C] hover:bg-white/90 py-4 px-8 text-xs sm:text-sm font-bold !rounded-xl shadow-lg transition-all inline-flex items-center gap-2 font-heading"
                 >
                   <PhoneCall className="w-4 h-4 text-[#0E173C]" />
-                  <span>{cmsAbout.cta?.primaryBtnText || "Schedule Executive Briefing"}</span>
+                  <span>{cmsAbout.cta?.btnText || cmsAbout.cta?.primaryBtnText || "Schedule Executive Briefing"}</span>
                   <ArrowRight className="w-4 h-4 text-[#0E173C]" />
                 </Link>
                 <a 

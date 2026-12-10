@@ -67,7 +67,7 @@ export const Hero = ({ data }: HeroProps) => {
     data?.hero?.carouselImages && data.hero.carouselImages.length > 0
       ? data.hero.carouselImages
       : [
-          data?.hero?.image || "/hero-showcase.jpg",
+          data?.hero?.image || "/hero-showcase.webp",
           "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1600&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1600&auto=format&fit=crop",

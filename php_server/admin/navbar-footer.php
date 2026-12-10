@@ -17,7 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = trim($name);
             if ($name === '') continue;
             $type = trim($_POST['nav_type'][$idx] ?? 'link');
-            $item = [
+            $nav_items[] = [
+                'order' => (int)($_POST['nav_order'][$idx] ?? ($idx + 1)),
                 'id' => preg_replace('/[^a-z0-9]+/', '-', strtolower($name)),
                 'name' => $name,
                 'href' => trim($_POST['nav_href'][$idx] ?? '/'),
@@ -25,11 +26,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'enabled' => ($_POST['nav_enabled'][$idx] ?? '1') === '1',
             ];
             if ($type !== 'link') {
-                $item['hasDropdown'] = true;
+                $nav_items[count($nav_items) - 1]['hasDropdown'] = true;
             }
-            $nav_items[] = $item;
         }
     }
+    usort($nav_items, fn($a, $b) => ($a['order'] ?? 0) <=> ($b['order'] ?? 0));
+    foreach ($nav_items as &$ni) { unset($ni['order']); }
+    unset($ni);
 
     $kb_items = [];
     if (isset($_POST['kb_name']) && is_array($_POST['kb_name'])) {
@@ -122,8 +125,9 @@ $companyLinks = $foot_data['companyLinks'] ?? [];
             <button type="button" class="btn btn-secondary btn-sm" onclick="addNavRow()">+ Add Nav Link</button>
         </div>
         <div id="nav_container" style="display:flex;flex-direction:column;gap:10px;">
-            <?php foreach ($navItems as $item): ?>
-                <div class="nf-row" style="display:grid;grid-template-columns:1.2fr 1.4fr 1fr 110px auto auto auto;gap:8px;align-items:center;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border-color);">
+            <?php foreach ($navItems as $nIdx => $item): ?>
+                <div class="nf-row" style="display:grid;grid-template-columns:72px 1.2fr 1.4fr 1fr 110px auto;gap:8px;align-items:center;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border-color);">
+                    <input type="number" name="nav_order[]" value="<?php echo $nIdx + 1; ?>" min="1" onchange="reorderNavTo(this)" title="Display Order" style="text-align:center;">
                     <input type="text" name="nav_name[]" value="<?php echo htmlspecialchars($item['name'] ?? ''); ?>" placeholder="Link Label" required>
                     <input type="text" name="nav_href[]" value="<?php echo htmlspecialchars($item['href'] ?? '/'); ?>" placeholder="/path">
                     <select name="nav_type[]">
@@ -135,8 +139,6 @@ $companyLinks = $foot_data['companyLinks'] ?? [];
                         <option value="1" <?php echo !empty($item['enabled']) ? 'selected' : ''; ?>>Visible</option>
                         <option value="0" <?php echo empty($item['enabled']) ? 'selected' : ''; ?>>Hidden</option>
                     </select>
-                    <button type="button" class="btn btn-sm btn-secondary" onclick="moveNavRow(this, -1)" title="Move Up">&uarr;</button>
-                    <button type="button" class="btn btn-sm btn-secondary" onclick="moveNavRow(this, 1)" title="Move Down">&darr;</button>
                     <button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">&times;</button>
                 </div>
             <?php endforeach; ?>
@@ -201,27 +203,33 @@ $companyLinks = $foot_data['companyLinks'] ?? [];
 <script>
 function addNavRow() {
     const c = document.getElementById('nav_container');
+    const n = c.children.length + 1;
     const d = document.createElement('div');
     d.className = 'nf-row';
-    d.style.cssText = 'display:grid;grid-template-columns:1.2fr 1.4fr 1fr 110px auto auto auto;gap:8px;align-items:center;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border-color);';
-    d.innerHTML = `<input type="text" name="nav_name[]" placeholder="Link Label" required>
+    d.style.cssText = 'display:grid;grid-template-columns:72px 1.2fr 1.4fr 1fr 110px auto;gap:8px;align-items:center;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border-color);';
+    d.innerHTML = `<input type="number" name="nav_order[]" value="${n}" min="1" onchange="reorderNavTo(this)" title="Display Order" style="text-align:center;">
+        <input type="text" name="nav_name[]" placeholder="Link Label" required>
         <input type="text" name="nav_href[]" placeholder="/path" value="/">
         <select name="nav_type[]"><option value="link">Standard Link</option><option value="mega-services">Services Mega Menu</option><option value="mega-licenses">Licenses Mega Menu</option><option value="dropdown-knowledge">Knowledge Dropdown</option></select>
         <select name="nav_enabled[]"><option value="1">Visible</option><option value="0">Hidden</option></select>
-        <button type="button" class="btn btn-sm btn-secondary" onclick="moveNavRow(this, -1)" title="Move Up">&uarr;</button>
-        <button type="button" class="btn btn-sm btn-secondary" onclick="moveNavRow(this, 1)" title="Move Down">&darr;</button>
         <button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">&times;</button>`;
     c.appendChild(d);
 }
 
-function moveNavRow(btn, dir) {
-    const row = btn.closest('.nf-row');
-    const parent = row.parentElement;
-    if (dir < 0 && row.previousElementSibling) {
-        parent.insertBefore(row, row.previousElementSibling);
-    } else if (dir > 0 && row.nextElementSibling) {
-        parent.insertBefore(row.nextElementSibling, row);
-    }
+function reorderNavTo(input) {
+    const c = document.getElementById('nav_container');
+    const row = input.closest('.nf-row');
+    const rows = Array.from(c.children);
+    let target = parseInt(input.value, 10);
+    if (isNaN(target) || target < 1) target = 1;
+    if (target > rows.length) target = rows.length;
+    const otherRows = rows.filter(r => r !== row);
+    const refNode = otherRows[target - 1] || null;
+    c.insertBefore(row, refNode);
+    Array.from(c.children).forEach((r, idx) => {
+        const numInput = r.querySelector('input[name="nav_order[]"]');
+        if (numInput) numInput.value = idx + 1;
+    });
 }
 
 function addSimpleLinkRow(containerId, nameKey, hrefKey) {

@@ -1,32 +1,104 @@
 {
-  "servicesLinks": [
-    { "name": "Registration", "href": "/startup-registration" },
-    { "name": "Finance & Funding", "href": "/funding" },
-    { "name": "Certifications", "href": "/knowledge-base/business-certifications" },
-    { "name": "Branding", "href": "/ecommerce-marketplaces/brand-registry-trademark-filing" },
-    { "name": "Operations", "href": "/it-ai-solutions/erp-crm-software-solutions" },
-    { "name": "Legal & CA", "href": "/direct-taxation" },
-    { "name": "MSME Benefits", "href": "/knowledge-base/msme-benefits" },
-    { "name": "IPO & Valuation", "href": "/knowledge-base/angel-tax-valuation-advisory" }
-  ],
-  "popularSchemesLinks": [
-    { "name": "PMEGP", "href": "/funding/pmegp-scheme" },
-    { "name": "Mudra Loan", "href": "/funding/pmmy-scheme" },
-    { "name": "CGTMSE", "href": "/funding/cgtmse-scheme" },
-    { "name": "Startup India", "href": "/startup-registration/startup-india-registration" },
-    { "name": "Stand-Up India", "href": "/funding" },
-    { "name": "CLCSS / ZED", "href": "/funding/zed-certification" },
-    { "name": "NIDHI Schemes", "href": "/funding/seed-fund" }
-  ],
-  "companyLinks": [
-    { "name": "About", "href": "/about" },
-    { "name": "Why Choose Us", "href": "/why-choose-us" },
-    { "name": "Success Stories", "href": "/projects" },
-    { "name": "VenturesNodes Insights", "href": "/knowledge-base" },
-    { "name": "Blogs", "href": "/blog" },
-    { "name": "Business Suchna", "href": "/knowledge-base" },
-    { "name": "Careers", "href": "/contact" },
-    { "name": "Contact", "href": "/contact" },
-    { "name": "Case Studies", "href": "/projects" }
-  ]
+    "servicesLinks": [
+        {
+            "name": "Registration",
+            "href": "/startup-registration"
+        },
+        {
+            "name": "Finance & Funding",
+            "href": "/funding"
+        },
+        {
+            "name": "Certifications",
+            "href": "/knowledge-base/business-certifications"
+        },
+        {
+            "name": "Branding",
+            "href": "/ecommerce-marketplaces/brand-registry-trademark-filing"
+        },
+        {
+            "name": "Operations",
+            "href": "/it-ai-solutions/erp-crm-software-solutions"
+        },
+        {
+            "name": "Legal & CA",
+            "href": "/direct-taxation"
+        },
+        {
+            "name": "MSME Benefits",
+            "href": "/knowledge-base/msme-benefits"
+        },
+        {
+            "name": "IPO & Valuation",
+            "href": "/knowledge-base/angel-tax-valuation-advisory"
+        }
+    ],
+    "popularSchemesLinks": [
+        {
+            "name": "PMEGP",
+            "href": "/funding/pmegp-scheme"
+        },
+        {
+            "name": "Mudra Loan",
+            "href": "/funding/pmmy-scheme"
+        },
+        {
+            "name": "CGTMSE",
+            "href": "/funding/cgtmse-scheme"
+        },
+        {
+            "name": "Startup India",
+            "href": "/startup-registration/startup-india-registration"
+        },
+        {
+            "name": "Stand-Up India",
+            "href": "/funding"
+        },
+        {
+            "name": "CLCSS / ZED",
+            "href": "/funding/zed-certification"
+        },
+        {
+            "name": "NIDHI Schemes",
+            "href": "/funding/seed-fund"
+        }
+    ],
+    "companyLinks": [
+        {
+            "name": "About",
+            "href": "/about"
+        },
+        {
+            "name": "Why Choose Us",
+            "href": "/why-choose-us"
+        },
+        {
+            "name": "Success Stories",
+            "href": "/projects"
+        },
+        {
+            "name": "VenturesNodes Insights",
+            "href": "/knowledge-base"
+        },
+        {
+            "name": "Blogs",
+            "href": "/blog"
+        },
+        {
+            "name": "Business Suchna",
+            "href": "/knowledge-base"
+        },
+        {
+            "name": "Careers",
+            "href": "/contact"
+        },
+        {
+            "name": "Contact",
+            "href": "/contact"
+        },
+        {
+            "name": "Case Studies",
+            "href": "/projects"
+        }
+    ]
 }

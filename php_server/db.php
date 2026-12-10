@@ -1900,4 +1900,37 @@ function update_user_last_login($db, $id) {
     $stmt = $db->prepare("UPDATE admin_users SET last_login = CURRENT_TIMESTAMP WHERE id = ?");
     return $stmt->execute([$id]);
 }
+
+function convert_upload_to_webp($dest_path, $ext) {
+    $ext = strtolower((string)$ext);
+    if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif'], true) || !function_exists('imagewebp')) {
+        return ['path' => $dest_path, 'filename' => basename($dest_path), 'ext' => $ext];
+    }
+    $img = null;
+    if ($ext === 'jpg' || $ext === 'jpeg') {
+        $img = @imagecreatefromjpeg($dest_path);
+    } elseif ($ext === 'png') {
+        $img = @imagecreatefrompng($dest_path);
+        if ($img) {
+            @imagepalettetotruecolor($img);
+            @imagealphablending($img, true);
+            @imagesavealpha($img, true);
+        }
+    } elseif ($ext === 'gif') {
+        $img = @imagecreatefromgif($dest_path);
+    }
+    if (!$img) {
+        return ['path' => $dest_path, 'filename' => basename($dest_path), 'ext' => $ext];
+    }
+    $webp_path = preg_replace('/\.[^.]+$/', '.webp', $dest_path);
+    if (@imagewebp($img, $webp_path, 82)) {
+        @imagedestroy($img);
+        if ($webp_path !== $dest_path && file_exists($dest_path)) {
+            @unlink($dest_path);
+        }
+        return ['path' => $webp_path, 'filename' => basename($webp_path), 'ext' => 'webp'];
+    }
+    @imagedestroy($img);
+    return ['path' => $dest_path, 'filename' => basename($dest_path), 'ext' => $ext];
+}
 ?>

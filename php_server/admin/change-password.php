@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $upd = $db->prepare("UPDATE admin_users SET password_hash = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?");
                 $upd->execute([$new_hash, $_SESSION['admin_user_id']]);
                 set_flash_message('success', 'Your password has been changed successfully.');
-                header("Location: change-password.php");
+                echo '<script>window.location.href="change-password.php";</script>';
                 exit;
             } else {
                 $error = 'New password and confirmation do not match.';

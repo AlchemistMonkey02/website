@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             set_flash_message('success', 'PDF detached from service.');
         }
     }
-    header("Location: media.php?tab=pdf");
+    echo '<script>window.location.href="media.php?tab=pdf";</script>';
     exit;
 }
 
@@ -64,7 +64,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
             $attach_slug = trim($_POST['attached_service_slug'] ?? '');
 
             if (move_uploaded_file($file['tmp_name'], $dest)) {
+                $conv = convert_upload_to_webp($dest, $ext);
+                $dest = $conv['path'];
+                $filename = $conv['filename'];
+                $ext = $conv['ext'];
                 $file_path = '/uploads/' . $filename;
+                $mime = ($ext === 'webp') ? 'image/webp' : $file['type'];
+                $fsize = file_exists($dest) ? filesize($dest) : $file['size'];
 
                 // Mirror to public/uploads/ and out/uploads/ for Next.js dev server & static build
                 $public_dir = dirname(__DIR__, 2) . '/public/uploads';
@@ -77,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
                 }
 
                 $stmt = $db->prepare("INSERT INTO media (filename, original_name, file_path, file_size, file_type, document_title, attached_service_slug) VALUES (?, ?, ?, ?, ?, ?, ?)");
-                $stmt->execute([$filename, $file['name'], $file_path, $file['size'], $file['type'], $doc_title, $attach_slug]);
+                $stmt->execute([$filename, $file['name'], $file_path, $fsize, $mime, $doc_title, $attach_slug]);
 
                 // If attached to a service, update services table immediately
                 if (!empty($attach_slug) && $ext === 'pdf') {
@@ -87,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
                 }
 
                 set_flash_message('success', 'File uploaded successfully!' . (!empty($attach_slug) ? ' And connected to service.' : ''));
-                header("Location: media.php" . ($ext === 'pdf' ? '?tab=pdf' : ''));
+                echo '<script>window.location.href="media.php' . ($ext === 'pdf' ? '?tab=pdf' : '') . '";</script>';
                 exit;
             } else {
                 set_flash_message('danger', 'Failed to move uploaded file. Check folder permissions.');
@@ -125,7 +131,7 @@ if (isset($_GET['delete'])) {
 
         set_flash_message('success', 'Media file deleted.');
     }
-    header("Location: media.php" . ($active_tab === 'pdf' ? '?tab=pdf' : ''));
+    echo '<script>window.location.href="media.php' . ($active_tab === 'pdf' ? '?tab=pdf' : '') . '";</script>';
     exit;
 }
 

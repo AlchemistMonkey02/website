@@ -1,12 +1,29 @@
 {
   "hero": {
-    "badge": "Strategic IT & Business Advisory",
-    "title": "A Focused Startup Consultancy",
-    "description": "Helping Indian founders navigate registrations, grants, incubation, and growth opportunities with expert precision.",
-    "primaryBtnText": "Explore Our Services",
-    "primaryBtnLink": "/services",
-    "secondaryBtnText": "Book Strategic Consultation",
-    "secondaryBtnLink": "/contact"
+    "badge": "MSME & Startup Business Consulting in India",
+    "title": "Accelerate Your Business with Dedicated MSME & Startup Consulting",
+    "description": "VenturesNodes empowers Indian founders and MSME entrepreneurs with hands-on company registration, government scheme navigation, non-dilutive seed grants, bank-grade DPRs, and statutory compliance from idea to scale.",
+    "primaryBtnText": "Book Free Consultation",
+    "primaryBtnLink": "/contact",
+    "secondaryBtnText": "Check Grant Eligibility",
+    "secondaryBtnLink": "/eligibility"
+  },
+  "trustedBy": {
+    "badge": "03 • Accredited Institutional Ecosystem & Credibility Indicators",
+    "partners": [
+      { "name": "Startup India", "type": "DPIIT Initiative", "icon": "sparkles" },
+      { "name": "DPIIT", "type": "Govt of India", "icon": "landmark" },
+      { "name": "Ministry of MSME", "type": "Enterprise Support", "icon": "building" },
+      { "name": "NITI Aayog", "type": "AIM Mission", "icon": "shield" },
+      { "name": "BIRAC", "type": "Biotech Grants", "icon": "award" },
+      { "name": "SIDBI", "type": "Institutional Credit", "icon": "layers" }
+    ],
+    "indicators": [
+      { "title": "ISO 9001:2015", "desc": "Certified Advisory Quality", "icon": "file" },
+      { "title": "190+ Incubators", "desc": "Pan-India Nodal Network", "icon": "globe" },
+      { "title": "100% Non-Dilutive", "desc": "Zero Equity Surrender", "icon": "check" },
+      { "title": "Bank-Grade DPRs", "desc": "Official Financial Engineering", "icon": "shield" }
+    ]
   },
   "stats": [
     {
@@ -30,6 +47,21 @@
       "icon": "bank"
     }
   ],
+  "grantMatrix": {
+    "badge": "Sovereign Funding & Non-Dilutive Capital Hub",
+    "title": "Central & State Government Schemes for Indian Startups",
+    "subtitle": "Discover equity-free grants, credit-linked capital subsidies, and statutory tax exemptions tailored to your venture's stage and sector."
+  },
+  "whyChooseUs": {
+    "badge": "The Integrity Difference",
+    "title": "Why Indian Founders Choose VenturesNodes Over Traditional Brokers",
+    "subtitle": "The government grant and MSME advisory landscape is crowded with middlemen and generic agents. Here is how our institutional advisory methodology protects your business and maximizes sanction probability."
+  },
+  "fundingRoadmap": {
+    "badge": "The Systematic Methodology",
+    "title": "The 4-Phase Roadmap to Securing Sovereign Capital",
+    "subtitle": "From initial diagnostic audit to final committee defense and tranche release—our structured execution model leaves nothing to chance."
+  },
   "process": [
     {
       "id": "incorporation",
@@ -53,20 +85,27 @@
     }
   ],
   "about": {
-    "subtitle": "Ecosystem Support",
-    "title": "The Strongest Support Ecosystem for Startups & MSMEs",
-    "description": "Providing pan-India guidance. Connect with institutional support, receive expert training, and nurture your startup from idea to scale.",
-    "card1Title": "Pan-India",
-    "card1Subtitle": "Institutional Network",
-    "card2Title": "Advisory Reach",
-    "card2Subtitle": "Pan-India Network",
-    "centersCount": "Pan-India",
-    "presenceText": "Advisory Reach",
-    "trustedText": "Empowering MSMEs",
-    "trustedSub": "Partner Network",
-    "buttonText": "Schedule Strategic Briefing",
-    "buttonLink": "/contact",
-    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+    "subtitle": "About VenturesNodes",
+    "title": "The Institutional Support Ecosystem for Startups & MSMEs",
+    "description": "India's dedicated executive consultancy bridging ambitious entrepreneurs with non-dilutive sovereign capital, statutory corporate structuring, and bank-grade DPRs.",
+    "aboutUsTitle": "Who We Are",
+    "aboutUsSubtitle": "Architecting Bharat's Sovereign Growth",
+    "aboutUs": "VenturesNodes is India's dedicated MSME and startup business consulting firm. Based in Jaipur and serving founders across all 28 states, we replace fragmented agents with chartered financial engineering, DPIIT alignment, and verified incubator routing.",
+    "missionTitle": "Our Mission",
+    "missionSubtitle": "Democratizing Non-Dilutive Capital",
+    "mission": "To democratize access to central and state startup schemes, ensuring high-potential founders across India secure sovereign funding, bank-grade DPR approval, and statutory compliance without surrendering promoter equity.",
+    "visionTitle": "Our Vision",
+    "visionSubtitle": "India's Most Trusted Advisory Firm",
+    "vision": "To be India's most trusted executive startup advisory firm, recognized for research-driven financial modeling, statutory transparency, ethical pricing, and seamless pan-India incubator alignment.",
+    "ctaText": "Schedule Consultation",
+    "ctaLink": "/contact",
+    "secondaryCtaText": "Explore All Services",
+    "secondaryCtaLink": "/services"
+  },
+  "founderFaq": {
+    "badge": "Founder Intelligence & FAQs",
+    "title": "Clear Answers to Critical Funding & Compliance Questions",
+    "subtitle": "Everything you need to know about equity dilution, statutory compliance, scheme timelines, and jury evaluation criteria."
   },
   "reels": [
     {
@@ -88,5 +127,11 @@
     "description": "Download our exclusive 35-page guide covering all 40+ central and state schemes, eligibility matrices, and pitch deck templates.",
     "btnText": "Download Free Blueprint",
     "fileUrl": "/contact"
+  },
+  "finalCta": {
+    "badge": "Free Founder Strategy Briefing",
+    "title": "Ready to Secure Non-Dilutive Capital & Scale Your Enterprise?",
+    "description": "Book your free 1-on-1 strategy session with our senior scheme advisors. We evaluate your grant eligibility, audit statutory prerequisites, and chart your path to sovereign capital.",
+    "buttonText": "Book Consultation for Free"
   }
 }

@@ -45,7 +45,7 @@ if (!empty($category)) {
 
 if (!empty($search)) {
     $sql .= " AND (title LIKE ? OR slug LIKE ? OR description LIKE ?)";
-    $params[] = "%$search%";
+    $params[]= "%$search%";
     $params[] = "%$search%";
     $params[] = "%$search%";
 }

@@ -14,6 +14,7 @@ interface AboutProps {
     features?: string[];
     phone?: string;
     ctaText?: string;
+    ctaLink?: string;
     secondaryCtaText?: string;
     secondaryCtaLink?: string;
     images?: string[];
@@ -34,7 +35,9 @@ export const About = ({ data }: AboutProps) => {
 
   const phone = data?.phone || "+91 98765-43210";
   const ctaText = data?.ctaText || "Make An Appointment";
+  const ctaLink = data?.ctaLink || "";
   const secondaryCtaText = data?.secondaryCtaText || "View Our Services";
+  const secondaryCtaLink = data?.secondaryCtaLink || "/services";
   const images =
     data?.images && data.images.length >= 3
       ? data.images
@@ -155,15 +158,24 @@ export const About = ({ data }: AboutProps) => {
 
             {/* Two Action Buttons */}
             <div className="flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => openServiceApplyModal({ serviceTitle: "Advisory Strategy Consultation", category: "Integrity Review" })}
-                className="btn-primary py-3.5 px-8 rounded-xl font-bold text-sm sm:text-base shadow-lg cursor-pointer hover:scale-105 active:scale-95 transition-all text-center"
-              >
-                {ctaText}
-              </button>
+              {ctaLink && ctaLink !== "#modal" ? (
+                <Link
+                  href={ctaLink}
+                  className="btn-primary py-3.5 px-8 rounded-xl font-bold text-sm sm:text-base shadow-lg hover:scale-105 active:scale-95 transition-all text-center"
+                >
+                  {ctaText}
+                </Link>
+              ) : (
+                <button
+                  onClick={() => openServiceApplyModal({ serviceTitle: "Advisory Strategy Consultation", category: "Integrity Review" })}
+                  className="btn-primary py-3.5 px-8 rounded-xl font-bold text-sm sm:text-base shadow-lg cursor-pointer hover:scale-105 active:scale-95 transition-all text-center"
+                >
+                  {ctaText}
+                </button>
+              )}
 
               <Link
-                href="/services"
+                href={secondaryCtaLink}
                 className="py-3.5 px-8 rounded-xl font-bold text-sm sm:text-base border border-[#0E173C]/20 text-[#0E173C] hover:bg-[#0E173C]/5 hover:border-[#0E173C]/40 transition-all text-center"
               >
                 {secondaryCtaText}

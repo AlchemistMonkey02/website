@@ -13,11 +13,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Collect all URLs to index
     $urls = [];
 
-    // 1. Core Pages
+    // 1. Core & Category Landing Pages
     $core_pages = [
         ['loc' => '/', 'priority' => '1.0', 'changefreq' => 'weekly'],
         ['loc' => '/about', 'priority' => '0.8', 'changefreq' => 'monthly'],
         ['loc' => '/services', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => '/startup-registration', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => '/funding', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => '/direct-taxation', 'priority' => '0.85', 'changefreq' => 'weekly'],
+        ['loc' => '/gst', 'priority' => '0.85', 'changefreq' => 'weekly'],
+        ['loc' => '/roc-compliances', 'priority' => '0.85', 'changefreq' => 'weekly'],
+        ['loc' => '/ecommerce-marketplaces', 'priority' => '0.85', 'changefreq' => 'weekly'],
+        ['loc' => '/audit-assurance', 'priority' => '0.85', 'changefreq' => 'weekly'],
+        ['loc' => '/it-ai-solutions', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => '/licenses', 'priority' => '0.85', 'changefreq' => 'weekly'],
+        ['loc' => '/knowledge-base', 'priority' => '0.85', 'changefreq' => 'weekly'],
+        ['loc' => '/why-choose-us', 'priority' => '0.8', 'changefreq' => 'monthly'],
         ['loc' => '/blog', 'priority' => '0.8', 'changefreq' => 'daily'],
         ['loc' => '/pricing', 'priority' => '0.8', 'changefreq' => 'weekly'],
         ['loc' => '/team', 'priority' => '0.7', 'changefreq' => 'monthly'],
@@ -40,10 +51,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
     }
 
-    // 2. All 55+ Services from DB
-    $services = $db->query("SELECT slug, updated_at FROM services WHERE is_active = 1")->fetchAll();
+    // 2. All Services from DB (mapped to their category route)
+    $cat_route_map = [
+        'schemes' => 'funding',
+        'startup-registration' => 'startup-registration',
+        'direct-taxation' => 'direct-taxation',
+        'gst' => 'gst',
+        'roc-compliances' => 'roc-compliances',
+        'ecommerce-marketplaces' => 'ecommerce-marketplaces',
+        'audit-assurance' => 'audit-assurance',
+        'it-ai-solutions' => 'it-ai-solutions',
+        'licenses' => 'licenses',
+        'knowledge-base' => 'knowledge-base',
+    ];
+    $services = $db->query("SELECT slug, category, updated_at FROM services WHERE is_active = 1")->fetchAll();
     foreach ($services as $s) {
-        $loc = '/services/' . $s['slug'];
+        $prefix = $cat_route_map[$s['category']] ?? 'services';
+        $loc = '/' . $prefix . '/' . $s['slug'];
         $urls[$loc] = [
             'loc' => $site_url . $loc,
             'lastmod' => !empty($s['updated_at']) ? date('Y-m-d', strtotime($s['updated_at'])) : date('Y-m-d'),

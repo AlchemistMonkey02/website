@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { 
   Search, 
   Compass, 
@@ -31,6 +32,7 @@ export const OurApproach = ({ data }: { data?: any } = {}) => {
   const ctaTitle =
     data?.ctaTitle || "Get an instant 36-point diagnostic audit for your venture.";
   const ctaBtnText = data?.ctaBtnText || "Start With Discovery";
+  const ctaBtnLink = data?.ctaBtnLink || "";
 
   const defaultSteps = [
     {
@@ -172,13 +174,23 @@ export const OurApproach = ({ data }: { data?: any } = {}) => {
               {ctaTitle}
             </div>
           </div>
-          <button
-            onClick={() => openServiceApplyModal({ serviceTitle: "Diagnostic Feasibility Audit", category: "Phase 01 Discovery" })}
-            className="py-3 px-6 sm:px-8 rounded-full bg-white text-[#0E173C] font-bold text-xs sm:text-sm shadow-md whitespace-nowrap hover:bg-white/90 transition-all flex items-center gap-2 cursor-pointer shrink-0"
-          >
-            <span>{ctaBtnText}</span>
-            <ArrowRight className="w-4 h-4 text-[#0E173C]" />
-          </button>
+          {ctaBtnLink && ctaBtnLink !== "#modal" ? (
+            <Link
+              href={ctaBtnLink}
+              className="py-3 px-6 sm:px-8 rounded-full bg-white text-[#0E173C] font-bold text-xs sm:text-sm shadow-md whitespace-nowrap hover:bg-white/90 transition-all flex items-center gap-2 cursor-pointer shrink-0"
+            >
+              <span>{ctaBtnText}</span>
+              <ArrowRight className="w-4 h-4 text-[#0E173C]" />
+            </Link>
+          ) : (
+            <button
+              onClick={() => openServiceApplyModal({ serviceTitle: "Diagnostic Feasibility Audit", category: "Phase 01 Discovery" })}
+              className="py-3 px-6 sm:px-8 rounded-full bg-white text-[#0E173C] font-bold text-xs sm:text-sm shadow-md whitespace-nowrap hover:bg-white/90 transition-all flex items-center gap-2 cursor-pointer shrink-0"
+            >
+              <span>{ctaBtnText}</span>
+              <ArrowRight className="w-4 h-4 text-[#0E173C]" />
+            </button>
+          )}
         </div>
 
       </div>

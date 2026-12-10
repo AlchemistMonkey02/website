@@ -100,7 +100,67 @@ export function getAllPricingPlans() {
   return getCmsJson('pricing.json', []);
 }
 
+import { allServiceCategories, ServiceCategoryData } from '@/data/allServiceCategories';
+
 export function getAllTeamMembers() {
   return getCmsJson('team.json', []);
+}
+
+export function getCmsServiceCategory(categorySlug: string): ServiceCategoryData | null {
+  const base = allServiceCategories.find((c) => c.categorySlug === categorySlug);
+  if (!base) return null;
+
+  const cmsCats = getCmsJson<any[]>('service_categories.json', []);
+  const cmsCat = Array.isArray(cmsCats)
+    ? cmsCats.find((c: any) => c.slug === categorySlug)
+    : null;
+
+  const cmsServices = getCmsJson<any[]>('services.json', []);
+  const allForCat = Array.isArray(cmsServices)
+    ? cmsServices.filter((s: any) => s.category === categorySlug)
+    : [];
+
+  let mergedItems: ServiceCategoryData['items'] = [];
+  if (allForCat.length > 0) {
+    for (const s of allForCat) {
+      if (s.is_active !== undefined && Number(s.is_active) !== 1) continue;
+      const baseMatch = base.items.find((m) => m.slug === s.slug);
+      if (baseMatch) {
+        mergedItems.push({
+          ...baseMatch,
+          title: s.title || baseMatch.title,
+          description: s.description || baseMatch.description,
+          image: s.image || baseMatch.image,
+          pdfUrl: s.brochure_pdf_url || baseMatch.pdfUrl,
+          pdfName: s.brochure_pdf_name || baseMatch.pdfName,
+        });
+      } else if (s.slug && s.title) {
+        mergedItems.push({
+          slug: s.slug,
+          title: s.title,
+          description: s.description || `Professional ${s.title} advisory and execution.`,
+          image: s.image || "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1200",
+          timeline: s.timeline || "5-10 Working Days",
+          idealFor: s.subtitle || "Startups & MSMEs",
+          deliverables: Array.isArray(s.deliverables) ? s.deliverables : ["Dedicated Expert Guidance", "Fast-Track Execution", "100% Compliance"],
+          documentsRequired: Array.isArray(s.documents) ? s.documents : ["PAN & Aadhaar", "Business Registration Proof"],
+          steps: Array.isArray(s.process) ? s.process : ["Consultation & Audit", "Documentation", "Filing & Delivery"],
+          pdfUrl: s.brochure_pdf_url || undefined,
+          pdfName: s.brochure_pdf_name || undefined,
+        });
+      }
+    }
+  } else {
+    mergedItems = [...base.items];
+  }
+
+  return {
+    ...base,
+    categoryTitle: cmsCat?.name || base.categoryTitle,
+    heroTitle: cmsCat?.subtitle || base.heroTitle,
+    heroHighlight: cmsCat?.subtitle ? "" : base.heroHighlight,
+    heroDescription: cmsCat?.description || base.heroDescription,
+    items: mergedItems,
+  };
 }
 

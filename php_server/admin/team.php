@@ -146,7 +146,10 @@ $team = $db->query("SELECT * FROM team_members ORDER BY display_order ASC, id AS
                     <input type="text" name="slug" value="<?php echo htmlspecialchars($edit_member['slug'] ?? ''); ?>" placeholder="kaushal">
                 </div>
 
-                <?php echo render_image_picker('image', 'Profile Photo', $edit_member['image'] ?? '', ['hint' => 'Upload photo from computer or choose from library', 'aspect' => 'square']); ?>
+                <div class="form-group">
+                    <label class="form-label">Profile Photo URL</label>
+                    <input type="text" name="image" value="<?php echo htmlspecialchars($edit_member['image'] ?? ''); ?>" placeholder="/images/team-member.jpg">
+                </div>
 
                 <div class="form-group">
                     <label class="form-label">LinkedIn URL</label>

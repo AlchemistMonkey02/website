@@ -1,47 +1,122 @@
 [
-  {
-    "slug": "schemes",
-    "name": "Govt. Schemes & Grants",
-    "subtitle": "Central & State Subsidies",
-    "description": "Central and state government financial schemes, grants, and subsidies.",
-    "icon": "Landmark",
-    "display_order": 1,
-    "is_active": 1
-  },
-  {
-    "slug": "it",
-    "name": "IT & Digital Services",
-    "subtitle": "Web, Mobile & Cloud Platforms",
-    "description": "Custom full-stack web platforms, mobile apps, and cloud infrastructure.",
-    "icon": "Code",
-    "display_order": 2,
-    "is_active": 1
-  },
-  {
-    "slug": "ai",
-    "name": "AI & Automation",
-    "subtitle": "Chatbots, RAG & Agents",
-    "description": "Custom AI chatbots, workflow automation, and voice calling agents.",
-    "icon": "Bot",
-    "display_order": 3,
-    "is_active": 1
-  },
-  {
-    "slug": "marketing",
-    "name": "Marketing & Growth",
-    "subtitle": "SEO, Ads & B2B Leads",
-    "description": "Performance marketing, SEO, B2B lead generation, and brand systems.",
-    "icon": "TrendingUp",
-    "display_order": 4,
-    "is_active": 1
-  },
-  {
-    "slug": "legal",
-    "name": "Legal & Compliance",
-    "subtitle": "Incorporation, DPIIT & IP",
-    "description": "Company incorporation, DPIIT registration, GST, and IP protection.",
-    "icon": "ShieldCheck",
-    "display_order": 5,
-    "is_active": 1
-  }
+    {
+        "id": 46,
+        "slug": "schemes",
+        "name": "Govt. Schemes & Grants",
+        "subtitle": "Central & State Subsidies",
+        "description": "Central and state government financial schemes, grants, and subsidies.",
+        "icon": "Landmark",
+        "display_order": 1,
+        "is_active": 1,
+        "created_at": "2026-11-07 11:10:11",
+        "updated_at": "2026-11-07 11:10:11"
+    },
+    {
+        "id": 51,
+        "slug": "startup-registration",
+        "name": "Startup Registration",
+        "subtitle": "Entity Incorporation & DPIIT",
+        "description": "Company, LLP, OPC, Section 8, and Startup India registration",
+        "icon": "Building2",
+        "display_order": 6,
+        "is_active": 1,
+        "created_at": "2026-12-09 17:47:53",
+        "updated_at": "2026-12-09 17:47:53"
+    },
+    {
+        "id": 52,
+        "slug": "direct-taxation",
+        "name": "Direct Taxation",
+        "subtitle": "Corporate & Personal Tax",
+        "description": "Corporate, international, transfer pricing, and litigation tax advisory",
+        "icon": "FileText",
+        "display_order": 7,
+        "is_active": 1,
+        "created_at": "2026-12-09 17:47:53",
+        "updated_at": "2026-12-09 17:47:53"
+    },
+    {
+        "id": 53,
+        "slug": "gst",
+        "name": "Goods & Service Tax",
+        "subtitle": "GST Registration & Filings",
+        "description": "GST registration, returns, LUT, e-way bill, refunds, and litigation",
+        "icon": "Receipt",
+        "display_order": 8,
+        "is_active": 1,
+        "created_at": "2026-12-09 17:47:53",
+        "updated_at": "2026-12-09 17:47:53"
+    },
+    {
+        "id": 54,
+        "slug": "roc-compliances",
+        "name": "ROC Compliances",
+        "subtitle": "MCA & Annual Filings",
+        "description": "Annual compliance, Nidhi, NBFC, Section 8, and LLP closure",
+        "icon": "ShieldCheck",
+        "display_order": 9,
+        "is_active": 1,
+        "created_at": "2026-12-09 17:47:53",
+        "updated_at": "2026-12-09 17:47:53"
+    },
+    {
+        "id": 55,
+        "slug": "ecommerce-marketplaces",
+        "name": "E-Commerce & Marketplaces",
+        "subtitle": "GeM, Amazon, Flipkart & More",
+        "description": "GeM portal, Amazon, Flipkart, Meesho, Zomato, Swiggy, and Quick Commerce",
+        "icon": "ShoppingCart",
+        "display_order": 10,
+        "is_active": 1,
+        "created_at": "2026-12-09 17:47:53",
+        "updated_at": "2026-12-09 17:47:53"
+    },
+    {
+        "id": 56,
+        "slug": "audit-assurance",
+        "name": "Audit & Assurance",
+        "subtitle": "Statutory, Tax & GST Audits",
+        "description": "Statutory audit, tax audit, and GST audit services",
+        "icon": "CheckCircle2",
+        "display_order": 11,
+        "is_active": 1,
+        "created_at": "2026-12-09 17:47:53",
+        "updated_at": "2026-12-09 17:47:53"
+    },
+    {
+        "id": 57,
+        "slug": "it-ai-solutions",
+        "name": "IT & AI Solutions",
+        "subtitle": "Web, ERP, AI & Voice Agents",
+        "description": "Website\/app development, ERP\/CRM, AI agents, and WhatsApp bots",
+        "icon": "Cpu",
+        "display_order": 12,
+        "is_active": 1,
+        "created_at": "2026-12-09 17:47:53",
+        "updated_at": "2026-12-09 17:47:53"
+    },
+    {
+        "id": 58,
+        "slug": "licenses",
+        "name": "Licenses & Registrations",
+        "subtitle": "FSSAI, ISO, IEC & Trade Licenses",
+        "description": "FSSAI, ISO, IEC, MSME Udyam, Trade License, and Digital Signature",
+        "icon": "Award",
+        "display_order": 13,
+        "is_active": 1,
+        "created_at": "2026-12-09 17:47:53",
+        "updated_at": "2026-12-09 17:47:53"
+    },
+    {
+        "id": 67,
+        "slug": "knowledge-base",
+        "name": "Knowledge Base",
+        "subtitle": "Guides, DPR Templates & Articles",
+        "description": "Government scheme guides, DPR templates, tax exemptions, and compliance articles",
+        "icon": "BookOpen",
+        "display_order": 14,
+        "is_active": 1,
+        "created_at": "2026-12-09 18:16:21",
+        "updated_at": "2026-12-09 18:16:21"
+    }
 ]

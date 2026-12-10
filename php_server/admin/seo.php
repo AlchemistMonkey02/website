@@ -159,23 +159,41 @@ if (!empty($search)) {
                                     <?php
                                     $content_edit_link = '';
                                     $uslug = $sp['url_slug'];
+                                    $clean_slug = trim($uslug, '/');
+                                    $parts = $clean_slug === '' ? [] : explode('/', $clean_slug);
                                     if ($uslug === '/') {
                                         $content_edit_link = 'pages.php?page=home';
                                     } elseif ($uslug === '/location/jaipur') {
                                         $content_edit_link = 'pages.php?page=location-jaipur';
-                                    } elseif (in_array(ltrim($uslug, '/'), ['services', 'about', 'contact', 'assessment', 'eligibility'])) {
-                                        $content_edit_link = 'pages.php?page=' . ltrim($uslug, '/');
-                                    } elseif (strpos($uslug, '/services/') === 0) {
-                                        $s_slug = substr($uslug, 10);
-                                        $srv_row = $db->query("SELECT id FROM services WHERE slug = " . $db->quote($s_slug))->fetch();
-                                        if ($srv_row) $content_edit_link = 'service-edit.php?id=' . $srv_row['id'];
-                                    } elseif (strpos($uslug, '/blog/') === 0) {
-                                        $b_slug = substr($uslug, 6);
-                                        $b_row = $db->query("SELECT id FROM blog_posts WHERE slug = " . $db->quote($b_slug))->fetch();
+                                    } elseif (in_array($clean_slug, ['services', 'about', 'contact', 'assessment', 'eligibility'], true)) {
+                                        $content_edit_link = 'pages.php?page=' . $clean_slug;
+                                    } elseif ($clean_slug === 'faq') {
+                                        $content_edit_link = 'faqs.php';
+                                    } elseif ($clean_slug === 'blog') {
+                                        $content_edit_link = 'blog.php';
+                                    } elseif ($clean_slug === 'knowledge-base') {
+                                        $content_edit_link = 'knowledge-base.php';
+                                    } elseif (strpos($uslug, '/legal/') === 0) {
+                                        $content_edit_link = 'legal.php';
+                                    } elseif (strpos($uslug, '/blog/') === 0 && isset($parts[1])) {
+                                        $b_row = $db->query("SELECT id FROM blog_posts WHERE slug = " . $db->quote($parts[1]))->fetch();
                                         if ($b_row) $content_edit_link = 'blog-edit.php?id=' . $b_row['id'];
-                                    } else {
-                                        $cp_row = $db->query("SELECT page_slug FROM pages_content WHERE page_slug = " . $db->quote(ltrim($uslug, '/')))->fetch();
-                                        if ($cp_row) $content_edit_link = 'pages.php?page=' . urlencode($cp_row['page_slug']);
+                                    } elseif (count($parts) === 2) {
+                                        $srv_row = $db->query("SELECT id FROM services WHERE slug = " . $db->quote($parts[1]))->fetch();
+                                        if ($srv_row) {
+                                            $content_edit_link = 'service-edit.php?id=' . $srv_row['id'];
+                                        } elseif ($parts[0] === 'knowledge-base') {
+                                            $content_edit_link = 'knowledge-base.php';
+                                        }
+                                    } elseif (count($parts) === 1) {
+                                        $cat_lookup = $parts[0] === 'funding' ? 'schemes' : $parts[0];
+                                        $cat_row = $db->query("SELECT id FROM service_categories WHERE slug = " . $db->quote($cat_lookup))->fetch();
+                                        if ($cat_row) {
+                                            $content_edit_link = 'categories.php?edit=' . $cat_row['id'];
+                                        } else {
+                                            $cp_row = $db->query("SELECT page_slug FROM pages_content WHERE page_slug = " . $db->quote($clean_slug))->fetch();
+                                            if ($cp_row) $content_edit_link = 'pages.php?page=' . urlencode($cp_row['page_slug']);
+                                        }
                                     }
                                     ?>
                                     <?php if ($content_edit_link): ?>
