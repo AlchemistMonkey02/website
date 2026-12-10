@@ -91,6 +91,28 @@ try {
             $fundingRequired,
             $extraDetailsStr
         ]);
+
+        // Send instant SMTP email notification
+        $mailerPath = __DIR__ . '/smtp_mailer.php';
+        if (file_exists($mailerPath)) {
+            require_once $mailerPath;
+            $mailRes = send_lead_notification_email($db, [
+                'source' => $source,
+                'name' => $name,
+                'email' => $email,
+                'phone' => $phone,
+                'companyName' => $companyName,
+                'entityType' => $entityType,
+                'cityState' => $cityState,
+                'fundingRequired' => $fundingRequired,
+                'subject' => $subject,
+                'message' => $message,
+                'extraDetails' => $extraDetailsStr,
+            ]);
+            if (empty($mailRes['sent'])) {
+                error_log("Lead SMTP notification skipped/failed: " . ($mailRes['error'] ?? 'unknown'));
+            }
+        }
     }
 } catch (Exception $e) {
     error_log("Database lead insert error: " . $e->getMessage());

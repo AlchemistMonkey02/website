@@ -7,13 +7,8 @@ export async function generateMetadata() {
   return await getPageMetadata("services");
 }
 
-interface ServicesPageProps {
-  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
-}
-
-export default async function ServicesPage({ searchParams }: ServicesPageProps) {
-  const resolvedParams = searchParams ? await searchParams : {};
-  const initialCategory = typeof resolvedParams.category === "string" ? resolvedParams.category : undefined;
+export default async function ServicesPage() {
+  const initialCategory = undefined;
 
   const allCmsServices = getAllServices();
   const cmsServices = allCmsServices.filter(

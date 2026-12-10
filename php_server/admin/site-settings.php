@@ -11,14 +11,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'footer_description', 'footer_copyright', 'footer_disclaimer',
         'modal_enabled', 'modal_delay_ms', 'modal_title', 'modal_subtitle', 'modal_badge', 'modal_cta_text', 'modal_footer_text', 'modal_footer_link',
         'social_linkedin', 'social_twitter', 'social_instagram', 'social_facebook', 'social_youtube',
-        'google_analytics_id', 'custom_head_scripts', 'custom_body_scripts'
+        'google_analytics_id', 'custom_head_scripts', 'custom_body_scripts',
+        'smtp_enabled', 'smtp_host', 'smtp_port', 'smtp_encryption', 'smtp_user', 'smtp_pass', 'lead_notify_emails'
     ];
 
     $stmt = $db->prepare("INSERT OR REPLACE INTO site_settings (setting_key, setting_value) VALUES (?, ?)");
     foreach ($settings_to_save as $key) {
         $val = $_POST[$key] ?? '';
-        if ($key === 'modal_enabled') {
-            $val = isset($_POST['modal_enabled']) ? '1' : '0';
+        if ($key === 'modal_enabled' || $key === 'smtp_enabled') {
+            $val = isset($_POST[$key]) ? '1' : '0';
+        } elseif ($key === 'smtp_pass' && $val === '') {
+            continue; // keep existing password if left blank
         }
         $stmt->execute([$key, $val]);
     }
@@ -26,7 +29,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Auto sync to content/site_settings.json
     sync_all_to_json($db);
 
-    set_flash_message('success', 'Site settings updated successfully and synced to live cache!');
+    if (($_POST['submit_action'] ?? '') === 'test_smtp') {
+        require_once dirname(__DIR__) . '/smtp_mailer.php';
+        $testRes = send_lead_notification_email($db, [
+            'source' => 'CMS SMTP Test Button',
+            'name' => 'Test Lead (VenturesNodes)',
+            'email' => 'test@venturesnodes.com',
+            'phone' => '+91 98765 43210',
+            'companyName' => 'VenturesNodes Test Venture',
+            'subject' => 'SMTP Lead Notification Verification',
+            'message' => 'This is a test lead email confirming mail.venturesnodes.com SMTP delivery is working.',
+        ]);
+        if (!empty($testRes['sent'])) {
+            set_flash_message('success', 'Test lead email sent successfully! Check vinodalwani05+leads@gmail.com and kaushalkhinchi+leads@gmail.com.');
+        } else {
+            set_flash_message('danger', 'SMTP Test Failed: ' . ($testRes['error'] ?? 'Unknown error'));
+        }
+    } else {
+        set_flash_message('success', 'Site settings updated successfully and synced to live cache!');
+    }
     header("Location: site-settings.php");
     exit;
 }
@@ -255,6 +276,57 @@ $s = get_all_site_settings($db);
         <div class="form-group">
             <label class="form-label">Custom Body Scripts (Injected before &lt;/body&gt;)</label>
             <textarea name="custom_body_scripts" rows="3" placeholder="<!-- Live chat scripts, tracking pixels, etc. -->"><?php echo htmlspecialchars($s['custom_body_scripts'] ?? ''); ?></textarea>
+        </div>
+    </div>
+
+    <!-- SMTP & Lead Email Notifications -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">SMTP &amp; Instant Lead Email Alerts</div>
+                <div class="card-subtitle">Send every submitted lead immediately to your email inbox</div>
+            </div>
+        </div>
+        <div class="form-grid">
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" name="smtp_enabled" <?php echo ($s['smtp_enabled'] ?? '1') === '1' ? 'checked' : ''; ?> style="width:auto;">
+                    <span>Enable Instant Lead Email Notifications</span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label class="form-label">SMTP Server Host</label>
+                <input type="text" name="smtp_host" value="<?php echo htmlspecialchars($s['smtp_host'] ?? 'mail.venturesnodes.com'); ?>">
+            </div>
+            <div class="form-group">
+                <label class="form-label">SMTP Port</label>
+                <input type="text" name="smtp_port" value="<?php echo htmlspecialchars($s['smtp_port'] ?? '465'); ?>">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Encryption</label>
+                <select name="smtp_encryption">
+                    <option value="ssl" <?php echo ($s['smtp_encryption'] ?? 'ssl') === 'ssl' ? 'selected' : ''; ?>>SSL (Port 465)</option>
+                    <option value="tls" <?php echo ($s['smtp_encryption'] ?? '') === 'tls' ? 'selected' : ''; ?>>STARTTLS (Port 587)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">SMTP Username</label>
+                <input type="email" name="smtp_user" value="<?php echo htmlspecialchars($s['smtp_user'] ?? 'tech@venturesnodes.com'); ?>">
+            </div>
+            <div class="form-group">
+                <label class="form-label">SMTP Password (leave blank to keep saved)</label>
+                <input type="password" name="smtp_pass" value="" placeholder="<?php echo !empty($s['smtp_pass']) ? '•••••••• (Saved)' : 'Enter email password for tech@venturesnodes.com'; ?>">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Recipient Emails (Comma separated)</label>
+                <input type="text" name="lead_notify_emails" value="<?php echo htmlspecialchars($s['lead_notify_emails'] ?? 'vinodalwani05+leads@gmail.com, kaushalkhinchi+leads@gmail.com'); ?>">
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1; display:flex; align-items:center; gap:12px;">
+                <button type="submit" name="submit_action" value="test_smtp" class="btn btn-secondary btn-sm" style="padding:10px 18px;font-weight:700;">
+                    Save &amp; Send Test Lead Email &rarr;
+                </button>
+                <span style="font-size:12px;color:var(--text-muted);">Saves SMTP settings and sends a live test email to your recipient addresses.</span>
+            </div>
         </div>
     </div>
 
